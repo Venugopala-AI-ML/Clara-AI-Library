@@ -1,0 +1,179 @@
+.prompt-idea-container {
+    display: flex;
+    padding: 8px;
+    margin-top: 5.6rem;
+    flex-direction: column;
+    // max-height: 45vh;
+    overflow:auto;
+    align-items: flex-start;
+    align-self: stretch;
+    border-radius: 4px;
+    border: 1px solid var(--border-main);
+    background: var(--bg-main);
+    color: var(--font-primary);
+    font-family: "Open Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    min-width: 600px;
+
+    .prompt-idea-wrapper {
+        display: flex;
+        // width: 1403px;
+        padding: 24px 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1 0 0;
+        border-radius: 4px;
+        background: var(--body-bg-color);
+
+        .prompt-idea-box {
+            display: flex;
+            padding-left: 16px;
+            align-items: center;
+            align-content: center;
+            align-self: stretch;
+            flex-wrap: wrap;
+            gap: 2rem;
+
+            .prompt-idea-KCW {
+                display: flex;
+                width: 47%;
+                height: 82px;
+                flex-direction: column;
+                gap: 8px;
+
+                .prompt-idea-KCW-textbox {
+                    font-size: 14px;
+                }
+            }
+
+            .prompt-idea-setter {
+                display: flex;
+                width: 47%;
+                height: 82px;
+                flex-direction: column;
+                gap: 8px;
+               .prompt-idea-setter-check{
+                display: flex;
+                flex-wrap: wrap;
+                font-weight: 400;
+                }
+            }
+
+            .prompt-idea-purpose-category {
+                display: flex;
+                width: 47%;
+                height: 128px;
+                flex-direction: column;
+                gap: 8px;
+                .prompt-idea-purpose-textbox{
+                    font-size: 14px;
+                }
+                .prompt-idea-primary-textbox{
+                    font-size: 14px;
+                }
+            }
+
+            .prompt-idea-prompt {
+                display: flex;
+                width: 47%;
+
+                flex-direction: column;
+                gap: 8px;
+                .prompt-idea-prompt-check{
+                    font-size: 14px;
+                }
+            }
+
+            .prompt-idea-settings {
+                display: flex;
+                width: 47%;
+                flex-direction: column;
+                gap: 8px;
+
+                .prompt-idea-converstion {
+                   display: flex;
+
+                    .prompt-idea-converstion-check {
+                        flex-wrap: wrap;
+                        display: flex;
+                        font-weight: 400;
+                        font-size: 16px;
+                    }
+
+                }
+                .prompt-idea-model{
+                    display: flex;
+                    .prompt-idea-model-check{
+                        flex-wrap: wrap;
+                        display: flex;
+                        font-weight: 400;
+                        font-size: 16px;
+                    }
+
+                }
+
+
+
+            }
+
+            .prompt-idea-persona {
+                display: flex;
+                width: 47%;
+                height: 82px;
+                flex-direction: column;
+                gap: 8px;
+                align-self: flex-start;
+            }
+
+            .save-prompt-button {
+                display: flex;
+                justify-content: flex-end;
+                padding-top: 3px;
+                border-top: .1px solid var(--border-main);
+                padding: 2rem;
+                gap: 1rem;
+                width: 100%;
+            }
+             .prompt-idea-comment {
+                display: flex;
+                width: 47%;
+
+                flex-direction: column;
+                gap: 8px;
+                .prompt-idea-comment-check{
+                    font-size: 14px;
+                }
+            }
+        }
+    }
+}
+
+// .prompt-inputbox {
+//     flex: 1;
+// }
+
+.prompt-inputbox {
+    display: flex;
+    padding: 12px 16px;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    border-radius: 4px;
+    border: 1px solid var(--header-border);
+    background: var(--bg-main);
+}
+@media (max-width: 575.98px) {
+
+}
+@media (min-width: 576px) and (max-width: 1390px) {
+ .prompt-idea-container{
+        max-height: 45vh;
+    }
+}
+@media (min-width: 1400px) {
+    .prompt-idea-container{
+        max-height: 65vh;
+    }
+}

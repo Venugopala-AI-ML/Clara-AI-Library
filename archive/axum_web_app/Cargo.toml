@@ -1,0 +1,18 @@
+[package]
+name = "di_processor"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = {version = "0.8.4", features = ["multipart"]}
+reqwest = {version = "0.11", features = ["blocking", "multipart"]}
+tokio = { version = "1", features = ["full"] }
+tower = "0.5.2"
+tower-http = {version = "0.6.6", features = ["trace", "limit"]}
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Optional for error handling
+thiserror = "1.0"

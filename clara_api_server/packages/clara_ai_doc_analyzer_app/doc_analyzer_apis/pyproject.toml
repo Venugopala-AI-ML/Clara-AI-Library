@@ -1,0 +1,42 @@
+[project]
+authors = [{name = "Audit Tech Development Team", email = 'noreply@kpmg.com'}]
+dependencies = [
+    "clara-ai-sdk-api-utils @ file:///${PROJECT_ROOT}/../../clara_ai_sdk_api_utils",
+    "clara-ai-sdk-azure @ file:///${PROJECT_ROOT}/../../clara_ai_sdk_azure",
+    "clara-ai-sdk-datamodels @ file:///${PROJECT_ROOT}/../../clara_ai_sdk_datamodels",
+    "clara-ai-sdk-openai @ file:///${PROJECT_ROOT}/../../clara_ai_sdk_openai",
+    "clara-ai-sdk-security @ file:///${PROJECT_ROOT}/../../clara_ai_sdk_security",
+    "aiohttp>=3.11.10",
+    "azure-ai-documentintelligence>=1.0.0b4",
+    "azure-core>=1.32.0",
+    "azure-identity>=1.19.0",
+    "PyJWT>=2.10.1",
+    "fastapi>=0.115.6",
+    "openpyxl>=3.1.5",
+    "pydantic>=2.10.3",
+    "requests>=2.32.3",
+    "starlette>=0.41.3",
+    "uvicorn>=0.34.0"
+]
+description = "Application to extract Relevant Data Elements(RDEs) from document."
+license = {text = "Proprietary"}
+name = "clara-ai-doc-analyzer-app"
+requires-python = ">=3.11"
+version = "0.7.4"
+
+[build-system]
+build-backend = "pdm.backend"
+requires = ["pdm-backend"]
+
+[tool.pdm.dev-dependencies]
+dev = [
+    "pdm-dockerize>=0.6.0",
+]
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+includes = [
+  "clara_api_deployments"
+]

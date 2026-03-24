@@ -1,0 +1,26 @@
+.filter-box {
+    border: 1px solid #ccc;
+    padding: 1rem;
+    border-radius: 4px;
+    width: 100%;
+
+    h3 {
+        margin-top: 0;
+    }
+
+    .select-all {
+        margin-bottom: 1rem;
+    }
+
+    .filter-items {
+        .filter-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+
+            input[type="checkbox"] {
+                margin-right: 0.5rem;
+            }
+        }
+    }
+}

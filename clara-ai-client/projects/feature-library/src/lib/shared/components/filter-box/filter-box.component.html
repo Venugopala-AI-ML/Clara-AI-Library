@@ -1,0 +1,13 @@
+<div class="filter-box">
+    <h3>{{filterTitle}}</h3>
+    <div class="select-all" *ngIf="multiSelect">
+        <lib-checkbox [id]="selectAllTextLabel" [label]="selectAllTextLabel" (change)="onSelectAll($event)"
+            [checked]="isAllSelected"></lib-checkbox>
+    </div>
+    <div class="filter-items">
+        <div *ngFor="let item of filterItems" class="filter-item">
+            <lib-checkbox [id]="item.value" [label]="item.name" (change)="onFilterItemChange(item)"
+                [checked]="item.selected"></lib-checkbox>
+        </div>
+    </div>
+</div>

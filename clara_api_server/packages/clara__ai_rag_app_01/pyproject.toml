@@ -1,0 +1,19 @@
+[project]
+name = "cls"
+version = "0.1.0"
+description = "complet rag"
+authors = [
+    {name = "venugopal", email = "venukrishna018@gmail.com"},
+]
+dependencies = ["fastapi>=0.127.0", "uvicorn>=0.40.0", "pydantic>=2.12.5", "pypdf>=6.5.0", "python-docx>=1.2.0", "python-pptx>=1.0.2", "reportlab>=4.4.7", "openpyxl>=3.1.5", "xlrd>=2.0.2", "aiohttp>=3.13.2", "requests>=2.32.5", "azure-ai-documentintelligence>=1.0.2", "azure-identity>=1.25.1", "azure-core>=1.37.0", "azure-search-documents>=11.6.0", "ray[default,serve]>=2.53.0", "tqdm>=4.67.1", "humanfriendly>=10.0", "psutil>=7.2.0"]
+requires-python = ">=3.12"
+readme = "README.md"
+license = {text = "MIT"}
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+
+[tool.pdm]
+distribution = true

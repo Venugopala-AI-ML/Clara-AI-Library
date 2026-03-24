@@ -1,0 +1,37 @@
+# This is a basic workflow to help you get started with WhiteSource scans
+ 
+name: Repo WhiteSource Scan
+ 
+# Controls when the workflow will run
+on:
+    workflow_dispatch:
+     inputs:
+       BranchName:
+        description: 'Enter the branch name to scan ex: Master'
+        required: true
+        default: ''  # Allowing empty default value for input
+
+
+# Access your repository variables or secrets in the environment
+
+jobs:
+  # This workflow contains a single job called "whitesource"
+  whitesource:
+    # The type of runner that the job will run on
+    runs-on: windows-latest
+ 
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v2
+        with:
+         ref: ${{ github.event.inputs.BranchName != '' && github.event.inputs.BranchName }}
+ 
+      # Downloads the latest version of the WhiteSource Unified Agent JAR file
+      - name: Download the latest WhiteSource unified agent
+        run: curl -LJO https://github.com/whitesource/unified-agent-distribution/releases/latest/download/wss-unified-agent.jar
+         
+      # Runs the WhiteSource scan
+      - name: Run the WhiteSource scan
+        run: java -jar wss-unified-agent.jar -c wss-unified-agent.config -product Audit -project ClaraAILibrary -userKey 08f9029fadff419b9e018bcdb405755682136205faf54bac9fe28f42349e3a1c -d ./
+ 

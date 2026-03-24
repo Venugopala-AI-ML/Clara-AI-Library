@@ -1,0 +1,35 @@
+<div class="dropdown">
+  <!-- <button id="dropdown-toggle" class="dropdown-toggle" [ngClass]="{'down-arrow': isDropdownOpen}" type="button" (click)="toggleDropdown()">
+      {{ getSelectedOptionsLabel() }}
+    </button> -->
+  <div id="dropdown-toggle" class="dropdown-toggle" (click)="toggleDropdown()" [attr.data-testid]="textLabel+'_expand'">
+    {{ getSelectedOptionsLabel() }}
+    <svg *ngIf="isDropdownOpen" width="25" height="25" viewBox="0 0 25 25" fill="none"
+      xmlns="http://www.w3.org/2000/svg" style="transform: rotateZ(180deg);" >
+      <g id="Chevron Down">
+        <path id="Vector"
+          d="M12.0625 15.9386L6.0625 9.93857L7.4625 8.53857L12.0625 13.1386L16.6625 8.53857L18.0625 9.93857L12.0625 15.9386Z"
+          fill="#000000" />
+      </g>
+    </svg>
+    <svg *ngIf="!isDropdownOpen" width="24" height="25" viewBox="0 0 24 25" fill="none"
+      xmlns="http://www.w3.org/2000/svg" style="transform: rotateZ(90deg);">
+      <g id="Chevron Up">
+        <path id="Vector"
+          d="M9.12539 8.09238L10.5254 6.69238L16.5254 12.6924L10.5254 18.6924L9.12539 17.2924L13.7254 12.6924L9.12539 8.09238Z"
+          fill="#000000" />
+      </g>
+    </svg>
+  </div>
+  <div id="dropdown-menu" class="dropdown-menu" *ngIf="isDropdownOpen">
+    <div class="dropdown-menu-select-all">
+    <lib-checkbox *ngIf="showSelectAll " [checked]="checkSelectALL()" (checkedChange)="selectAllList($event)" [attr.data-testid]="textLabel+'_selectAll'"></lib-checkbox>
+    <input *ngIf="showSelectAll && showSearch" type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="filterOptions()" [attr.data-testid]="textLabel+'_search'" />
+    </div>
+    <input *ngIf="!showSelectAll && showSearch" type="text" placeholder="Search..." [(ngModel)]="searchTerm" (input)="filterOptions()" />
+    <button class="dropdown-item" *ngFor="let option of filteredOptions" (click)="toggleOption(option)" [attr.data-testid]="textLabel+'_'+option.value">
+      <lib-checkbox [checked]="option.selected" [testLabel] = "'dropdown_checkbox'"></lib-checkbox>
+      {{ option.name }}
+    </button>
+  </div>
+</div>

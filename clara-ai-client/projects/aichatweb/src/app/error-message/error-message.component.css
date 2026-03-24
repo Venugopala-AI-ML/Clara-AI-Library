@@ -1,0 +1,21 @@
+.domainNotAllowed
+{
+    width: 100%;
+    text-align: center;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: rgb(255, 255, 255);
+    color: #000;
+    /* theme has no scope here so colour hardcoded */
+}
+
+.aichatLogo{
+    margin-top: 20px !important;
+    margin-bottom: 15px !important;
+    height: 80px !important;
+    display: flex;
+    justify-content:center;
+}

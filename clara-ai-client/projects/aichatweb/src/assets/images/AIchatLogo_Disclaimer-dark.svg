@@ -1,0 +1,17 @@
+<svg id="Component_600_1" data-name="Component 600 – 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="37" height="37" viewBox="0 0 37 37">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_5703" data-name="Rectangle 5703" width="18.737" height="20" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="Group_7804" data-name="Group 7804" transform="translate(-1884 -1002)">
+    <g id="Group_7803" data-name="Group 7803">
+      <circle id="Ellipse_75" data-name="Ellipse 75" cx="18.5" cy="18.5" r="18.5" transform="translate(1884 1002)" fill="#fff"/>
+    </g>
+  </g>
+  <g id="Group_8606" data-name="Group 8606" transform="translate(10.132 8.5)">
+    <g id="Group_8603" data-name="Group 8603" transform="translate(-1)" clip-path="url(#clip-path)">
+      <path id="Path_3699" data-name="Path 3699" d="M10.066,20a10.2,10.2,0,0,1-2.029-.2,10.08,10.08,0,0,1-6.318-4.206,9.963,9.963,0,0,1-.928-1.7A9.841,9.841,0,0,1,.2,12.015a10.024,10.024,0,0,1,0-4.031A9.84,9.84,0,0,1,.791,6.107a9.962,9.962,0,0,1,.928-1.7A10.067,10.067,0,0,1,8.038.2a10.215,10.215,0,0,1,4.694.151,10.076,10.076,0,0,1,6,4.561l-3.329,1.2A6.719,6.719,0,0,0,3.82,7.457a6.643,6.643,0,0,0,0,5.184,6.654,6.654,0,0,0,.618,1.131,6.726,6.726,0,0,0,10.994.177l3.277,1.179A10.076,10.076,0,0,1,10.066,20M10,15.307A5.258,5.258,0,1,1,10,4.791a5.341,5.341,0,0,1,1.165.129,5.291,5.291,0,0,1,2.032.941,5.339,5.339,0,0,1,.812.757L9.11,8.379a1.745,1.745,0,0,0,0,3.3l4.925,1.772A5.3,5.3,0,0,1,10,15.307" transform="translate(0 0)" fill="#0e3588"/>
+    </g>
+  </g>
+</svg>

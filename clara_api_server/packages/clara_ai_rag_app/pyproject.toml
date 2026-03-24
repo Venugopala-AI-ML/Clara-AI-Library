@@ -1,0 +1,64 @@
+[project]
+authors = [{name = "Audit Tech Development Team", email = 'noreply@kpmg.com'}]
+dependencies = [
+    "clara-ai-sdk-api-utils @ file:///${PROJECT_ROOT}/../clara_ai_sdk_api_utils",
+    "clara-ai-sdk-azure @ file:///${PROJECT_ROOT}/../clara_ai_sdk_azure",
+    "clara-ai-sdk-datamodels @ file:///${PROJECT_ROOT}/../clara_ai_sdk_datamodels",
+    "clara-ai-sdk-openai @ file:///${PROJECT_ROOT}/../clara_ai_sdk_openai",
+    "clara-ai-sdk-security @ file:///${PROJECT_ROOT}/../clara_ai_sdk_security",
+    "aiohttp>=3.11.10",
+    "azure-ai-documentintelligence>=1.0.0b4",
+    "azure-ai-textanalytics>=5.3.0",
+    "azure-core>=1.32.0",
+    "azure-identity>=1.19.0",
+    "azure-search-documents>=11.5.2",
+    "beartype>=0.19.0",
+    "beautifulsoup4>=4.12.3",
+    "PyJWT>=2.10.1",
+    "click>=8.1.8",
+    "fastapi>=0.115.6",
+    "openpyxl>=3.1.5",
+    "plum-dispatch>=2.5.7",
+    "pydantic>=2.10.3",
+    "pypdf>=5.1.0",
+    "python-docx>=1.1.2",
+    "python-pptx>=1.0.2",
+    "reportlab>=4.2.5",
+    "requests>=2.32.3",
+    "ray[default,serve]>=2.42.1",
+    "starlette>=0.41.3",
+    "tqdm>=4.67.1",
+    "urlpath>=1.2.0",
+    "xlrd>=2.0.1",
+    "psutil>=6.1.1",
+    "humanfriendly>=10.0",
+]
+description = "a comprehensive API ecosystem designed for seamless integration into chat-based generative AI applications. At its core, it features a robust Retrieval-Augmented Generation (RAG) ingestion and retrieval API, enabling intelligent data retrieval for enhanced conversational experiences. Additionally, it offers specialized AI agent skills, including automated flowchart generation and data extraction services, empowering developers to build smarter, context-aware, and more interactive AI-driven chat applications"
+license = {text = "Proprietary"}
+name = "clara-ai-rag-app"
+requires-python = ">=3.11"
+version = "0.23.0"
+
+# [tool.pdm.overrides]
+# clara-ai-sdk = { path = "../clara_ai_sdk", develop = true }
+
+[build-system]
+build-backend = "pdm.backend"
+requires = ["pdm-backend"]
+
+[tool.pdm.dev-dependencies]
+dev = [
+    "pdm-dockerize>=0.6.0",
+]
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+includes = [
+  "rag_app",
+  "clara_api_deployments"
+]
+
+[project.scripts]
+kpmg-rag-engine = "rag_app.main:main"

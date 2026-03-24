@@ -1,0 +1,342 @@
+<div class="create-agent-library-outlet">
+  <form [formGroup]="createAgentForm">
+    <div class="create-agent-layout">
+      <ng-container>
+        <div class="header-section">
+          <div class="headerText">{{'agentLibrary.header' | claraAiTranslate :(translateData$ | async)}}</div>
+          <div class="header-icon">
+            <div [ngClass]="{'disable-wrapper': !agentId}">
+              <div [ngClass]="{'enabled-div': agentId, 'disabled': !agentId}" (click)="getAgentStatusByID()"  class="refresh-button"
+               [attr.data-testid]="'refresh_create_agent'">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M4.25065 13.3747C3.9451 12.8469 3.71593 12.3052 3.56315 11.7497C3.41037 11.1941 3.33398 10.6247 3.33398 10.0413C3.33398 8.18023 3.97982 6.5969 5.27148 5.29134C6.56315 3.98579 8.13954 3.33301 10.0007 3.33301H10.1465L8.81315 1.99967L9.97982 0.833008L13.3132 4.16634L9.97982 7.49967L8.81315 6.33301L10.1465 4.99967H10.0007C8.61176 4.99967 7.43121 5.48926 6.45898 6.46842C5.48676 7.44759 5.00065 8.63856 5.00065 10.0413C5.00065 10.4025 5.04232 10.7566 5.12565 11.1038C5.20898 11.4511 5.33398 11.7913 5.50065 12.1247L4.25065 13.3747ZM10.0215 19.1663L6.68815 15.833L10.0215 12.4997L11.1882 13.6663L9.85482 14.9997H10.0007C11.3895 14.9997 12.5701 14.5101 13.5423 13.5309C14.5145 12.5518 15.0007 11.3608 15.0007 9.95801C15.0007 9.5969 14.959 9.24273 14.8757 8.89551C14.7923 8.54829 14.6673 8.20801 14.5007 7.87467L15.7507 6.62467C16.0562 7.15245 16.2854 7.69412 16.4382 8.24967C16.5909 8.80523 16.6673 9.37467 16.6673 9.95801C16.6673 11.8191 16.0215 13.4025 14.7298 14.708C13.4382 16.0136 11.8618 16.6663 10.0007 16.6663H9.85482L11.1882 17.9997L10.0215 19.1663Z"
+                    fill="#1E49E2" />
+                </svg>
+                </div>
+            </div>
+            <div [ngClass]="{'disable-wrapper': isButtonDisabled || !createAgentForm.valid}">
+              <div [attr.data-testid]="'save_create_agent'"
+                [ngClass]="{'enabled-div': !isButtonDisabled && createAgentForm.valid, 'disabled': isButtonDisabled || !createAgentForm.valid}"
+                (click)="saveCreateAgent()" class="header-button">{{'agentLibrary.save' | claraAiTranslate :(translateData$ | async)}}</div>
+            </div>
+          </div>
+        
+        </div>
+        <div class="text-area">
+          <div class="labelText">{{'agentLibrary.agentName' | claraAiTranslate :(translateData$ | async)}}<span style="color: red;"> *</span>
+          </div>
+          <audit-chat-text-area-reactive formControlName="agentName" [rows]="1" [autoResize]="false"
+            placeholder="{{'agentLibrary.agentNamePlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="maxLengthAgentName">
+          </audit-chat-text-area-reactive>
+        </div>
+        <div class="text-area">
+          <div class="labelText">{{'agentLibrary.descriptions' | claraAiTranslate :(translateData$ | async)}}<span style="color: red;"> *</span>
+          </div>
+          <audit-chat-text-area-reactive formControlName="descriptions" [rows]="3" [autoResize]="false"
+            placeholder="{{'agentLibrary.descriptionsPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="maxLengthDescription">
+          </audit-chat-text-area-reactive>
+        </div>
+        <div class="text-area">
+          <div class="labelText">{{'agentLibrary.instructions' | claraAiTranslate :(translateData$ | async)}}<span style="color: red;"> *</span>
+          </div>
+          <audit-chat-text-area-reactive formControlName="instructions" [rows]="3" [autoResize]="false"
+            placeholder="{{'agentLibrary.instructionsPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="maxLengthInstructions">
+          </audit-chat-text-area-reactive>
+        </div>
+        <div class="text-area">
+          <div class="labelText">{{'agentLibrary.conversationStarters' | claraAiTranslate :(translateData$ | async)}}<span style="color: red;"> *</span>
+          </div>
+          <audit-chat-text-area-reactive formControlName="conversationStarters" [rows]="3" [autoResize]="false"
+            placeholder="{{'agentLibrary.conversationStartersPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="maxLengthConversationStarter">
+          </audit-chat-text-area-reactive>
+        </div>
+      </ng-container>
+      <lib-accordion
+        *ngIf="showFileUpload || showSharPoint || showWebContent || displayfiles.length > 0 ||  listSharePoint.length > 0 || listWebContent.length > 0"
+        [isOpen] ="true" [accordionTitle]="KnowledgeDialogTitle" [accordionBody]="demoDialogBody1"></lib-accordion>
+      <ng-template #KnowledgeDialogTitle>
+        <div class="knowledge-dialog">
+          <div class="accordian-text">{{'agentLibrary.knowledge' | claraAiTranslate :(translateData$ | async)}}</div>
+          <div>
+            <div class="notes">{{'agentLibrary.knowledgeLabel' | claraAiTranslate :(translateData$ | async)}}</div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template #demoDialogBody1>
+        <div [ngClass]="{'disabled': this.IsStatusQueued}">
+        <div *ngIf="showFileUpload || displayfiles.length > 0">
+          <div class="disclaimer-text">{{'agentLibrary.knowledgeDisclaimerText' | claraAiTranslate :(translateData$ | async)}}</div>
+          <div (dragover)="handleDragOver($event)" (dragenter)="handleDragEnter($event)" (drop)="handleDrop($event)"
+            *ngIf="showFileUpload" class="file-upload-icons" (mouseenter)="onFileUploadIconHover()" [attr.data-testid]="'file_upload_area'"
+            (click)="openFileExplorer()">
+            <div [innerHTML]="getSanitizedSvg(uploadIcon)"></div>
+            <div class="file-text1">
+              <div>{{'agentLibrary.fileDragText1' | claraAiTranslate :(translateData$ | async)}}</div>
+              <div class="file-text2 icon">{{'agentLibrary.fileDragText2' | claraAiTranslate :(translateData$ | async)}}</div>
+            </div>
+            <div class="file-text3">{{fileUploadWarningSize}}</div>
+            <input type="file" style="display:none;" id="fileInput" multiple="true" (change)="onFileChanged($event)">
+          </div>
+          <p *ngIf="showFileUpload" class="file-notes">{{'agentLibrary.fileNote' | claraAiTranslate :(translateData$ | async)}}</p>
+        </div>
+        <ng-container *ngIf="showFileUpload || displayfiles.length > 0">
+          <div *ngFor="let uploadfile of displayfiles" class="uploaded-file-layout">
+            <div class="uploaded-file">
+              <div class="file-type" [innerHTML]="getFileTypeSanitizedSvg(uploadfile.fileName)"></div>
+              <div class="file-name">
+                <div>{{uploadfile.fileName}}</div>
+                <div *ngIf="!uploadfile.status" class="loader">
+                  <div *ngIf="uploadfile.iconstatus" class ="spinner" [innerHTML]="getSanitizedSvg(loaderIcon)"></div>
+                  <div *ngIf="uploadfile.iconstatus"> {{'agentLibrary.uploadingMsg' | claraAiTranslate :(translateData$ | async)}} </div>
+                  <div *ngIf="!uploadfile.iconstatus" class="error-message">{{'agentLibrary.failedError' | claraAiTranslate :(translateData$ | async)}}</div>
+                  <!-- {{percentage}}%</div> -->
+                </div>
+                <div *ngIf="uploadfile.status" class="loader">
+                  <div>{{uploadfile.fileSize}} KB</div>
+                  <div [innerHTML]="getSanitizedSvg(completedIcon)"></div><span>{{'agentLibrary.completed' | claraAiTranslate :(translateData$ | async)}}</span>
+                </div>
+                <div *ngIf="!uploadfile.status && uploadfile.iconstatus" class="progress-bar-container">
+                <div [style.width.%]="uploadfile.progressBarPercentage" class="progress-bar"></div> {{uploadfile.progressBarPercentage}}%
+                </div>
+              </div>
+              <div title="{{'agentLibrary.delete' | claraAiTranslate :(translateData$ | async)}}" *ngIf="uploadfile.status || (!uploadfile.status && !uploadfile.iconstatus)" class="icon" (click)="onDeleteFile(uploadfile)" [innerHTML]="getSanitizedSvg(deleteIcon)"></div>
+              <div class="icon" *ngIf="!uploadfile.status && !uploadfile.iconstatus" (click)="reInitiateUploadfile(uploadfile)" [innerHTML]="getSanitizedSvg(refreshIcon)"
+              [attr.data-testid]="'delete_agent_create'"></div>
+              <!-- <div [innerHTML]="getSanitizedSvg(closeIcon)"></div> -->
+            </div>
+          </div>
+        </ng-container>
+        <!-- <div class="uploaded-file-layout">
+          <div class="uploaded-file">
+            <div class="file-type" [innerHTML]="getSanitizedSvg(docIcon)"></div>
+            <div class="file-name">
+              <div>Board minutes.docx</div>
+              <div class="loader">
+                <div [innerHTML]="getSanitizedSvg(loaderIcon)"></div>
+                <div> uploading... {{percentage}}%</div>
+              </div>
+            </div>
+            <div [innerHTML]="getSanitizedSvg(closeIcon)"></div>
+          </div>
+          <div [ngStyle]="getProgressBarStyle('failure')" [style.width.%]="percentage" class="progress-bar"></div>
+        </div> -->
+        <div *ngIf="showSharPoint || listSharePoint.length > 0" class="share-point-layout">
+          <div class="sharepoint-header">
+            <div [innerHTML]="getSanitizedSvg(sharepointIcon)"></div>
+            <div class="share-point-label">{{'agentLibrary.sharePointHeader' | claraAiTranslate :(translateData$ | async)}}</div>
+          </div>
+          <div *ngIf="showSharPoint" class="sharepoint-userinput-label">{{'agentLibrary.sharePointInputLabel' | claraAiTranslate :(translateData$ | async)}}</div>
+          <div *ngIf="showSharPoint" class="sharepoint-input">
+            <div class="web-content-textarea">
+              <audit-chat-text-area-reactive formControlName="sharePointURL" [rows]="1" [autoResize]="true"
+                #sharePointInput placeholder="{{'agentLibrary.sharePointPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="10000">
+              </audit-chat-text-area-reactive>
+            </div>
+            <div class="icon" (click)="addSharePoint(sharePointInput.value)"
+              [ngClass]="{'disabled': !createAgentForm.get('sharePointURL')?.value || listSharePoint.length > 0}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M11 13H5V11H11V5H13V11H19V13H13V19H11V13Z" fill="#1E49E2" />
+              </svg>
+            </div>
+          </div>
+          <div *ngFor="let item of listSharePoint; let i = index;" class="sharepoint-file-layout">
+            <div class="uploaded-file">
+              <div class="file-name">
+                <div>{{item.Url}}</div>
+                <div *ngIf="!item.isValid" class="error-message">{{'agentLibrary.blockedMessage' | claraAiTranslate :(translateData$ | async)}}</div>
+                <div *ngIf="!item.ValidUrl" class="error-message">{{'agentLibrary.invalidSharePointLink' | claraAiTranslate :(translateData$ | async)}}</div>
+              </div>
+              <div title="{{'agentLibrary.delete' | claraAiTranslate :(translateData$ | async)}}" class="icon" (click)="deleteSharePoint(item)" [innerHTML]="getSanitizedSvg(deleteIcon)"></div>
+            </div>
+          </div>
+        </div>
+        <!-- <div *ngIf="showWebContent || listWebContent.length > 0" class="share-point-layout">
+          <div class="web-content-header">
+            <div [innerHTML]="getSanitizedSvg(webContentIcon)"></div>
+            <div class="share-point-label">{{'agentLibrary.webContentHeader' | claraAiTranslate :(translateData$ | async)}}</div>
+          </div>
+          <div *ngIf="showWebContent" class="sharepoint-userinput-label">{{'agentLibrary.webContentInputLabel' | claraAiTranslate :(translateData$ | async)}}</div>
+          <div class="disclaimer-text">{{'agentLibrary.contentDisclaimerText' | claraAiTranslate :(translateData$ | async)}}</div>
+          <div *ngIf="showWebContent" class="webContent-input">
+            <div class="web-content-textarea">
+              <audit-chat-text-area-reactive formControlName="webContentURL" [rows]="1" [autoResize]="true"
+                #webContentInput placeholder="{{'agentLibrary.webContentPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="10000">
+              </audit-chat-text-area-reactive>
+            </div>
+            <div
+              [ngClass]="{'disabled': !createAgentForm.get('webContentURL')?.value || listWebContent.length >= webContentLimitedUrlValue}"
+              class="icon" (click)="addWebContent(webContentInput.value)">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M11 13H5V11H11V5H13V11H19V13H13V19H11V13Z" fill="#1E49E2" />
+              </svg>
+            </div>
+          </div>
+          <div *ngIf="showWebContent" class="limited-warning">{{'agentLibrary.limited' | claraAiTranslate :(translateData$ | async)}} {{webContentLimitedUrlValue}} </div>
+          <div *ngFor="let item of listWebContent; let i = index;" class="webContent-file-layout">
+            <div class="uploaded-file">
+              <div class="file-name">
+                <div>{{item.Url}}</div>
+                <div *ngIf="!item.isValid" class="error-message">{{'agentLibrary.blockedMessage' | claraAiTranslate :(translateData$ | async)}}</div>
+              </div>
+              <div title="{{'agentLibrary.delete' | claraAiTranslate :(translateData$ | async)}}" class="icon" (click)="deleteWebContent(item)" [innerHTML]="getSanitizedSvg(deleteIcon)"></div>
+            </div>
+          </div>
+        </div> -->
+        </div> 
+      </ng-template>
+      <lib-accordion [isOpen] ="true" [accordionTitle]="functionalityDialogTitle" [accordionBody]="demoDialogBody2"></lib-accordion>
+      <ng-template #functionalityDialogTitle>
+        <div class="functionality-dialog">
+          <div class="accordian-text">{{'agentLibrary.functionality' | claraAiTranslate :(translateData$ | async)}}</div>
+          <div class="functionality-dialog-model">
+            <single-select-dropdown class="primary-dropdown" [options]="tools" #model
+              [initialSelectedOption]="intialSelection" (click)="onModelSelectorClick(model,$event)">
+            </single-select-dropdown>
+          </div>
+
+        </div>
+      </ng-template>
+      <ng-template #demoDialogBody2>
+        <div class="functionality-accordion">
+          <div *ngIf="temperatureSliderShow" class="readoning-layout">
+            <div class="reasoning-effort">
+              <div class="reasoning-effect-label"> {{'agentLibrary.reasoningEffort' | claraAiTranslate :(translateData$ | async)}}</div>
+              <div pTooltip="{{reasoningToolTipText}}" showDelay="1000" hideDelay="300"
+                [innerHTML]="getSanitizedSvg(iboll_icon)"></div>
+              <div class="reasoning-select">
+                <single-select-dropdown [options]="reasoningEffectOption"
+                  (selectionChange)="OnReasoningClick($event)" [initialSelectedOption]="intialSelectionReasingEffect">
+                </single-select-dropdown>
+
+              </div>
+            </div>
+          </div>
+          <div *ngIf="!temperatureSliderShow" class="template-temperature-slider">
+            <div class="top-header-temperature">
+              <div class="labelText-temperature">{{'agentLibrary.temperature' | claraAiTranslate :(translateData$ | async)}}
+                <span class="temperature-tooltip"  pTooltip="{{temperatureToolTipText}}" showDelay="1000" hideDelay="300"
+                  [innerHTML]="getSanitizedSvg(iboll_icon)"></span>
+              </div>
+
+              <div class="temperature-slider">
+                <input type="text" value="{{ createAgentForm.get('temperature')?.value/100 }}" pInputText
+                  class="w-full mb-4" />
+              </div>
+            </div>
+            <div class="temperature-slider1">
+              <div class="main-content">
+                <div class="temperature-slider">
+                  <div>
+                    <input type="text" value="0" pInputText class="w-full mb-4" />
+                  </div>
+                  <div class="predictive">
+                    {{'agentLibrary.morePredictive' | claraAiTranslate :(translateData$ | async)}}
+                  </div>
+                </div>
+                <div class="slider1">
+                  <p-slider [min]="0" [max]="100" formControlName="temperature" class="w-full" />
+                </div>
+                <div class="temperature-slider">
+                  <div>
+                    <input type="text" value="1" pInputText class="w-full mb-4" />
+                  </div>
+                  <div class="predictive">
+                    {{'agentLibrary.lessPredictive' | claraAiTranslate :(translateData$ | async)}}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="tools-container">
+            <div class="skills-notes">{{'agentLibrary.skillsSetNote' | claraAiTranslate :(translateData$ | async)}}</div>
+            <div class="tools-layout">
+
+              <div *ngFor="let cyoaTool of cyoaToolList">
+                <div class="skills-set"  *ngFor="let cyoaToolFilter of cyoaToolFilterList" >
+                  <div class="skills" *ngIf="cyoaToolFilter.value == cyoaTool.Id">
+                    <div  *ngIf="cyoaToolFilter.value == cyoaTool.Id"> {{cyoaTool.DisplayName}}</div>
+                      <div class="toggle-container">            
+                        <label class="switch" >
+                        <!-- (click)="cyoaToolFilter.selected =  !cyoaToolFilter.selected" -->
+                          <input type="checkbox"  [checked]="cyoaToolFilter.selected" (change)="changeCyoafilterStatus(cyoaToolFilter)">
+                          <span class="slider"></span>
+                        </label>
+                        <span>{{cyoaToolFilter.selected ? preCreatedFunctionToggle : preCreatedFunctionToggle }}</span>
+                      </div>
+                      <div [innerHTML]="getSanitizedSvg(iboll_icon)" pTooltip="{{cyoaTool.Description}}" 
+                      showDelay="1000" hideDelay="300"></div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <div class="button-layout">
+        <div (click)="closeCreateAgent()" class="button"
+        [attr.data-testid]="'close_create_agent'">{{'agentLibrary.cancel' | claraAiTranslate :(translateData$ | async)}}</div>
+        <div [ngClass]="{'disable-wrapper': !testEnable}">
+          <div [ngClass]="{'enabled-div': testEnable, 'disabled': !testEnable}" (click)="testCreateAgent()"
+          [attr.data-testid]="'test_create_agent'"
+            class="button">{{'agentLibrary.test' | claraAiTranslate :(translateData$ | async)}}</div>
+        </div>
+        <div [ngClass]="{'disable-wrapper': !publishEnable}">
+          <div [ngClass]="{'enabled-div': publishEnable, 'disabled': !publishEnable}" (click)="publishCreateAgent()"
+          [attr.data-testid]="'publish_create_agent'"
+            class="button save-button">{{'agentLibrary.publish' | claraAiTranslate :(translateData$ | async)}}</div>
+        </div>
+      </div>
+    </div>
+    <lib-loading-spinner [fullLoading]="true" [show]="showLoadingSpinner"></lib-loading-spinner>
+  </form>
+
+</div>
+<div class="create-agent-toaster">
+  <!-- <lib-toaster [toastVariable]="toaster"></lib-toaster> -->
+</div>
+<lib-modal [visible]="deleteFileDialog" [body]="dialogFileBodyTemplate" (close)="deleteFileDialog=false"
+    dialogTitle="{{ 'agentLibrary.agentDeleteConfirmation' | claraAiTranslate :(translateData$ | async)}}" [size]="'medium'">
+</lib-modal>
+<ng-template #dialogFileBodyTemplate>
+  <div class="dialog-body">
+      <div class="dialog-text">
+        {{'agentLibrary.deleteModelMsg' | claraAiTranslate :(translateData$ | async)}}
+      </div>
+      <div class="dialog-button-container">
+          <button class="dialog-button" (click)="deleteFile()">{{'agentLibrary.yes' | claraAiTranslate :(translateData$ | async)}}</button>
+          <button class="dialog-button" (click)="deleteFileDialog=false">{{'agentLibrary.no'| claraAiTranslate :(translateData$ | async)}}</button>
+      </div>
+  </div>
+</ng-template>
+
+<lib-modal [visible]="deleteSharePointDialog" [body]="dialogSharePointBodyTemplate" (close)="deleteSharePointDialog=false"
+    dialogTitle="{{'agentLibrary.agentDeleteConfirmation' | claraAiTranslate :(translateData$ | async)}}" [size]="'medium'">
+</lib-modal>
+<ng-template #dialogSharePointBodyTemplate>
+  <div class="dialog-body">
+      <div class="dialog-text">
+        {{'agentLibrary.deleteModelMsg' | claraAiTranslate :(translateData$ | async)}}
+      </div>
+      <div class="dialog-button-container">
+          <button class="dialog-button" (click)="confirmDeleteSharePoint()" [attr.data-testid]="'delete_sharepoint_create_agent'">{{'agentLibrary.yes' | claraAiTranslate :(translateData$ | async)}}</button>
+          <button class="dialog-button" (click)="deleteSharePointDialog=false" [attr.data-testid]="'cancel_sharepoint_create_agent'">{{'agentLibrary.no'| claraAiTranslate :(translateData$ | async)}}</button>
+      </div>
+  </div>
+</ng-template>
+
+<lib-modal [visible]="deleteWebContentDialog" [body]="dialogWebContentBodyTemplate" (close)="deleteWebContentDialog=false"
+    dialogTitle="{{ 'agentLibrary.agentDeleteConfirmation' | claraAiTranslate :(translateData$ | async)}}" [size]="'medium'">
+</lib-modal>
+<ng-template #dialogWebContentBodyTemplate>
+  <div class="dialog-body">
+      <div class="dialog-text">
+        {{'agentLibrary.deleteModelMsg' | claraAiTranslate :(translateData$ | async)}}
+      </div>
+      <div class="dialog-button-container">
+          <button class="dialog-button"[attr.data-testid]="'delete_webcontent_create_agent'" (click)="confirmDeleteWebContent()">{{'agentLibrary.yes' | claraAiTranslate :(translateData$ | async)}}</button>
+          <button class="dialog-button" [attr.data-testid]="'cancel_webcontent_create_agent'" (click)="deleteWebContentDialog=false">{{'agentLibrary.no'| claraAiTranslate :(translateData$ | async)}}</button>
+      </div>
+  </div>
+</ng-template>

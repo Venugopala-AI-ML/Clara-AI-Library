@@ -1,0 +1,7 @@
+[plugin.bump]
+commit_msg_tpl = "chore: Bump doc_analyzer_app version {from} to {to}"
+perform_commit = false
+auto_tag = false
+tag_add_prefix = false
+allow_dirty = true
+vcs_provider = "git-cli"

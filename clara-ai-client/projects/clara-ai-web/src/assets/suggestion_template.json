@@ -1,0 +1,140 @@
+{
+    "suggestions":
+    [
+        {
+        "id": 1,
+        "title": "Summarize",
+        "description": "Generate a concise 100 word summary of the recently published book [title], highlighting the main plot points, key themes, and the author's writing"
+        },
+        {
+        "id": 2,
+        "title": "Suppervision and Review",
+        "description": "Can you provide an overview of the main theories and concepts related to [your research topic]?” “What are the current trends and developments in [your research field]?”"
+        },
+
+        {
+        "id": 3,
+        "title": "Guidance",
+        "description": "Write an introduction for a blog post on [topic] using the following keywords: [keywords]."
+        },
+        {
+        "id": 4,
+        "title": "Option Title 1",
+        "description": "Option Dscription Option Dscription Option Dscription Option Dscription"
+        },
+        {
+        "id": 5,
+        "title": "Option Title 2",
+        "description": "Option Dscription Option Dscription Option Dscription Option Dscription"
+        },
+        {
+        "id": 6,
+        "title": "Option Title 3",
+        "description": "Option Dscription Option Dscription Option Dscription Option Dscription"
+        }
+        
+      ],
+    "categories": [
+        {
+            "id":"hdgfzubgy87znyng89",
+            "title":"Category 1",
+            "description": "Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+            "displayOrder":1,
+            "subCategory":[
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"The audit team is reading process narratives and/or walkthrough notes identifying relevant process risk points around understanding likely sources of misstatement. \n Please ask me the following questions individually, one at a time and wait for my reply before asking the next. Once I provide responses, identify relevant process risk points. \n 1. What process is this related to? 2. Provide the process narrative/walkthrough transcript/walkthrough notes/or text from KCw 3.1.X Understanding < Walkthrough steps \n'Perform procedures to understand the step in the process, including the transaction(s) traced' textbox and 'Additional narrative description'.",
+                    "longPrompt":"The audit team is reading process narratives and/or walkthrough notes identifying relevant process risk points around understanding likely sources of misstatement. \n Please ask me the following questions individually, one at a time and wait for my reply before asking the next. Once I provide responses, identify relevant process risk points. \n 1. What process is this related to? 2. Provide the process narrative/walkthrough transcript/walkthrough notes/or text from KCw 3.1.X Understanding < Walkthrough steps \n'Perform procedures to understand the step in the process, including the transaction(s) traced' textbox and 'Additional narrative description'."
+                },
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                }
+            ]
+                
+            
+        },
+        {
+            "id":"hdgfzubgy87znyng897868",
+            "title":"Category 3",
+            "description": "Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+            "displayOrder":3,
+            "subCategory":[
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                },
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                }
+            ]
+                
+            
+        },
+        {
+            "id":"nhizhuindugy87dg68g79",
+            "title":"Category 3",
+            "description": "Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+            "displayOrder":3,
+            "subCategory":[
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                },
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                }
+            ]
+                
+            
+        }
+        ,
+        {
+            "id":"nhizhuindugy87dg6wfwf8g79",
+            "title":"Category 4",
+            "description": "Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+            "displayOrder":4,
+            "subCategory":[
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                },
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                }
+            ]
+                
+            
+        },
+        {
+            "id":"nhizhuindugy87dg6wfwffasa8g79",
+            "title":"Category 43",
+            "description": "Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+            "displayOrder":4,
+            "subCategory":[
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                },
+                {
+                    "title":"subCategory title 1",
+                    "shortPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT",
+                    "longPrompt":"Create your own prompt using AI. Merve Noyan created an exceptional ChatGPT Prompt Generator App, allowing users to generate prompts tailored to their"
+                }
+            ]
+                
+            
+        }
+    ]
+}

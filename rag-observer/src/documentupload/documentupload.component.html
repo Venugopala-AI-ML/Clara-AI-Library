@@ -1,0 +1,113 @@
+<div class="container">
+  <main class="content">
+    <section class="title">
+      <h1>Document Upload & Dataset Creation</h1>
+      <p>Upload documents to create a new dataset or add to an existing one.</p>
+    </section>
+    <section class="index_input">
+      <p-floatlabel variant="on">
+        <input pInputText id="index-input" fluid />
+        <label for="index-input">Create Name for Dataset</label>
+      </p-floatlabel>
+    </section>
+    <p-fileUpload
+      mode="advanced"
+      class="file_upload"
+      name="demo[]"
+      url="https://www.primefaces.org/cdn/api/upload.php"
+      accept="image/*"
+      maxFileSize="1000000"
+      (onUpload)="onBasicUploadAuto($event)"
+      [auto]="true">
+      <ng-template pTemplate="header" let-files let-chooseCallback="chooseCallback">
+        <div class="dropzone_header">
+          <p-button label="Browse Files" (click)="chooseCallback()" size="small"></p-button>
+        </div>
+      </ng-template>
+
+      <ng-template #empty>
+        <div class="dropzone">
+          <span
+            class="material-symbols-outlined"
+            style="font-size: 48px; color: #666; margin-bottom: 1rem">
+            cloud_upload
+          </span>
+          <h3 style="margin: 0 0 0.5rem 0; color: #666">Drag & Drop Files Here</h3>
+          <p style="margin: 0; color: #999">Files will be uploaded automatically</p>
+          <small style="margin-top: 0.5rem; color: #999">
+            Supported: PDF, DOCX, TXT, CSV, JSON, HTML, MD
+          </small>
+        </div>
+      </ng-template>
+    </p-fileUpload>
+
+    <section class="file_table">
+      <h4>Files (3)</h4>
+      <p-table [value]="file" showGridlines [tableStyle]="{ 'min-width': '50rem' }">
+        <ng-template #header>
+          <tr>
+            <th>Filename</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-file>
+          <tr>
+            <td>{{ file.name }}</td>
+            <td>{{ file.type }}</td>
+            <td>{{ file.size }}</td>
+            <td>
+              @if(file.status === 100){
+              <p-tag severity="success" value="Success" />
+              }@if (isNumber(file.status) && file.status < 100) {
+              <p-progressBar [value]="file.status" styleClass="w-full"></p-progressBar>
+              } @else if (file.status === 'error') {
+              <p-tag severity="danger" value="Error"></p-tag>
+              }
+            </td>
+            <td><span class="material-symbols-outlined">delete</span></td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </section>
+    <section class="message">
+      <p-message severity="secondary">
+        <span class="material-symbols-outlined">info</span>
+        <div>
+          <span>Document Processing Information</span>
+          <span>
+            Files will be processed and chunked according to your RAG pipeline specifications. Large
+            files may take longer to process. You can continue to add files while others are
+            uploading.
+          </span>
+        </div>
+      </p-message>
+    </section>
+    <section class="button_group">
+      <div><p-button label="Cancel" /></div>
+
+      <div class="button_pair">
+        <p-button variant="outlined" label="Add to Existing Dataset" />
+        <p-button label="Create Dataset" />
+      </div>
+    </section>
+    <footer></footer>
+  </main>
+</div>
+<!-- [(ngModel)]="value" -->
+<!-- 
+
+
+<p-button label="Submit" />
+<span class="material-symbols-outlined"> cloud_upload </span>
+<span class="material-symbols-outlined"> delete </span>
+<span class="material-symbols-outlined"> check </span>
+
+<span class="material-symbols-outlined"> error </span>
+
+<span class="material-symbols-outlined"> warning </span>
+<span class="material-symbols-outlined">
+info
+</span> -->

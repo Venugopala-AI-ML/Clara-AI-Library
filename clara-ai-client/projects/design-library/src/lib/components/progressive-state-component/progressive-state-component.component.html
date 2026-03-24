@@ -1,0 +1,9 @@
+<div class="progressive-state-container">
+    <div class="section"
+        [ngClass]="{'blue': state === 1, 'light-blue': state === 2 || state === 3, 'no-border': state === 1}">
+    </div>
+    <div class="section" [ngClass]="{'blue': state === 2, 'light-blue': state === 3, 'no-border': state === 1}">
+    </div>
+    <div class="section" [ngClass]="{'blue': state === 3}">
+    </div>
+</div>

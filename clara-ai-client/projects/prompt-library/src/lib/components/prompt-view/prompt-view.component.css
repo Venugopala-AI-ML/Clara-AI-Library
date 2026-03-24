@@ -1,0 +1,170 @@
+.detailed-view-wrapper {
+    .detailed-view-header {
+        display: grid;
+        grid-template-columns: 0.4fr 5.5fr;
+        align-items: flex-start;
+        gap: 9px;
+        align-self: stretch;
+        color: #1E49E2;
+        font-family: "Open Sans";
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 700;
+        margin-bottom: 1rem;
+
+
+        .detailed-view-id {
+            display: flex;
+            padding: 12px 16px;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            align-self: stretch;
+            border-radius: 4px;
+            background: #FFFFFF;
+        }
+
+        .detailed-view-purpose {
+            cursor: pointer;
+            display: flex;
+            padding: 12px 16px;
+            align-items: center;
+            justify-content: space-between;
+            align-self: stretch;
+            border-radius: 4px;
+            background: #FFFFFF;
+
+            .expand-prompt-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+            .expand-prompt-icon:hover{
+                border: 1px solid #1E49E2;
+            }
+        }
+    }
+
+    .detailed-view-header-custom {
+        display: grid;
+        align-items: flex-start;
+        gap: 9px;
+        align-self: stretch;
+        color: #1E49E2;
+        font-family: "Open Sans";
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        border-width: 4px;
+        border: 2px solid black;
+
+
+        .detailed-view-id {
+            display: flex;
+            padding: 12px 16px;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            align-self: stretch;
+            border-radius: 4px;
+            background: #FFFFFF;
+        }
+
+        .detailed-view-purpose {
+            cursor: pointer;
+            display: flex;
+            padding: 12px 16px;
+            align-items: center;
+            justify-content: space-between;
+            align-self: stretch;
+            border-radius: 4px;
+            background: #FFFFFF;
+            .expand-prompt-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+            .expand-prompt-icon:hover{
+                border: 1px solid #1E49E2;
+            }
+        }
+    }
+
+    .detailed-name-purpose {
+        cursor: pointer;
+        display: flex;
+        padding: 12px 16px;
+        align-items: center;
+        justify-content: space-between;
+        align-self: stretch;
+        border-radius: 4px;
+        background: #FFFFFF;
+        width: 100%;
+        color: #1E49E2;
+        font-family: "Open Sans";
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .detailed-view-footer {
+        padding-bottom: 12px;
+
+        .detailed-view-prompt {
+            display: flex;
+            padding: 12px 16px;
+            align-items: flex-start;
+            gap: 8px;
+            align-self: stretch;
+            border-radius: 4px;
+            background: #C9D3F8;
+
+            .prompt-description {
+                flex: 1 0 0;
+                color: #0C233C;
+                font-family: "Open Sans";
+                font-size: 14px;
+                display: flex;
+                align-self: stretch;
+                white-space: pre-line;
+            }
+
+            .prompt-description-edit {
+                flex: 1 0 0;
+                color: #0C233C;
+                font-family: "Open Sans";
+                font-size: 14px;
+                align-self: stretch;
+                .prompt-generate-count{
+                    display: flex;
+                    justify-content: flex-end;
+                }
+
+                textarea {
+                    width: 100%;
+                    display: block;
+                    max-height: 400px;
+                    resize: none;
+                    border: 1px solid #C9D3F8;
+                    outline: none;
+                    font-family: 'Open Sans';
+                    color: #1E49E2;
+                    padding: 15px;
+                }
+            }
+
+            .prompt-related-icons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                align-self: stretch;
+
+                img {
+                    cursor: pointer;
+                }
+            }
+        }
+
+    }
+}

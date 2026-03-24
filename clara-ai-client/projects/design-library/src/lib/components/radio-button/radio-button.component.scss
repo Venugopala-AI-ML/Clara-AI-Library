@@ -1,0 +1,22 @@
+.radio-common {
+    display: flex;
+
+    label {
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: inline-block;
+        width: 100%;
+
+        input[type="radio"] {
+            accent-color: var(--bg-btn-primary);
+
+        }
+
+        input[type="radio"]:checked {
+            color: var(--bg-main);
+            accent-color: var(--bg-btn-primary);
+        }
+    }
+}

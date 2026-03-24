@@ -1,0 +1,19 @@
+
+
+export class DropdownActionItems {
+    value: string;
+    iconSrc: string;
+    constructor() {
+        this.value = '';
+        this.iconSrc = '';
+    }
+}
+
+export class DropdownActionItemOptions {
+    option: any;
+    action: DropdownActionItems;
+    constructor() {
+      this.option = null;
+      this.action = new DropdownActionItems();
+    }
+  }

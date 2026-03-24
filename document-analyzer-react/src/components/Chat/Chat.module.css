@@ -1,0 +1,125 @@
+.chat_container{
+  display: flex;
+  flex-direction: column;
+}
+.open{
+  flex: 0
+}
+.collapsed{
+  flex: 0
+}
+.content_container{
+    min-height: 150px;
+    flex: 0;
+    overflow-y: scroll;
+    background-color: #FFF;
+}
+.conversation{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+
+
+  .message_container{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+
+    &.user{
+      justify-content: flex-end;
+    }
+    .chat_svg{
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      align-self: flex-start;
+    }
+    .chat_icon{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      align-self: flex-start;
+      color: #1E49E2;
+      background-color: #F5F6FA;
+    }
+  }
+}
+.input_box{
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  .input_root{
+    height: 3rem;
+    border: 1px solid #C9D3F8;
+    background-color: #FFFFFF;
+    flex: 1;
+  }
+  .send_button_container{
+    display: flex;
+    align-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #F5F6FA;
+      border-radius: 50%;
+    justify-content: center;
+    .send_button{
+      color: #1E49E2;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+  }
+ 
+}
+.input_icon{
+  font-size: 1.5rem;
+}
+
+
+.input_section{
+  gap: 0.75rem;
+  overflow: hidden;
+}
+.user_message {
+    padding: 1rem;
+    width: 60%;
+    border-radius: 24px 0px 24px 24px;
+    border: 1px solid #C9D3F8;
+    background: #FFF;
+  }
+
+  .assistant_message {
+    padding: 1rem;
+    width: 60%;
+    border-radius: 0px 24px 24px 24px;
+    border: 1px solid #C9D3F8;
+    background: #F5F6FA;
+  }
+  
+  .user_text {
+    flex: 1 0 0;
+    align-self: stretch;
+    color: #0C233C;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 142.857% */
+    letter-spacing: 0.2px;
+  }
+  
+
+  
+  .assistant_text {
+    align-self: stretch;
+    color: #0C233C;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; /* 142.857% */
+    letter-spacing: 0.2px;
+    background: #F5F6FA;
+  }

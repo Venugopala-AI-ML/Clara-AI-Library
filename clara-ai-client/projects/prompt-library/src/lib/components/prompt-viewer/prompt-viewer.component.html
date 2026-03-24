@@ -1,0 +1,14 @@
+<div class="prompt-viewer-container">
+    <div class="prompt-viewer-header">
+        <div class="prompt-viewer-id">
+            <span *ngIf="promptInfo.Properties.PromptType === 'Global'" data-testid = "prompt_identifier_id">{{promptInfo.Properties.PromptIdentifierId}} :
+            </span>
+            <span [title]="promptInfo.Name" data-testid="prompt_info_name">{{promptInfo.Name}}</span>
+        </div>
+        <div class="prompt-viewer-actions">
+            <div class="use-prompt" (click)="onPromptUse()" data-testid="prompt_use_button"> {{promptUseButtonText}}</div>
+            <div class="prompt-viewer-close close-icon" data-testid="close_icon" (click)="onClosePromptViewer()"></div>
+        </div>
+    </div>
+    <div class="prompt-viewer-prompt" data-testid="prompt_info_long_prompt">{{promptInfo.Properties.LongPrompt}}</div>
+</div>

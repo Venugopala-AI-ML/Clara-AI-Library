@@ -1,0 +1,18 @@
+<div class="layout_container" *ngIf="!domainNotAllowed && !emptyAiintegrationidParam">
+    <div class="body_container">
+        <router-outlet></router-outlet> 
+    </div>
+</div>
+<div class="domainNotAllowed" *ngIf="domainNotAllowed">
+    <div class="aichatLogo">
+        <i class="aichat_disclaimer_logo"></i>
+    </div>
+    <div>{{domainNotAllowedMsg}}</div>    
+</div>
+<div class="domainNotAllowed" *ngIf="emptyAiintegrationidParam">
+    <div class="aichatLogo">
+        <i class="aichat_disclaimer_logo"></i>
+    </div>
+    <div>We’re sorry, It appears there is an unauthorized attempt to access the application. 
+        Access to this application is limited to registered consumers.</div>    
+</div>

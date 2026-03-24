@@ -1,0 +1,335 @@
+@import '~jsoneditor/dist/jsoneditor.min.css';  
+
+/* You can add global styles to this file, and also import other style files */
+
+
+/*-------------------------*\
+      Default Variables
+\*-------------------------*/
+:root {
+    /* Common */  
+    --bg-color: #dde2e6;
+    --text-color: #00338d;
+    --header-height:60px;
+    --kpmg-ai-backdrop-color: #00000030;
+  }
+  /*--- End of Default Variables ---*/
+  
+  /*-------------------------*\
+      Dark Theme Variables
+  \*-------------------------*/
+  /* [data-theme="dark"] { */
+    /* Common */
+    /* --bg-color: rgb(52, 53, 65);
+    
+    --bg-color-secondary: #535556;
+    --bg-color-third: #727374;
+    --bg-color-third-opacity: rgba(32, 33, 35,.9);
+
+    --bg-color-qn-input:#323130;
+    --bg-color-user-chat:#212529;
+    --text-color-user-chat: #ffffff;
+    --bg-color-answer:#495057;
+    --ctxt-menu-hover: #495057;  */
+    /* --bg-color-hd-ft:#535556; //old comment*/
+    /* --bg-color-hd-ft:#484849;
+    --bg-color-sup:#fff;
+
+    --text-color: #ffffff;
+    --hd-ft-color:#d9d9d9;
+    --border-color:#535556;
+    --ctxt-menu-bg: #535556;
+    --border-color-box:#aaa;
+    --border-color-secondary:#ffffff;
+
+    --bg-color-layout: #495057 linear-gradient(180deg,#495057,#535556 0,#323130) 0% 0% no-repeat;
+    --svgFilter: invert(1);
+    --text-color-sup: rgb(52, 53, 65);
+    --text-color-third:#0078E9;
+    --background-color: white;
+    --background-color-primary: #00338d;
+    --answer-bubble-icon: url(assets/images/AIchatLogo_AnswerBubble-dark.svg);
+    --aichat-disclaimer-logo: url(assets/images/AIchatLogo_Disclaimer-dark.svg);
+    --aichat-newchat-session-icon: url(assets/images/new_chat_session_dark.svg);
+    --aichat-logo: url(assets/images/AIchatLogo-dark.svg);
+  } */
+  
+  /*--- End of Dark Theme ---*/
+
+  
+  /*-------------------------*\
+      Light Theme Variables
+  \*-------------------------*/
+  /* [data-theme="light"] { */
+    /* Common */
+
+    /* --new-chat-icon: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20id%3D%22Component_753_1%22%20data-name%3D%22Component%20753%20%E2%80%93%201%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Group_7979%22%20data-name%3D%22Group%207979%22%20transform%3D%22translate%28-1884%20-1002.24%29%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Group_7804%22%20data-name%3D%22Group%207804%22%20transform%3D%22translate%281884%201001.916%29%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cg%20id%3D%22Group_7803%22%20data-name%3D%22Group%207803%22%20transform%3D%22translate%280%200%29%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Ccircle%20id%3D%22Ellipse_75%22%20data-name%3D%22Ellipse%2075%22%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2216%22%20transform%3D%22translate%280%200.324%29%22%20fill%3D%22%230e3588%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cpath%20id%3D%22add_comment_FILL0_wght400_GRAD0_opsz24%22%20d%3D%22M88.247-871h-1.5v-2.249H84.5v-1.5h2.249V-877h1.5v2.249H90.5v1.5H88.247Zm6.747%2C6V-878.5a1.444%2C1.444%2C0%2C0%2C0-.44-1.059%2C1.444%2C1.444%2C0%2C0%2C0-1.059-.44h-12a1.444%2C1.444%2C0%2C0%2C0-1.059.44A1.444%2C1.444%2C0%2C0%2C0%2C80-878.5v9a1.444%2C1.444%2C0%2C0%2C0%2C.44%2C1.059A1.444%2C1.444%2C0%2C0%2C0%2C81.5-868H92Zm-2.362-4.5H81.5v-9h12v9.84Zm.862%2C0v0Z%22%20transform%3D%22translate%28-71.498%20888.504%29%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2Fsvg%3E') 0 0/contain no-repeat;
+    --bg-color: #f9f9f9;
+    --bg-color-secondary: #e9ecef;
+    --bg-color-third: #e9ecef;
+    --bg-color-third-opacity: rgba(170,170,170,.9);
+    --bg-color-qn-input: #fcfcfd;
+    --bg-color-user-chat: #00338D;
+    --text-color-user-chat: #ffffff;
+    --bg-color-answer: #f8f9fa;
+    --ctxt-menu-hover: #f8f9fa;
+    --bg-color-hd-ft: #e1effb;
+    --bg-color-sup: #e9ecef;
+    --hd-ft-color: #000;
+    --text-color: #000;
+    --border-color: #e9ecef;
+    --ctxt-menu-bg: #e9ecef;
+    --border-color-box: #aaa;
+    --font-color: #000;
+
+    --bg-color-layout: #0000 linear-gradient(180deg,#e1effb,#bdceec) 0% 0% no-repeat padding-box;
+    --text-color-sup: #000;
+    --text-color-third: #00338d;
+    --background-color: white;
+    --background-color-primary: #00338d;
+    --answer-bubble-icon: url(assets/images/AIchatLogo_AnswerBubble.svg);
+    --aichat-disclaimer-logo: url(assets/images/AIchatLogo_Disclaimer.svg);
+    --aichat-newchat-session-icon: url(assets/images/new_chat_session_light.svg);
+    --aichat-logo: url(assets/images/AIchatLogo.svg);
+  } */
+  
+
+
+
+
+  /*--- End of Light Theme ---*/
+
+  /*-------------------------*\
+      Dark blue Theme Variables
+  \*-------------------------*/
+  /* [data-theme="darkblue"] { */
+    /* Common */
+    /* --bg-color: #002451; */
+    
+    /* --bg-color-secondary: #0e639c82; old comment*/
+    /* --bg-color-secondary: #002451; old comment*/
+    /* --bg-color-secondary: #13355e;
+    --bg-color-third: #1b3f74;
+    --bg-color-third-opacity: rgba(0,25,57,.9);
+
+    --bg-color-qn-input:#1b3f74;
+    --bg-color-user-chat:#052c65;
+    --text-color-user-chat: #ffffff;
+    --bg-color-answer:#0e639c82; 
+    --ctxt-menu-hover: #0078E9;
+ 
+    --bg-color-hd-ft:#052c65;
+    --bg-color-sup:#fff;
+    --text-color-sup: rgb(52, 53, 65);
+
+    --text-color: #ffffff;
+    --hd-ft-color:#d9d9d9;    
+    --border-color:#0e639c82; 
+    --ctxt-menu-bg: #0e639c;
+    --border-color-secondary:#ffffff;
+    --border-color-box:#aaa;
+    --bg-color-layout: #0000 linear-gradient(180deg,#0e639c,#052c65 0,#001939) 0% 0% no-repeat;
+    --svgFilter: invert(1);
+    --text-color-third: #0078E9;
+    --background-color: white;
+    --background-color-primary: #00338d;
+    --answer-bubble-icon: url(assets/images/AIchatLogo_AnswerBubble-dark.svg);
+    --aichat-disclaimer-logo: url(assets/images/AIchatLogo_Disclaimer-dark.svg);
+    --aichat-newchat-session-icon: url(assets/images/new_chat_session_dark.svg);
+    --aichat-logo: url(assets/images/AIchatLogo-dark.svg);
+
+  } */
+  
+  /*--- End of Dark blue Theme ---*/
+
+  /*-------------------------*\
+      spectrumblue Theme Variables
+  \*-------------------------*/
+  /* [data-theme="spectrumblue"] { */
+    /* Common */
+    /* --bg-color: #002451;
+    
+    --bg-color-secondary: #0e639c82;
+    --bg-color-third: #052c65;
+    --bg-color-third-opacity: rgba(0,25,57,.9);
+    --bg-color-qn-input:#052c65;
+    --bg-color-user-chat:#052c65;
+    --text-color-user-chat: #ffffff;
+    --bg-color-answer:#0e639c82;
+    --bg-color-gradient-start:#00338d;
+    --bg-color-gradient-end:#0c233c;
+    --bg-color-hd-ft:#001733;
+    --bg-color-sup:#fff;
+    --text-color-sup: #00338d;
+    --text-color: #ffffff;
+    --hd-ft-color:#d9d9d9;
+    --border-color:#fff;
+    --border-color-box:#aaa;
+    --text-color-third: #0078E9;
+    --background-color: white;
+    --background-color-primary: #00338d;
+    --answer-bubble-icon: url(assets/images/AIchatLogo_AnswerBubble-dark.svg);
+    --aichat-disclaimer-logo: url(assets/images/AIchatLogo_Disclaimer-dark.svg);
+    --aichat-newchat-session-icon: url(assets/images/new_chat_session_dark.svg);
+    --aichat-logo: url(assets/images/AIchatLogo-dark.svg);
+  } */
+  
+  /*--- End of spectrumblue Theme ---*/
+ 
+    /*-------------------------*\
+      spectrumblue Theme Variables
+  \*-------------------------*/
+  /* [data-theme="cobaltblue-purple"] { */
+    /* Common */
+    /* --bg-color: #002451;
+    
+    --bg-color-secondary: #0e639c82;
+    --bg-color-third: #052c65;
+    --bg-color-third-opacity: rgba(0,25,57,.9);
+
+    --bg-color-qn-input:#052c65;
+    --bg-color-user-chat:#052c65;
+    --text-color-user-chat: #ffffff;
+    --bg-color-answer:#0e639c82;
+    --bg-color-gradient-start:#1e49e2;
+    --bg-color-gradient-end:#7213ea;
+    --bg-color-hd-ft:#001733;
+    --bg-color-sup:#fff;
+    --text-color-sup: #1e49e2;
+    --text-color: #ffffff;
+    --hd-ft-color:#d9d9d9;
+    --border-color:#fff;
+    --border-color-box:#aaa;
+    --text-color-third: #0078E9;
+    --background-color: white;
+    --background-color-primary: #00338d;
+    --answer-bubble-icon: url(assets/images/AIchatLogo_AnswerBubble-dark.svg);
+    --aichat-disclaimer-logo: url(assets/images/AIchatLogo_Disclaimer-dark.svg);
+    --aichat-newchat-session-icon: url(assets/images/new_chat_session_dark.svg);
+    --aichat-logo: url(assets/images/AIchatLogo-dark.svg);
+  } */
+  
+  /*--- End of spectrumblue Theme ---*/
+  
+   /*-------------------------*\
+      spectrumblue Theme Variables
+  \*-------------------------*/
+  /* [data-theme="cobaltblue"] { */
+    /* Common */
+    /* --bg-color: #002451;
+    
+    --bg-color-secondary: #0e639c82;
+    --bg-color-third: #052c65;
+    
+    --bg-color-qn-input:#052c65;
+    --bg-color-user-chat:#052c65;
+    --text-color-user-chat: #ffffff;
+    --bg-color-answer:#0e639c82;
+    --bg-color-gradient-start:#1e49e2;
+    --bg-color-gradient-end:#00338d;
+    --bg-color-hd-ft:#001733;
+    --bg-color-sup:#fff;
+    --text-color-sup: #1e49e2;
+    --text-color: #ffffff;
+    --hd-ft-color:#d9d9d9;
+    --border-color:#fff;
+    --border-color-box:#aaa;
+    --text-color-third: #0078E9;
+    --background-color: white;
+    --background-color-primary: #00338d;
+    --answer-bubble-icon: url(assets/images/AIchatLogo_AnswerBubble-dark.svg);
+    --aichat-disclaimer-logo: url(assets/images/AIchatLogo_Disclaimer-dark.svg);
+    --aichat-newchat-session-icon: url(assets/images/new_chat_session_dark.svg);
+    --aichat-logo: url(assets/images/AIchatLogo-dark.svg);
+    
+  } */
+  
+  /*--- End of spectrumblue Theme ---*/
+
+
+body{
+    height: 100%;
+    margin: 0;
+    font-family: Open Sans,sans-serif;
+    color:var(--text-color) !important;
+    font-size: 14px;
+}
+app-example-list {
+    width: 100%;   
+   }
+
+.custom_scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom_scrollbar::-webkit-scrollbar-button:end:increment, ::-webkit-scrollbar-button:start:decrement {
+    display: block;
+    height: 0;
+    background-color: transparent;
+}
+
+.custom_scrollbar::-webkit-scrollbar-track {
+    margin: 5px 0;
+}
+
+.custom_scrollbar::-webkit-scrollbar-track-piece {
+    background-color: transparent;
+    -webkit-border-radius: 8px;
+}
+
+.custom_scrollbar::-webkit-scrollbar-thumb:vertical {
+    height: 50px;
+    background-color: #808080;
+    -webkit-border-radius: 8px;
+}
+
+.custom_scrollbar::-webkit-scrollbar-thumb:horizontal {
+    width: 50px;
+    background-color: #808080;
+    -webkit-border-radius: 8px;
+}
+.supContainer {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.supContainer:hover {
+    text-decoration: underline;
+}
+
+sup {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    vertical-align: top;
+    top: -1;
+    margin: 0px 2px;
+    min-width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--bg-color-sup);
+    color:#005EB8 ;
+    text-decoration-color: transparent;
+    outline: transparent solid 1px;
+    cursor: pointer;
+}
+app-prompt-message{
+    display: inline-block;
+    height: calc(100% - 38px);
+    width: 100%;
+}
+.btn_closed_dialog_box
+{
+    cursor: pointer;  
+}
+
+@media screen and (max-width: 800px) {
+    .display-none-mobile{
+        display: none !important;
+    }
+
+}

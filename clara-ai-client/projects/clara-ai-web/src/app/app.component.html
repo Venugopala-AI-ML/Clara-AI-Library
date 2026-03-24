@@ -1,0 +1,20 @@
+<div *ngIf="isLoggedIn">
+  <!-- enable this code to test prompt library directly -->
+  <!-- <lib-prompt-library  *ngIf="isAuthorized"></lib-prompt-library> -->
+<!-- <lib-prompt-improver *ngIf="isAuthorized"></lib-prompt-improver> -->
+<!-- <lib-dashboard-table *ngIf="isAuthorized"></lib-dashboard-table> -->
+<!-- <lib-full-prompt-library-wrapper  *ngIf="isAuthorized"></lib-full-prompt-library-wrapper> -->
+<!-- <lib-agent-library-wrapper *ngIf="isAuthorized"></lib-agent-library-wrapper> -->
+ <!-- <lib-create-new-agent *ngIf="isAuthorized"></lib-create-new-agent> -->
+<!-- uncoment below code to run ai-chat-workspace -->
+
+  <lib-aichat-workspace *ngIf="isAuthorized && isContextApplied" [Context]="context" [applicationId]="'d9983767-8ed1-4741-bd48-af9d7f0b8c6c'"></lib-aichat-workspace>
+
+  <!-- <div *ngIf="isAuthorized">
+    <button (click)="startListening()">Start</button>
+    <button (click)="stopListening()">Stop</button>
+    <button (click)="pauseListening()">Pause</button>
+    <p>Transcribed Text: {{ transcribedText }}</p>
+    <p>Language: {{ language }}</p>
+  </div> -->
+</div>

@@ -1,0 +1,47 @@
+.tabs {
+    display: flex;
+    flex-direction: column;
+
+    .tab {
+        cursor: pointer;
+        display: flex;
+        height: 40px;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        color:  #6c757d;
+        text-align: center;
+        font-family: "Open Sans";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+        width: 100%;
+        box-sizing: border-box;
+        border-top: 1px solid #C9D3F8; /* Add top border */
+        border-left: none; /* Remove left border */
+        border-right: none; /* Remove right border */
+        border-bottom: none; /* Remove bottom border */
+        .tile-flag
+        {
+            height: 24px;
+            width: 3px;
+            background: var(--Border-Cards-accent-primary, #63EBDA);
+            margin-right: 16px;
+        }
+    }
+    .selected-text {
+        color: #0C233C; /* Highlight selected text */
+    }
+    .tab:first-child {
+        border-top: none; /* Remove top border for the first tab */
+    }
+
+    .tab.active {
+        border-bottom: 4px;
+        background-color: #F5F6FA;
+        padding-left: 0px;
+    }
+    .tab:last-child{
+     border-bottom: 1px solid #C9D3F8;
+    }
+}

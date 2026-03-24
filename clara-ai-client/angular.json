@@ -1,0 +1,509 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "clara-ai-web": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/clara-ai-web",
+      "sourceRoot": "projects/clara-ai-web/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/clara-ai-web",
+            "index": "projects/clara-ai-web/src/index.html",
+            "browser": "projects/clara-ai-web/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/clara-ai-web/tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/clara-ai-web/src"
+              }
+            ],
+            "styles": [
+              "projects/clara-ai-web/src/styles.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kB",
+                  "maximumError": "4kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "clara-ai-web:build:production"
+            },
+            "development": {
+              "buildTarget": "clara-ai-web:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/clara-ai-web/tsconfig.spec.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/clara-ai-web/src"
+              }
+            ],
+            "styles": [
+              "projects/clara-ai-web/src/styles.css"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    },
+    "KPMGClaraAIChatWeb": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/aichatweb",
+      "sourceRoot": "projects/aichatweb/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/aichatweb",
+            "index": "projects/aichatweb/src/index.html",
+            "main": "projects/aichatweb/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "allowedCommonJsDependencies": [
+              "lodash",
+              "jsoneditor"
+            ],
+            "tsConfig": "projects/aichatweb/tsconfig.app.json",
+            "assets": [
+              "projects/aichatweb/src/favicon.ico",
+              "projects/aichatweb/src/assets",
+              "projects/aichatweb/src/web.config"
+            ],
+            "styles": [
+              "node_modules/@fontsource/open-sans/latin.css",
+              "projects/aichatweb/src/styles.css",
+              "projects/aichatweb/src/all.min.css",
+              "node_modules/jsoneditor/dist/jsoneditor.min.css",
+              "node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/primeng/resources/themes/lara-light-indigo/theme.css", 
+              "node_modules/primeng/resources/primeng.min.css",
+              "node_modules/quill/dist/quill.snow.css" ,
+              "node_modules/primeicons/primeicons.css" 
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "aichat-ccdev": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.ccdev.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "aichat-asv3": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.asv3.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "aichat-qa": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.qa.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "aichat-stage1": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.stage1.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "aichat-stage2": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.stage2.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "aichat-stage3": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.stage3.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "aichat-ema": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.ema.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "aichat-amr": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "10mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "projects/aichatweb/src/environments/environment.ts",
+                  "with": "projects/aichatweb/src/environments/environment.amr.ts"
+                }
+              ],
+              "outputHashing": "all"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "KPMGClaraAIChatWeb:build:production"
+            },
+            "development": {
+              "buildTarget": "KPMGClaraAIChatWeb:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "KPMGClaraAIChatWeb:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "web/aichatweb/tsconfig.spec.json",
+            "assets": [
+              "web/aichatweb/src/favicon.ico",
+              "web/aichatweb/src/assets"
+            ],
+            "styles": [
+              "web/aichatweb/src/styles.css"
+            ],
+            "scripts": []
+          }
+        }
+      }
+    },
+    "@kpmgclara-aichat-lib/prompt-library": {
+      "projectType": "library",
+      "root": "projects/prompt-library",
+      "sourceRoot": "projects/prompt-library/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/prompt-library/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/prompt-library/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/prompt-library/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/prompt-library/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    },
+    "@kpmgclara-aichat-lib/design-library": {
+      "projectType": "library",
+      "root": "projects/design-library",
+      "sourceRoot": "projects/design-library/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/design-library/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/design-library/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/design-library/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/design-library/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    },
+    "@kpmgclara-aichat-lib/feature-library": {
+      "projectType": "library",
+      "root": "projects/feature-library",
+      "sourceRoot": "projects/feature-library/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/feature-library/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/feature-library/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/feature-library/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/feature-library/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    },
+    "@kpmgclara-aichat-lib/full-prompt-library": {
+      "projectType": "library",
+      "root": "projects/full-prompt-library",
+      "sourceRoot": "projects/full-prompt-library/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/full-prompt-library/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/full-prompt-library/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/full-prompt-library/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "tsConfig": "projects/full-prompt-library/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

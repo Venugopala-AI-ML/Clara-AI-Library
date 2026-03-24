@@ -1,0 +1,32 @@
+.progressive-state-container {
+    display: flex;
+    height: 10px;
+    border: 1px solid var(--bg-btn-primary);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--font-btn-outline-secondary)
+    
+}
+
+.section:last-child {
+    border-right: none;
+}
+
+.blue {
+    background-color: var(--history-tab-icon-color-active);
+}
+
+.light-blue {
+    background-color: var(--border-primary);
+}
+
+.no-border {
+    border-right: none;
+}

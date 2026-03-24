@@ -1,0 +1,93 @@
+<div class="detailed-view-wrapper" data-testid="detailed_view_wrapper">
+    <div *ngIf="!isCustomPrompt" class="detailed-view-header" data-testid="detailed_view_header">
+        <div class="detailed-view-id" data-testid="detailed_view_id">{{promptDetails.Properties.PromptIdentifierId}}</div>
+        <div class="detailed-view-purpose" (click)="onPromptPurposeClick(promptDetails)" [title]="promptDetails.Name" data-testid="detailed_view_purpose">
+            <div data-testid="detailed_view_purpose_title">{{promptDetails.Name}}</div>
+            <div style="width: 24px">
+                <svg *ngIf="isPromptOpen" (click)="expandPrompt($event, promptDetails)" xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" viewBox="0 0 24 24" fill="none" data-testid="expand_icon_open">
+                    <path d="M16.6 14.8751L18 13.4751L12 7.4751L6 13.4751L7.4 14.8751L12 10.2751L16.6 14.8751Z" />
+                </svg>
+                <svg *ngIf="!isPromptOpen" (click)="expandPrompt($event, promptDetails)" xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" viewBox="0 0 24 24" fill="none" data-testid="expand_icon_closed">
+                    <path d="M9.12539 7.4L10.5254 6L16.5254 12L10.5254 18L9.12539 16.6L13.7254 12L9.12539 7.4Z" />
+                </svg>
+            </div>
+            <!-- <img [title]="staticTexts.PROMPT_DETAILED_VIEWER.VIEW_FULL_PROMPT" class="expand-prompt-icon" [src]="isPromptOpen ? renderIcon('chevronDown') : renderIcon('chevronRight')" alt="Icon" (click)="expandPrompt($event, promptDetails)"> -->
+        </div>
+    </div>
+    <div *ngIf="isCustomPrompt" class="detailed-view-header-custom" data-testid="detailed_view_header_custom">
+        <div class="detailed-view-purpose" (click)="onPromptPurposeClick(promptDetails)" [title]="promptDetails.Name" data-testid="detailed_view_purpose_custom">
+            <div data-testid="detailed_view_purpose_custom_title">{{promptDetails.Name}}</div>
+            <div style="width: 24px">
+                <svg *ngIf="isPromptOpen" (click)="expandPrompt($event, promptDetails)" xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" viewBox="0 0 24 24" fill="none" data-testid="expand_icon_open_custom">
+                    <path d="M16.6 14.8751L18 13.4751L12 7.4751L6 13.4751L7.4 14.8751L12 10.2751L16.6 14.8751Z" />
+                </svg>
+                <svg *ngIf="!isPromptOpen" (click)="expandPrompt($event, promptDetails)" xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" viewBox="0 0 24 24" fill="none" data-testid="expand_icon_closed_custom">
+                    <path d="M9.12539 7.4L10.5254 6L16.5254 12L10.5254 18L9.12539 16.6L13.7254 12L9.12539 7.4Z" />
+                </svg>
+            </div>
+            <!-- <img [title]="staticTexts.PROMPT_DETAILED_VIEWER.VIEW_FULL_PROMPT" class="expand-prompt-icon" [src]="isPromptOpen ? renderIcon('chevronDown') : renderIcon('chevronRight')" alt="Icon" (click)="expandPrompt($event, promptDetails)"> -->
+        </div>
+    </div>
+    <div class="detailed-view-footer" *ngIf="isPromptOpen" data-testid="detailed_view_footer">
+        <div class="detailed-view-prompt" data-testid="detailed_view_prompt">
+            <div *ngIf="!isEditable" class="prompt-description" data-testid="prompt_description">
+                {{promptDetails.Properties.LongPrompt}}
+            </div>
+            <div *ngIf="isEditable" class="prompt-description-edit" data-testid="prompt_description_edit">
+                <textarea id="autoresizing" [(ngModel)]="promptDetails.Properties.LongPrompt" (input)="adjustTextareaHeight()"
+                    #editTextArea [maxlength]="promptdefaultLength" data-testid="prompt_edit_textarea"></textarea>
+                <div *ngIf="isCustomPrompt" class="prompt-generate-count" data-testid="prompt_generate_count">
+                    <span>{{promptDetails.Properties.LongPrompt?.length}}</span>
+                    <span>/{{promptdefaultLength}}</span>
+                </div>
+            </div>
+            <div class="prompt-related-icons" data-testid="prompt_related_icons">
+                <svg *ngIf="!isEditable" xmlns="http://www.w3.org/2000/svg" width="24" style="cursor: pointer" height="25" viewBox="0 0 24 25" (click)="onPromptClick(promptDetails)"
+                    fill="none" data-testid="icon_send_to_chat">
+                    <path d="M18.5 2.30762H9.5C8.4 2.30762 7.5 3.20762 7.5 4.30762V16.3076C7.5 17.4076 8.4 18.3076 9.5 18.3076H18.5C19.6 18.3076 20.5 17.4076 20.5 16.3076V4.30762C20.5 3.20762 19.6 2.30762 18.5 2.30762ZM18.5 16.3076H9.5V4.30762H18.5V16.3076ZM3.5 15.3076V13.3076H5.5V15.3076H3.5ZM3.5 9.80762H5.5V11.8076H3.5V9.80762ZM10.5 20.3076H12.5V22.3076H10.5V20.3076ZM3.5 18.8076V16.8076H5.5V18.8076H3.5ZM5.5 22.3076C4.4 22.3076 3.5 21.4076 3.5 20.3076H5.5V22.3076ZM9 22.3076H7V20.3076H9V22.3076ZM14 22.3076V20.3076H16C16 21.4076 15.1 22.3076 14 22.3076ZM5.5 6.30762V8.30762H3.5C3.5 7.20762 4.4 6.30762 5.5 6.30762Z" />
+                </svg>
+                <svg *ngIf="!isEditable && isCustomPrompt" (click)="onEditPrompt(promptDetails)"
+                    xmlns="http://www.w3.org/2000/svg" width="24" height="25" viewBox="0 0 24 25" fill="none" data-testid="icon_edit_prompt">
+                    <path d="M15 16.3076L11 20.3076H21V16.3076H15Z" />
+                    <path d="M12.06 7.49762L3 16.5576V20.3076H6.75L15.81 11.2476L12.06 7.49762ZM5.92 18.3076H5V17.3876L12.06 10.3276L12.98 11.2476L5.92 18.3076Z" />
+                    <path d="M18.71 8.34762C19.1 7.95762 19.1 7.32762 18.71 6.93762L16.37 4.59762C16.17 4.39762 15.92 4.30762 15.66 4.30762C15.41 4.30762 15.15 4.40762 14.96 4.59762L13.13 6.42762L16.88 10.1776L18.71 8.34762Z" />
+                </svg>
+                <svg *ngIf="!isEditable && isCustomPrompt" (click)="onDeletePrompt()" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" data-testid="icon_delete_prompt">
+                    <path d="M7 20.9999C6.45 20.9999 5.97917 20.8041 5.5875 20.4124C5.19583 20.0208 5 19.5499 5 18.9999V5.99994H4V3.99994H9V2.99994H15V3.99994H20V5.99994H19V18.9999C19 19.5499 18.8042 20.0208 18.4125 20.4124C18.0208 20.8041 17.55 20.9999 17 20.9999H7ZM17 5.99994H7V18.9999H17V5.99994ZM9 16.9999H11V7.99994H9V16.9999ZM13 16.9999H15V7.99994H13V16.9999Z" />
+                </svg>
+                <svg *ngIf="isEditable" (click)="onSaveEdit()" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" data-testid="icon_save_edit">
+                    <rect x="0.888885" y="0.388672" width="23.1111" height="23.1111" rx="11.5556" />
+                    <path d="M16.9224 9.05469L10.8557 15.1214L7.82236 12.088" style="stroke: var(--history-tab-icon-color-active);fill: none;" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <svg *ngIf="isEditable" (click)="onCloseEdit()" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" data-testid="icon_close_edit">
+                    <rect x="0.888885" y="0.5" width="23.1111" height="23.1111" rx="11.5556" />
+                    <path d="M16.085 8.4199C15.8597 8.19456 15.4957 8.19456 15.2703 8.4199L12.445 11.2395L9.61965 8.41412C9.39432 8.18878 9.03032 8.18878 8.80499 8.41412C8.57965 8.63945 8.57965 9.00345 8.80499 9.22878L11.6303 12.0541L8.80499 14.8795C8.57965 15.1048 8.57965 15.4688 8.80499 15.6941C9.03032 15.9195 9.39432 15.9195 9.61965 15.6941L12.445 12.8688L15.2703 15.6941C15.4957 15.9195 15.8597 15.9195 16.085 15.6941C16.3103 15.4688 16.3103 15.1048 16.085 14.8795L13.2597 12.0541L16.085 9.22878C16.3045 9.00923 16.3045 8.63945 16.085 8.4199Z" />
+                </svg>
+
+
+
+                <!-- <img  *ngIf="!isEditable" [title]="staticTexts.PROMPT_DETAILED_VIEWER.SEND_TO_CHAT" [src]="renderIcon('copy')" alt="Icon"
+                    (click)="onSendPrompt(promptDetails)">
+                <img  *ngIf="!isEditable && (isAdmin || isCustomPrompt)" [title]="staticTexts.PROMPT_DETAILED_VIEWER.EDIT_PROMPT" [src]="renderIcon('pencil')" alt="Icon"
+                    (click)="onEditPrompt(promptDetails)">
+                <img  *ngIf="!isEditable && (isAdmin|| isCustomPrompt)" [title]="staticTexts.PROMPT_DETAILED_VIEWER.DELETE_PROMPT" [src]="renderIcon('deleteBoldBlue')"
+                    alt="Icon" (click)="onDeletePrompt(promptDetails)">
+                <img  *ngIf="isEditable" [title]="staticTexts.SAVE" [src]="renderIcon('tickInCircle')"
+                    alt="Icon" (click)="onSaveEdit(promptDetails)">
+                    <img  *ngIf="isEditable" [title]="staticTexts.CANCEL" [src]="renderIcon('closeInCircle')"
+                    alt="Icon" (click)="onCloseEdit()">  
+                       -->
+            </div>
+
+        </div>
+    </div>
+
+</div>

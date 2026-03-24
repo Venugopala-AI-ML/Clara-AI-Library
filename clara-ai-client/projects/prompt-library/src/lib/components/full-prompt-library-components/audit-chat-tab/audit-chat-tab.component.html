@@ -1,0 +1,7 @@
+<div class="tabs">
+    <div class="tab" *ngFor="let tab of tabs" [class.active]="tab.isSelected" (click)="selectTab(tab)" [attr.data-testid]="testLabel + '_' + tab.name + (tab.isSelected ? '_active' : '')">
+        <div *ngIf="leftFlag" class="tile-flag"></div>
+        <span [class.selected-text]="tab.isSelected">
+        {{ tab.name }}</span>
+    </div>
+</div>

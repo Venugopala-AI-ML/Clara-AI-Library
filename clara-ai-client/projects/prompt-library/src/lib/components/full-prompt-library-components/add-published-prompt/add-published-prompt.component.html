@@ -1,0 +1,72 @@
+<div class="prompt-add-container">
+    <div class="prompt-add-wrapper">
+        <div class="prompt-left-box">
+            <div class="prompt-create-label">
+                Conversation Styles <span style="color:red">*</span>
+            </div>
+            <div style="display: flex;">
+                <div *ngFor="let option of conversationStyles" style="display: flex;padding-left: 16px; ">
+                    <lib-checkbox [checked]="option.selected" (checkedChange)="statusChange(option)"></lib-checkbox>
+                    {{option.name}}<br>
+                </div>
+            </div>
+
+            <div class="prompt-idea-model" style="display: flex;">
+                <div style="width: 150px;">
+                    Model :
+                </div>
+
+                <!-- <div class="prompt-idea-model-check" style="display: flex;"> -->
+                <div *ngFor="let option of promptModel" style="display: flex;padding-left: 16px;">
+                    <lib-checkbox [checked]="option.selected" (checkedChange)="statusChange(option)"></lib-checkbox>
+                    {{option.name}}<br>
+                </div>
+                <!-- </div> -->
+            </div>
+
+            <div class="prompt-add-label" style="width: 50%;">
+                ID<span style="color:red">*</span>
+            </div>
+
+            <lib-input-textbox class="prompt-inputbox" [value]="promptId" placeholder="Id"
+                [outline]="'none'"></lib-input-textbox>
+
+            <div class="prompt-add-label">
+                Prompt Purpose<span style="color:red">*</span>
+            </div>
+            <div style="width: 50%;">
+                <lib-input-textbox class="prompt-inputbox" [value]="promptPurpose" placeholder="promptPurpose"
+                    [outline]="'none'"></lib-input-textbox>
+            </div>
+
+            <div class="prompt-add-label">
+                Assistant Purpose<span style="color:red">*</span>
+            </div>
+            <div class="prompt-add-textarea">
+                <lib-text-area [autoResize]="false" [rows]="10" placeholder="Prompt" [maxLength]="100">
+                </lib-text-area>
+            </div>
+
+        </div>
+        <div class="prompt-right-box">
+            <div class="prompt-add-label">
+                Prompt<span style="color:rgb(243, 192, 192)">*</span>
+            </div>
+            <div class="prompt-add-textarea">
+                <lib-text-area [autoResize]="false" [rows]="10" placeholder="Prompt" [maxLength]="100">
+                </lib-text-area>
+            </div>
+
+        </div>
+
+        
+
+    </div>
+    <div class="save-prompt-button">
+        <lib-audit-button text="Reset" (handleClick)="CancelPrompt()" bgColor="#FBFBFB" textColor="#1E49E2"
+            [borderRadius]="4" borderColor="#1E49E2"></lib-audit-button>
+        <lib-audit-button text="Save"  (handleClick)="saveCustomPrompt()"
+           [borderRadius]="4" bgColor="#1E49E2"
+            textColor="#FBFBFB"></lib-audit-button>
+    </div>
+</div>

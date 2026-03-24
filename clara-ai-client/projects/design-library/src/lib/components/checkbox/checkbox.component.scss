@@ -1,0 +1,20 @@
+.custom-checkbox {
+  display: flex;
+  align-items: center;
+}
+
+.custom-checkbox input[type="checkbox"] {
+  margin-right: 10px;
+  accent-color: var(--bg-btn-primary);
+
+}
+
+.custom-checkbox input[type="checkbox"]:checked {
+  color: var(--bg-main);
+  accent-color: var(--bg-btn-primary);
+
+}
+
+.custom-checkbox label {
+  cursor: pointer;
+}

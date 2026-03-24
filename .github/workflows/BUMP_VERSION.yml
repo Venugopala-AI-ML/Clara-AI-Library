@@ -1,0 +1,35 @@
+name: Bump Version for Affected Sub-Projects
+
+on:
+  push:
+    branches:
+      - main  
+      - dev
+      - task/versioning
+
+jobs:
+  detect-and-bump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Ensures full commit history for diffing
+
+      - name: Set Up Python & PDM
+        uses: pdm-project/setup-pdm@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install bumpversion and click
+        run: |
+            python -m pip install --upgrade pip
+            pip install bumpversion click urlpath rich toml
+
+      - name: Execute Helper Script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+            git config --global user.name ${{ github.actor }}
+            git config --global user.email ${{ github.actor }}@kpmg.com
+            python -m clara_api_server.workflow_helpers.bump_version_helper bump

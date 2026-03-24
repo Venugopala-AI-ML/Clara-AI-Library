@@ -1,0 +1,75 @@
+/* filepath: /c:/Users/sarathks3/Documents/clara-ai-library/Clara-AI-Library/clara-ai-client/projects/prompt-library/src/lib/shared/tabs/tabs.component.scss */
+.tabs-container {
+    display: grid;
+
+}
+
+.horizontal {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+}
+
+.vertical {
+    grid-template-rows: repeat(auto-fit, minmax(50px, 1fr));
+}
+
+.tab {
+    cursor: pointer;
+    display: flex;
+    padding: 15px 19px;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid var(--border-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    color: var(--font-primary);
+}
+
+.horizontal .tab:not(:last-child) {
+    border-right: 1px solid var(--border-primary);
+
+}
+
+.vertical .tab:not(:last-child) {
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.tab.selected {
+    font-weight: 800;
+    border-bottom: 1px solid var(--bg-btn-primary);
+
+}
+
+.capsule-tabs-container {
+    display: flex;
+    border: 1px solid #e0e0e0;
+    border-radius: 25px;
+    overflow: hidden;
+    width: fit-content;
+    font-family: "Open Sans";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px;
+    /* 150% */
+    letter-spacing: 0.2px;
+}
+
+.capsule-tab {
+    padding: 4px 16px;
+    cursor: pointer;
+    // color: #888888;
+    color:var(--font-primary);
+
+}
+
+.capsule-selected {
+    background-color: var(--bg-btn-primary);
+    border-radius: 25px;
+    color: #ffffff;
+
+    /* Blue color */
+    // color: var(--bg-main);
+    /* White text */
+}

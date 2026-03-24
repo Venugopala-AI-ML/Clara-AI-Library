@@ -1,0 +1,60 @@
+<div class="single-select-dropdown">
+    <div class="dropdown-toggle" (click)="toggleDropdown()">
+        <div class="selected-option">
+            <span class="selected-option-content" [title]="selectedOption ? selectedOption.name : defaultPlaceholder">{{
+                selectedOption ?
+                selectedOption.name : defaultPlaceholder }}</span>
+        </div>
+        <div class="dropdown-arrow" (click)="onArrowClick($event)">
+            <!-- <audit-chat-icon appearance="icon" [icon]="getIcon('mdiChevronDown')" [classSize]="'large'">
+            </audit-chat-icon> -->
+            <svg *ngIf="showDropdown" width="25" height="25" viewBox="0 0 25 25" fill="none"
+                xmlns="http://www.w3.org/2000/svg" style="transform: rotate(180deg);">
+                <g id="Chevron Down">
+                    <path id="Vector"
+                        d="M12.0625 15.9386L6.0625 9.93857L7.4625 8.53857L12.0625 13.1386L16.6625 8.53857L18.0625 9.93857L12.0625 15.9386Z"
+                        />
+                </g>
+            </svg>
+            <svg *ngIf="!showDropdown" width="24" height="25" viewBox="0 0 24 25" fill="none"
+                xmlns="http://www.w3.org/2000/svg" style="transform: rotate(90deg);">
+                <g id="Chevron Up">
+                    <path id="Vector"
+                        d="M9.12539 8.09238L10.5254 6.69238L16.5254 12.6924L10.5254 18.6924L9.12539 17.2924L13.7254 12.6924L9.12539 8.09238Z"
+                     />
+                </g>
+            </svg>
+        </div>
+    </div>
+    <div class="dropdown-menu" *ngIf="showDropdown" [id]="componentId">
+        <div class="search-container" *ngIf="enableSearch">
+            <input class="search-bar" type="text" [(ngModel)]="searchText" (input)="filterOptions()"
+                placeholder="{{searchPlaceholderText}}" />
+        </div>
+        <div class="options-container-wrapper">
+            <div class="options-container" [class.scrollable]="options.length > maxItems">
+                <div class="option" *ngFor="let option of options; let last = last" (click)="emitSelected(option)"
+                    [ngClass]="{ 'last-option': last }">
+                    <div class="option-label" [class.selected]="selectedOption === option">
+                        <div class="option-text" [title]="option.name"> {{ option.name }} </div>
+                        <div class="actions-wrapper" *ngIf="actionList.length>0">
+                            <div class="drop-down-option-icon" *ngFor="let action of actionList">
+                                <!-- <img [src]="renderIcon(action.iconSrc)" alt="Icon"
+                                    (click)="onActionClick(action, option)"> -->
+                                <div (click)="onActionClick(action, option)" [innerHTML]="getSanitizedSvg(pencil)">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="custom-option" *ngIf="allowCustomOption">
+                    <div class="option-label-custom">
+                        <input class="custom-option-input" type="text" [(ngModel)]="customOptionName"
+                            (keyup.enter)="addCustomOption()" [placeholder]="customOptionPlaceholder" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

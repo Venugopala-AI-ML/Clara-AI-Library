@@ -1,0 +1,129 @@
+<div class="prompt-idea-container">
+    <div class="prompt-idea-wrapper">
+        <div class="prompt-idea-box">
+
+            <div class="prompt-idea-KCW" data-testid="prompt_idea_kcw_header">
+                {{'promptLibrary.kcwScreen' | claraAiTranslate :(translateData$ | async)}}
+                <div class="prompt-idea-KCW-textbox" data-testid="prompt_idea_kcw_textbox">
+                    <!-- <lib-input-textbox></lib-input-textbox> -->                    
+                    <lib-input-textbox class="prompt-inputbox" [value]="kcwScreenText"
+                        [placeholder]="'promptLibrary.kcwPlaceholder' | claraAiTranslate :(translateData$ | async)" (valueChange)="kcwScreenText=$event"
+                        [outline]="'none'" [maxLength]="promptIdeaKCWLimit" [testLabel] = "'kcw_placeholder'"></lib-input-textbox>
+                </div>
+
+            </div>
+
+            <div class="prompt-idea-setter" data-testid="prompt_idea_setter">
+                <div data-testid="prompt_idea_setter_header">
+                    {{'promptLibrary.standardSetter' | claraAiTranslate :(translateData$ | async)}}
+                    <span style="color:var(--error-count)">*</span>
+                </div>
+                
+                <div class="prompt-idea-setter-check" style="display: flex;" data-testid="prompt_idea_setter">
+                    <div *ngFor="let option of standardSetters" style="display: flex; padding-right: 16px;" [attr.data-testid]="'prompt_idea_setter' + option.name">
+                        <!-- <lib-checkbox [checked]="option.selected" (checkedChange)="statusSetterChange(option)"></lib-checkbox>s -->
+                         <lib-radio-button [label]="option.name" [value]="option.value" [name]="option.name"
+                            [checked]="option.selected ? option.selected : false" [attr.data-testid]="'prompt_idea_setter_check_' + option.name + (option.selected ? '_selected' : '')" (onChange)="statusSetterChange(option)">
+                        </lib-radio-button>
+                       <br>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prompt-idea-purpose-category" data-testid="prompt_idea_purpose_category">
+                <div class="prompt-idea-purpose" data-testid="prompt_idea_purpose_header">
+                    {{'promptLibrary.promptPurpose' | claraAiTranslate :(translateData$ | async)}}
+                    <span style="color:var(--error-count)">*</span>
+                </div>
+                <div class="prompt-idea-purpose-textbox" data-testid="prompt_idea_purpose_textbox">
+                    <lib-input-textbox class="prompt-inputbox" [value]="promptPurpose"
+                        [placeholder]="'promptLibrary.promptPurposePlaceholder' | claraAiTranslate :(translateData$ | async)" (valueChange)="promptPurpose=$event"
+                        [outline]="'none'" [testLabel] = "'prompt_idea_purpose_placeholder'" [maxLength]="promptIdeaPromptPurposeLimit"></lib-input-textbox>
+                </div>
+                <div class="prompt-idea-primary" data-testid="prompt_idea_primary_header">
+                    {{'promptLibrary.primaryCategory' | claraAiTranslate :(translateData$ | async)}}
+                </div>
+                <div class="prompt-idea-primary-textbox" data-testid="prompt_idea_primary_textbox">
+                    <lib-input-textbox class="prompt-inputbox" [value]="primaryCategory"
+                        [placeholder]="'promptLibrary.primaryCategoryPlaceholder' | claraAiTranslate :(translateData$ | async)" (valueChange)="primaryCategory=$event"
+                        [outline]="'none'" [maxLength]="promptIdeaPrimaryCategoryLimit" [testLabel] = "'prompt_idea_primary_placeholder'"></lib-input-textbox>
+                </div>
+            </div>
+
+            <div class="prompt-idea-prompt" data-testid="prompt_idea_prompt_header">
+                <div>
+                    {{'promptLibrary.prompt' | claraAiTranslate :(translateData$ | async)}}
+                    <span style="color:var(--error-count)">*</span>
+                </div>
+                <div class="prompt-idea-prompt-check" data-testid="prompt_idea_prompt_textbox">
+                    <lib-text-area [(value)]="promptText" [autoResize]="false" [rows]="5"   [testLabel] = "'prompt_idea_prompt_textbox_placeholder'"
+                    [placeholder]="'promptLibrary.promptIdeaPromptPlaceholder' | claraAiTranslate :(translateData$ | async)" [maxLength]="promptIdeaPromptLimit">
+                    </lib-text-area>
+                </div>
+            </div>
+
+            <div class="prompt-idea-settings" data-testid="prompt_idea_settings_header">
+                {{'promptLibrary.settings' | claraAiTranslate :(translateData$ | async)}}
+                <div class="prompt-idea-model" style="display: flex;" data-testid="prompt_idea_model">
+                   <div style="width: 170px;">
+                      {{'promptLibrary.model' | claraAiTranslate :(translateData$ | async)}}
+                      <span style="color:var(--error-count)">*</span>
+                   </div>
+                    
+                    <div class="prompt-idea-model-check" style="display: flex;">
+                        <div *ngFor="let option of promptModel" style="display: flex;padding-left: 16px;" [attr.data-testid]="'model-' + option.name">
+                            <lib-radio-button [label]="option.name" [attr.data-testid]="'prompt_idea_model_checkbox_' + option.name + (option.selected ? '_selected' : '')"  [value]="option.value" [name]="option.name"
+                            [checked]="option.selected ? option.selected : false" (onChange)="statusModelChange($event)">
+                        </lib-radio-button>
+                            <!-- <lib-checkbox [checked]="option.selected"
+                                (checkedChange)="statusModelChange(option)"></lib-checkbox>
+                            {{'option.name' | claraAiTranslate :(translateData$ | async)}} -->
+                            <br>
+                        </div>
+                    </div>
+                </div>
+                <div class="prompt-idea-converstion" style="display: flex;" data-testid="prompt_idea_converstion">
+                    <div style="width: 170px;">
+                        {{reasonModel? ('agentLibrary.reasoningEffort' | claraAiTranslate :(translateData$ | async)):('promptLibrary.conversationStyle' | claraAiTranslate :(translateData$ | async))}}
+                        {{reasonModel?":":""}}
+                        <span style="color:var(--error-count)">*</span>
+                    </div>
+                    
+                    <div class="prompt-idea-converstion-check" style="display: flex;">
+                        <div *ngFor="let option of conversationStyles" style="display: flex;padding-left: 16px;" [attr.data-testid]="'conversation-style-' + option.name">
+                            <lib-radio-button [label]="option.name" [value]="option.value" [name]="option.name" [attr.data-testid]="'prompt_idea_setter_checkbox_' + option.name + (option.selected ? '_selected' : '')"
+                            [checked]="option.selected ? option.selected : false" (onChange)="statusConversationChange($event)">
+                        </lib-radio-button>
+                        <!-- <lib-checkbox [checked]="option.selected" (checkedChange)="statusConversationChange(option)"></lib-checkbox>
+                        {{option.name' | claraAiTranslate :(translateData$ | async)}}<br> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+              <div class="prompt-idea-comment" data-testid="prompt_idea_prompt_header">
+                 <div>
+                    {{'promptLibrary.comment' | claraAiTranslate :(translateData$ | async)}}
+                </div>
+                <div class="prompt-idea-comment-check" data-testid="comment_textbox">
+                    <lib-text-area [(value)]="comments" [autoResize]="false" [rows]="5" [testLabel] = "'comment_textbox_placeholder'"
+                    [placeholder]="'promptLibrary.commentPlaceholder' | claraAiTranslate :(translateData$ | async)" [maxLength]="promptCommentsLimit">
+                    </lib-text-area>
+                </div>
+            </div>
+            <!-- <div class="prompt-idea-persona">
+                 {{'promptLibrary.persona' | claraAiTranslate :(translateData$ | async)}}
+                <div *ngIf="personaList.length!=0" class="prompt-idea-persona-dropdown">
+                    <single-select-dropdown [options]="personaList" (selectionChange)="personaChange($event)" ></single-select-dropdown>
+                </div>
+            </div> -->
+            <div class="save-prompt-button" data-testid="prompt_idea_buttons">
+                <lib-audit-button [text]="'promptLibrary.reset' | claraAiTranslate :(translateData$ | async)" [testLabel] = "'prompt_idea_button'" (handleClick)="reset()"  [borderRadius]="4" 
+                    bgColor="var(--bg-main)" textColor="var(--history-tab-icon-color-active)" borderColor="var(--history-tab-icon-color-active)"></lib-audit-button>
+                <lib-audit-button [text]="'promptLibrary.save' | claraAiTranslate :(translateData$ | async)" [testLabel] = "'prompt_idea_button'" [disable]="enableSubmit()" [attr.data-testid]= "enableSubmit() ? 'prompt-idea_save_button_disable': 'prompt-idea_save_button_enable'"(handleClick)="submitPromptIdea()"
+                    [borderRadius]="4" ></lib-audit-button>
+            </div>
+
+        </div>
+        <lib-loading-spinner [show]="showLoadingSpinner" data-testid="loading-spinner"></lib-loading-spinner>
+    </div>
+</div>

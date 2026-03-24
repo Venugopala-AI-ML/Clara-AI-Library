@@ -1,0 +1,84 @@
+.prompt-idea-container {
+    display: flex;
+    padding: 8px;
+    margin-top: 6rem;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    border-radius: 4px;
+    border: 1px solid var(--Aliases-Border-border-primary, #C9D3F8);
+    background: var(--Aliases-Background-bg-primary-lightest, #FFF);
+
+    .prompt-idea-wrapper {
+        display: flex;
+        width: 1403px;
+        padding: 24px 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: 1 0 0;
+        border-radius: 4px;
+        background: var(--Aliases-Background-bg-primary-light-10, #F5F6FA);
+        .prompt-idea-box {
+            display: flex;
+            padding-left: 16px;
+            align-items: center;
+            align-content: center;
+            align-self: stretch;
+            flex-wrap: wrap;
+            gap:2rem;
+            .prompt-idea-KCW {
+                display: flex;
+                width: 47%;
+                height: 82px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .prompt-idea-setter {
+                display: flex;
+                width: 47%;
+                height: 82px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .prompt-idea-purpose-category{
+                display: flex;
+                width: 47%;
+                height: 128px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .prompt-idea-prompt{
+                display: flex;
+                width: 47%;
+                height: 128px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .prompt-idea-settings{
+                display: flex;
+                width: 47%;
+                flex-direction: column;
+                gap: 8px;
+                .prompt-idea-prompt-check{
+
+                }
+            }
+            .prompt-idea-persona{
+                display: flex;
+                width: 47%;
+                height: 82px;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .save-prompt-button {
+                display: flex;
+                justify-content: flex-end;
+                padding-top: 3px;
+                border-top: .1px solid #C9D3F8;
+                padding: 2rem;
+                gap: 1rem;
+                width: 100%;
+            }
+        }
+    }
+}

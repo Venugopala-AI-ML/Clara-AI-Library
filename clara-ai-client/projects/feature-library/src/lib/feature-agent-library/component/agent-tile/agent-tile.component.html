@@ -1,0 +1,81 @@
+<div (click)="flipCard()" [class.flipped]="frontSide"  [ngClass]="{'flipped-side': frontSide}" class="agent-tile-container" [attr.data-testid]="'agent_flip_card'" >
+    <div class="flipper">
+        <div class="agent-tile-content front">
+            <div class="tile-left">
+                <div class="tile-heading">
+                    <div class="tile-name">
+                        <div class="tile-name-details">
+                            <div class="tile-name-border"></div>
+                            <div [ngClass]="{'tile-name-border': frontSide}"></div>
+                            <div class="tile-name-text" [title]="agentInfo.Name" [attr.data-testid]="agentInfo.Name" >{{agentInfo.Name}}</div>
+                        </div>
+                        <div title="{{getTileAvailabilityToolTip(agentInfo)}}" class="tile-type" [ngClass]="'tile-type-' + agentInfo.Availability">{{getTileAvailability(agentInfo)}}</div>
+                    </div>
+                    <div class="tile-heading-icons">
+                        <div *ngIf="agentInfo.IsDeletableAgent" class="edit-tile"
+                              (click)="onDeleteAgent(agentInfo, $event)" [attr.data-testid]="'agent_delete_card'" >
+                        <div [title]=" 'agentLibrary.delete' | claraAiTranslate :(translateData$ | async)"
+                            [innerHTML]="getSanitizedSvg(deleteIcon)"></div>
+                    </div>
+                        <div *ngIf="agentInfo.IsEditableAgent" class="edit-tile" (click)="onEditAgent(agentInfo, $event)"
+                        [attr.data-testid]="'agent_edit_card'">
+                            <div [title]=" 'agentLibrary.editAgent' | claraAiTranslate :(translateData$ | async)"
+                                [innerHTML]="getSanitizedSvg(pencil)"></div>
+                        </div>
+
+                        <div (click)="onFlipAgent(agentInfo)" [attr.data-testid]="'agent_flip_icon_card'">
+                            <div class="flip-tile" [title]=" 'agentLibrary.flip' | claraAiTranslate :(translateData$ | async)" [innerHTML]="getSanitizedSvg(flipGrey)">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="tile-description" title="{{agentInfo.Description}}">{{agentInfo.Description}}</div>
+            </div>
+            <div class="tile-right">
+                <div (click)="onViewSkillsClick($event)" class="view-kill-button" [attr.data-testid]="'agent_view_skill_card'">{{ 'agentLibrary.viewSkills' | claraAiTranslate :(translateData$ | async)}}</div>
+                <div (click)="onLearnMoreClick($event)" class="learn-more-button" [attr.data-testid]="'agent_learn_more_card'">{{ 'agentLibrary.learnMore' | claraAiTranslate :(translateData$ | async)}}</div>
+                <div [ngClass]="{'disabled': !enableUseButton(agentInfo)}" class="use-button" (click)="onAgentSelect(agentInfo, $event)"
+                [attr.data-testid]="'agent_use_card'">{{ 'agentLibrary.use' | claraAiTranslate :(translateData$ | async)}}</div>
+            </div>
+        </div>
+        <div class="agent-tile-content-back back">
+            <div class="skill-label-container">
+                <div class="skill-label">
+                    <div class="skill-label-text">{{ 'agentLibrary.skills' | claraAiTranslate :(translateData$ | async)}}</div>
+                </div>
+                <div class="cursor-pointer" [title]="FLIP" [innerHTML]="getSanitizedSvg(flipback)"></div>
+            </div>
+            <div class="functional-area-container">
+                <div class="functional-area">{{ 'agentLibrary.functionalArea' | claraAiTranslate :(translateData$ | async)}}:</div>
+                <!-- below div should contain functional area value, which has to come from backend -->
+                <div class="functional-area-name" *ngIf="agentInfo.FunctionalArea">{{agentInfo.FunctionalArea}}</div>
+            </div>
+            <div class="functional-footer">
+                <ng-container *ngFor="let item of agentInfo.ToolDetails">
+                    <button class="skill-button">{{item.DisplayName}}</button>
+                </ng-container>
+            </div>
+
+        </div>
+    </div>
+</div>
+<ng-container *ngIf="showAgentLibraryPopUp">
+    <agent-library-details-modal [show]="showAgentLibraryPopUp" [agentLibraryDetails]="agentInfo"
+        (close)="closeAgentLibraryIcon()">
+    </agent-library-details-modal>
+</ng-container>
+<lib-modal [visible]="deleteTileDialog" [body]="dialogBodyTemplate" (close)="deleteTileDialog=false"
+    dialogTitle="{{ 'agentLibrary.agentDeleteConfirmation' | claraAiTranslate :(translateData$ | async)}}" [size]="'medium'">
+</lib-modal>
+<ng-template #dialogBodyTemplate>
+    <div class="dialog-body">
+        <div class="dialog-text">
+            {{'agentLibrary.deleteModelMsg' | claraAiTranslate :(translateData$ | async)}}
+        </div>
+        <div class="dialog-button-container">
+            <button class="dialog-button" [attr.data-testid]="'agent_delete_confirm_card'" (click)="onAgentDelete()">{{'agentLibrary.yes' | claraAiTranslate :(translateData$ | async)}}</button>
+            <button class="dialog-button" [attr.data-testid]="'agent_delete_cancel_card'" (click)="deleteTileDialog=false">{{'agentLibrary.no'| claraAiTranslate :(translateData$ | async)}}</button>
+        </div>
+    </div>
+</ng-template>

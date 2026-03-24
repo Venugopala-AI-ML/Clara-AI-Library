@@ -1,0 +1,635 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>clara_api_server.workflow_helpers package &mdash; clara-ai-library 5/1/2025 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=cfd453e4"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="knowledgebase_index_scripts package" href="knowledgebase_index_scripts.html" />
+    <link rel="prev" title="clara_api_server.kpmg_app_cli package" href="clara_api_server.kpmg_app_cli.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            clara-ai-library
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="clara_api_server.html">clara_api_server package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="clara_api_server.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="clara_api_server.jupyter_helpers.html">clara_api_server.jupyter_helpers package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="clara_api_server.kpmg_app_cli.html">clara_api_server.kpmg_app_cli package</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">clara_api_server.workflow_helpers package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-clara_api_server.workflow_helpers.build_packages">clara_api_server.workflow_helpers.build_packages module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-clara_api_server.workflow_helpers.build_version_files">clara_api_server.workflow_helpers.build_version_files module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-clara_api_server.workflow_helpers.bump_version_helper">clara_api_server.workflow_helpers.bump_version_helper module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-clara_api_server.workflow_helpers.package_logic">clara_api_server.workflow_helpers.package_logic module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-clara_api_server.workflow_helpers.precache_tiktoken">clara_api_server.workflow_helpers.precache_tiktoken module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-clara_api_server.workflow_helpers.rebuild_lockfiles">clara_api_server.workflow_helpers.rebuild_lockfiles module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-clara_api_server.workflow_helpers">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="clara_api_server.html#module-clara_api_server">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="knowledgebase_index_scripts.html">knowledgebase_index_scripts package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="packages.html">packages package</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rag_engine.html">rag_engine</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">clara-ai-library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="clara_api_server.html">clara_api_server package</a></li>
+      <li class="breadcrumb-item active">clara_api_server.workflow_helpers package</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/source/clara_api_server.workflow_helpers.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="clara-api-server-workflow-helpers-package">
+<h1>clara_api_server.workflow_helpers package<a class="headerlink" href="#clara-api-server-workflow-helpers-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+</section>
+<section id="module-clara_api_server.workflow_helpers.build_packages">
+<span id="clara-api-server-workflow-helpers-build-packages-module"></span><h2>clara_api_server.workflow_helpers.build_packages module<a class="headerlink" href="#module-clara_api_server.workflow_helpers.build_packages" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.build_packages">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">build_packages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">move_artifacts_to</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.build_packages" title="Link to this definition"></a></dt>
+<dd><p>Build all packages in the project.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.build_project">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">build_project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'both'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">move_artifacts_to</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.build_project" title="Link to this definition"></a></dt>
+<dd><p>Build the project in the given path.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.clean_existing_build_artifacts">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">clean_existing_build_artifacts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.clean_existing_build_artifacts" title="Link to this definition"></a></dt>
+<dd><p>Clean the existing build artifacts in the project.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.collect_package_paths">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">collect_package_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_package</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.collect_package_paths" title="Link to this definition"></a></dt>
+<dd><p>Collect all packages in the project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.collect_package_versions">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">collect_package_versions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.collect_package_versions" title="Link to this definition"></a></dt>
+<dd><p>Collect the versions of all packages in the project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.create_toml_backups">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">create_toml_backups</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.create_toml_backups" title="Link to this definition"></a></dt>
+<dd><p>Create backups of the pyproject.toml files in the project.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.edit_local_dependencies">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">edit_local_dependencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">package_versions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.edit_local_dependencies" title="Link to this definition"></a></dt>
+<dd><p>Edit the local dependencies in the pyproject.toml files in the project.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.remove_toml_backups">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">remove_toml_backups</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.remove_toml_backups" title="Link to this definition"></a></dt>
+<dd><p>Remove backups of the pyproject.toml files in the project.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_packages.restore_toml_backups">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_packages.</span></span><span class="sig-name descname"><span class="pre">restore_toml_backups</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_packages.restore_toml_backups" title="Link to this definition"></a></dt>
+<dd><p>Restore backups of the pyproject.toml files in the project.</p>
+</dd></dl>
+
+</section>
+<section id="module-clara_api_server.workflow_helpers.build_version_files">
+<span id="clara-api-server-workflow-helpers-build-version-files-module"></span><h2>clara_api_server.workflow_helpers.build_version_files module<a class="headerlink" href="#module-clara_api_server.workflow_helpers.build_version_files" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_version_files.build_package">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_version_files.</span></span><span class="sig-name descname"><span class="pre">build_package</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">package_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_version_files.build_package" title="Link to this definition"></a></dt>
+<dd><p>Build the project in the given path.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_version_files.build_packages">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_version_files.</span></span><span class="sig-name descname"><span class="pre">build_packages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">package_versions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_version_files.build_packages" title="Link to this definition"></a></dt>
+<dd><p>Build all packages in the project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_version_files.get_includes">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_version_files.</span></span><span class="sig-name descname"><span class="pre">get_includes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">package_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_version_files.get_includes" title="Link to this definition"></a></dt>
+<dd><p>Get the paths to the __init__.py files in the package.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.build_version_files.get_version_file_paths">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.build_version_files.</span></span><span class="sig-name descname"><span class="pre">get_version_file_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">package_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.build_version_files.get_version_file_paths" title="Link to this definition"></a></dt>
+<dd><p>Get the paths to the __version.py files in the package.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">List</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-clara_api_server.workflow_helpers.bump_version_helper">
+<span id="clara-api-server-workflow-helpers-bump-version-helper-module"></span><h2>clara_api_server.workflow_helpers.bump_version_helper module<a class="headerlink" href="#module-clara_api_server.workflow_helpers.bump_version_helper" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">BumpVersionType</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">StrEnum</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.MAJOR">
+<span class="sig-name descname"><span class="pre">MAJOR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'major'</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.MAJOR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.MINOR">
+<span class="sig-name descname"><span class="pre">MINOR</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'minor'</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.MINOR" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.NONE">
+<span class="sig-name descname"><span class="pre">NONE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.NONE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.PATCH">
+<span class="sig-name descname"><span class="pre">PATCH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'patch'</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.PATCH" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.PRE_RELEASE">
+<span class="sig-name descname"><span class="pre">PRE_RELEASE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'pre-release'</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType.PRE_RELEASE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">CommitFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">additions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deletions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">changes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blob_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">raw_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contents_url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.additions">
+<span class="sig-name descname"><span class="pre">additions</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.additions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.blob_url">
+<span class="sig-name descname"><span class="pre">blob_url</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">URL</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.blob_url" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.changes">
+<span class="sig-name descname"><span class="pre">changes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.changes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.contents_url">
+<span class="sig-name descname"><span class="pre">contents_url</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">URL</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.contents_url" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.deletions">
+<span class="sig-name descname"><span class="pre">deletions</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.deletions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.filename">
+<span class="sig-name descname"><span class="pre">filename</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.filename" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.patch">
+<span class="sig-name descname"><span class="pre">patch</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.patch" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.raw_url">
+<span class="sig-name descname"><span class="pre">raw_url</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">URL</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.raw_url" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.sha">
+<span class="sig-name descname"><span class="pre">sha</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.sha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.CommitFile.status">
+<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">GitCommit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distinct</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timestamp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">committer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tree_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modified</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.author">
+<span class="sig-name descname"><span class="pre">author</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor" title="clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor"><code class="xref py py-class docutils literal notranslate"><span class="pre">GitCommitAuthor</span></code></a></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.author" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.committer">
+<span class="sig-name descname"><span class="pre">committer</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor" title="clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor"><code class="xref py py-class docutils literal notranslate"><span class="pre">GitCommitAuthor</span></code></a></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.committer" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.distinct">
+<span class="sig-name descname"><span class="pre">distinct</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.distinct" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.id">
+<span class="sig-name descname"><span class="pre">id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.message">
+<span class="sig-name descname"><span class="pre">message</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.message" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.modified">
+<span class="sig-name descname"><span class="pre">modified</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code><span class="pre">[</span><a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile" title="clara_api_server.workflow_helpers.bump_version_helper.CommitFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">CommitFile</span></code></a><span class="pre">]</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.modified" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.timestamp">
+<span class="sig-name descname"><span class="pre">timestamp</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.timestamp" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.tree_id">
+<span class="sig-name descname"><span class="pre">tree_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.tree_id" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommit.url">
+<span class="sig-name descname"><span class="pre">url</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">URL</span></code></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit.url" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">GitCommitAuthor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Unknown'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">email</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Unknown'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">username</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'Unknown'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor.email">
+<span class="sig-name descname"><span class="pre">email</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Unknown'</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor.email" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Unknown'</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor.username">
+<span class="sig-name descname"><span class="pre">username</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Unknown'</span></em><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommitAuthor.username" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.determine_bump_type">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">determine_bump_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.determine_bump_type" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType" title="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType"><code class="xref py py-class docutils literal notranslate"><span class="pre">BumpVersionType</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.determine_bump_type_from_message">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">determine_bump_type_from_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.determine_bump_type_from_message" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType" title="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType"><code class="xref py py-class docutils literal notranslate"><span class="pre">BumpVersionType</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.get_affected_packages">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">get_affected_packages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commit</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.get_affected_packages" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">set</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.get_affected_packages_with_bump_types_for_commits">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">get_affected_packages_with_bump_types_for_commits</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.get_affected_packages_with_bump_types_for_commits" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">defaultdict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType" title="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType"><code class="xref py py-class docutils literal notranslate"><span class="pre">BumpVersionType</span></code></a>]]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.get_changed_files">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">get_changed_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commit_sha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.get_changed_files" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.CommitFile" title="clara_api_server.workflow_helpers.bump_version_helper.CommitFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">CommitFile</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.get_commits">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">get_commits</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.get_commits" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.GitCommit" title="clara_api_server.workflow_helpers.bump_version_helper.GitCommit"><code class="xref py py-class docutils literal notranslate"><span class="pre">GitCommit</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.get_project_version">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">get_project_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">toml_file</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.get_project_version" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.get_repo_root">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">get_repo_root</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.get_repo_root" title="Link to this definition"></a></dt>
+<dd><p>Finds the root directory of the git repository.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.handle_bumps_for_package">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">handle_bumps_for_package</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">proj_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bumps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.handle_bumps_for_package" title="Link to this definition"></a></dt>
+<dd><p>Performs a single Pdm bump with the strongest bump of the list</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.read_github_event_payload">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">read_github_event_payload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.read_github_event_payload" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-data docutils literal notranslate"><span class="pre">Any</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.bump_version_helper.strongest">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.bump_version_helper.</span></span><span class="sig-name descname"><span class="pre">strongest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bumps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.bump_version_helper.strongest" title="Link to this definition"></a></dt>
+<dd><p>Calculates the strongest bump from a list of bumps</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType" title="clara_api_server.workflow_helpers.bump_version_helper.BumpVersionType"><code class="xref py py-class docutils literal notranslate"><span class="pre">BumpVersionType</span></code></a></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-clara_api_server.workflow_helpers.package_logic">
+<span id="clara-api-server-workflow-helpers-package-logic-module"></span><h2>clara_api_server.workflow_helpers.package_logic module<a class="headerlink" href="#module-clara_api_server.workflow_helpers.package_logic" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.package_logic.collect_package_paths">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.package_logic.</span></span><span class="sig-name descname"><span class="pre">collect_package_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root_package</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.package_logic.collect_package_paths" title="Link to this definition"></a></dt>
+<dd><p>Collect all packages in the project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.package_logic.collect_package_versions">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.package_logic.</span></span><span class="sig-name descname"><span class="pre">collect_package_versions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.package_logic.collect_package_versions" title="Link to this definition"></a></dt>
+<dd><p>Collect the versions of all packages in the project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-clara_api_server.workflow_helpers.precache_tiktoken">
+<span id="clara-api-server-workflow-helpers-precache-tiktoken-module"></span><h2>clara_api_server.workflow_helpers.precache_tiktoken module<a class="headerlink" href="#module-clara_api_server.workflow_helpers.precache_tiktoken" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.precache_tiktoken.download_file">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.precache_tiktoken.</span></span><span class="sig-name descname"><span class="pre">download_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hash_str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.precache_tiktoken.download_file" title="Link to this definition"></a></dt>
+<dd><p>Download a file from a URL and check the hash.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.precache_tiktoken.get_url_for_encoding_for_model">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.precache_tiktoken.</span></span><span class="sig-name descname"><span class="pre">get_url_for_encoding_for_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.precache_tiktoken.get_url_for_encoding_for_model" title="Link to this definition"></a></dt>
+<dd><p>Get the URL and hash for the encoding for a model.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">URL</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-clara_api_server.workflow_helpers.rebuild_lockfiles">
+<span id="clara-api-server-workflow-helpers-rebuild-lockfiles-module"></span><h2>clara_api_server.workflow_helpers.rebuild_lockfiles module<a class="headerlink" href="#module-clara_api_server.workflow_helpers.rebuild_lockfiles" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.rebuild_lockfiles.collect_projects">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.rebuild_lockfiles.</span></span><span class="sig-name descname"><span class="pre">collect_projects</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">packages_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.rebuild_lockfiles.collect_projects" title="Link to this definition"></a></dt>
+<dd><p>Collect all projects in the repository.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.rebuild_lockfiles.generate_project_deps">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.rebuild_lockfiles.</span></span><span class="sig-name descname"><span class="pre">generate_project_deps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_paths</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.rebuild_lockfiles.generate_project_deps" title="Link to this definition"></a></dt>
+<dd><p>Generate project dependencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">set</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.rebuild_lockfiles.get_local_deps">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.rebuild_lockfiles.</span></span><span class="sig-name descname"><span class="pre">get_local_deps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">deps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.rebuild_lockfiles.get_local_deps" title="Link to this definition"></a></dt>
+<dd><p>Get local dependencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">set</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.rebuild_lockfiles.rebuild_lockfile">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.rebuild_lockfiles.</span></span><span class="sig-name descname"><span class="pre">rebuild_lockfile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.rebuild_lockfiles.rebuild_lockfile" title="Link to this definition"></a></dt>
+<dd><p>Rebuild the lockfile for a project.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></span></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="clara_api_server.workflow_helpers.rebuild_lockfiles.sort_projects_by_dependencies">
+<span class="sig-prename descclassname"><span class="pre">clara_api_server.workflow_helpers.rebuild_lockfiles.</span></span><span class="sig-name descname"><span class="pre">sort_projects_by_dependencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project_paths</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#clara_api_server.workflow_helpers.rebuild_lockfiles.sort_projects_by_dependencies" title="Link to this definition"></a></dt>
+<dd><p>Sort projects by dependencies.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code>[<code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>]</span></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-clara_api_server.workflow_helpers">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-clara_api_server.workflow_helpers" title="Link to this heading"></a></h2>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="clara_api_server.kpmg_app_cli.html" class="btn btn-neutral float-left" title="clara_api_server.kpmg_app_cli package" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="knowledgebase_index_scripts.html" class="btn btn-neutral float-right" title="knowledgebase_index_scripts package" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Maysam Mansor.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

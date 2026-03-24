@@ -1,0 +1,42 @@
+.root {
+  width: 100% !important;
+  place-content: center !important;
+  border: dashed 2px #1976d2 !important;
+  background-color: #fff !important;
+
+  &[data-accept] {
+    background-color: var(--dropzone-accept-bg) !important;
+  }
+
+  &[data-reject] {
+    background-color: lightcoral !important;
+  }
+  &[data-loading] {
+    position: relative;
+  }
+
+  &[data-loading]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    z-index: 10;
+  }
+
+  &:hover {
+    background-color: var(--dropzone-accept-bg) !important;
+  }
+}
+
+.loader {
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}

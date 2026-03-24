@@ -1,0 +1,259 @@
+<div class="dashboard-wrapper" data-testid = "dashboard_wrapper">
+    <!-- <audit-chat-breadcrumbs [breadcrumbs]="breadcrumbs"></audit-chat-breadcrumbs> -->
+    <div class="dashboard-container">
+        <div class="dashboard-summary-activity-container">
+            <div class="title-container" data-testid="title_container">
+                <!-- <h3 class="dashboard-title">{{dashboardText.dashboardTitle}}</h3> -->
+                <div *ngIf="agentId" class="create-run" (click)="onCreateRun()">
+                    <div data-testid="create_new_run">{{dashboardText.createNewRun}}</div>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12.6666 8.66671H8.66659V12.6667H7.33325V8.66671H3.33325V7.33337H7.33325V3.33337H8.66659V7.33337H12.6666V8.66671Z"
+                            fill="#F6F6F6" />
+                    </svg>
+                </div>
+            </div>
+            <div class="summary-activity-container">
+                <div class="summary-container">
+                    <div class="summary-header" data-testid="summary_header">
+                        <div data-testid="summary_title">{{dashboardText.summary}}</div>
+                        <lib-tabs [tabs]="tabs" [testLabel] = "'tab_filter'" [capsuleTab]="true" (tabChange)="filterActivity($event)">
+                        </lib-tabs>
+                    </div>
+
+                    <div class="summary-col">
+                        <div class="summary-card error-card" data-testid="summary_error_card">
+                            <svg width="29" height="28" viewBox="0 0 29 28" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M14.4999 19.8334C14.8305 19.8334 15.1076 19.7216 15.3312 19.498C15.5548 19.2743 15.6666 18.9973 15.6666 18.6667C15.6666 18.3362 15.5548 18.0591 15.3312 17.8355C15.1076 17.6118 14.8305 17.5 14.4999 17.5C14.1694 17.5 13.8923 17.6118 13.6687 17.8355C13.4451 18.0591 13.3333 18.3362 13.3333 18.6667C13.3333 18.9973 13.4451 19.2743 13.6687 19.498C13.8923 19.7216 14.1694 19.8334 14.4999 19.8334ZM13.3333 15.1667H15.6666V8.16671H13.3333V15.1667ZM14.4999 25.6667C12.886 25.6667 11.3694 25.3605 9.94992 24.748C8.53047 24.1355 7.29575 23.3042 6.24575 22.2542C5.19575 21.2042 4.3645 19.9695 3.752 18.55C3.1395 17.1306 2.83325 15.6139 2.83325 14C2.83325 12.3862 3.1395 10.8695 3.752 9.45004C4.3645 8.0306 5.19575 6.79587 6.24575 5.74587C7.29575 4.69587 8.53047 3.86462 9.94992 3.25212C11.3694 2.63962 12.886 2.33337 14.4999 2.33337C16.1138 2.33337 17.6305 2.63962 19.0499 3.25212C20.4694 3.86462 21.7041 4.69587 22.7541 5.74587C23.8041 6.79587 24.6353 8.0306 25.2478 9.45004C25.8603 10.8695 26.1666 12.3862 26.1666 14C26.1666 15.6139 25.8603 17.1306 25.2478 18.55C24.6353 19.9695 23.8041 21.2042 22.7541 22.2542C21.7041 23.3042 20.4694 24.1355 19.0499 24.748C17.6305 25.3605 16.1138 25.6667 14.4999 25.6667ZM14.4999 23.3334C17.1055 23.3334 19.3124 22.4292 21.1208 20.6209C22.9291 18.8125 23.8333 16.6056 23.8333 14C23.8333 11.3945 22.9291 9.18754 21.1208 7.37921C19.3124 5.57087 17.1055 4.66671 14.4999 4.66671C11.8944 4.66671 9.68742 5.57087 7.87909 7.37921C6.07075 9.18754 5.16659 11.3945 5.16659 14C5.16659 16.6056 6.07075 18.8125 7.87909 20.6209C9.68742 22.4292 11.8944 23.3334 14.4999 23.3334Z"
+                                    fill="#9D0B16" />
+                            </svg>
+                            <div class="card-info" data-testid="summary_error_card_info">
+                                <div class="count" data-testid="summary-error_card_count">{{summaryError}}</div>
+                                <div data-testid="summary_error_card_title"> {{dashboardText.error}}</div>
+                            </div>
+                        </div>
+                        <div class="summary-card processing-card" data-testid="summary_processing_card">
+                            <svg width="27" height="28" viewBox="0 0 27 28" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12.375 25.1938C10.95 25.0438 9.62344 24.6547 8.39531 24.0266C7.16719 23.3985 6.09844 22.5828 5.18906 21.5797C4.27969 20.5766 3.5625 19.4282 3.0375 18.1344C2.5125 16.8407 2.25 15.4625 2.25 14C2.25 12.2938 2.59219 10.7188 3.27656 9.27502C3.96094 7.83127 4.89375 6.59377 6.075 5.56252H3.375V3.31252H10.125V10.0625H7.875V6.9969C6.84375 7.8219 6.02344 8.83909 5.41406 10.0485C4.80469 11.2578 4.5 12.575 4.5 14C4.5 16.3063 5.25469 18.2985 6.76406 19.9766C8.27344 21.6547 10.1437 22.6344 12.375 22.9157V25.1938ZM11.8969 19.175L7.14375 14.3938L8.71875 12.8188L11.8969 15.9969L18.2812 9.61253L19.8563 11.2157L11.8969 19.175ZM16.875 24.6875V17.9375H19.125V21.0032C20.1562 20.1594 20.9766 19.1375 21.5859 17.9375C22.1953 16.7375 22.5 15.425 22.5 14C22.5 11.6938 21.7453 9.70159 20.2359 8.02346C18.7266 6.34534 16.8562 5.36565 14.625 5.0844V2.80627C17.475 3.08752 19.875 4.28752 21.825 6.40627C23.775 8.52503 24.75 11.0563 24.75 14C24.75 15.7063 24.4078 17.2813 23.7234 18.725C23.0391 20.1688 22.1063 21.4063 20.925 22.4375H23.625V24.6875H16.875Z"
+                                    fill="#795907" />
+                            </svg>
+                            <div class="card-info" data-testid="summary_processing_card_info">
+                                <div class="count" data-testid="summary_processing_card_count">{{summaryProcessing}}</div>
+                                <div data-testid="summary_processing_card_title"> {{dashboardText.processing}}</div>
+                            </div>
+                        </div>
+                        <div class="summary-card review-card" data-testid="summary_review_card">
+                            <svg width="27" height="28" viewBox="0 0 27 28" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M13.5 7.8125C17.7638 7.8125 21.5662 10.2088 23.4225 14C21.5662 17.7913 17.775 20.1875 13.5 20.1875C9.225 20.1875 5.43375 17.7913 3.5775 14C5.43375 10.2088 9.23625 7.8125 13.5 7.8125ZM13.5 5.5625C7.875 5.5625 3.07125 9.06125 1.125 14C3.07125 18.9388 7.875 22.4375 13.5 22.4375C19.125 22.4375 23.9287 18.9388 25.875 14C23.9287 9.06125 19.125 5.5625 13.5 5.5625ZM13.5 11.1875C15.0525 11.1875 16.3125 12.4475 16.3125 14C16.3125 15.5525 15.0525 16.8125 13.5 16.8125C11.9475 16.8125 10.6875 15.5525 10.6875 14C10.6875 12.4475 11.9475 11.1875 13.5 11.1875ZM13.5 8.9375C10.71 8.9375 8.4375 11.21 8.4375 14C8.4375 16.79 10.71 19.0625 13.5 19.0625C16.29 19.0625 18.5625 16.79 18.5625 14C18.5625 11.21 16.29 8.9375 13.5 8.9375Z"
+                                    fill="#1E49E2" />
+                            </svg>
+                            <div class="card-info" data-testid="summary_review_card_info">
+                                <div class="count" data-testid="summary_review_card_count">{{summaryReviewReady}}</div>
+                                <div data-testid="summary_review_card_title"> {{dashboardText.reviewReady}}</div>
+                            </div>
+                        </div>
+                        <div class="summary-card completed-card" data-testid="summary_card_completed">
+                            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M14.4375 26.25C12.8034 26.25 11.2678 25.9399 9.83062 25.3198C8.39344 24.6996 7.14328 23.858 6.08016 22.7948C5.01703 21.7317 4.17539 20.4816 3.55523 19.0444C2.93508 17.6072 2.625 16.0716 2.625 14.4375C2.625 12.8034 2.93508 11.2678 3.55523 9.83062C4.17539 8.39344 5.01703 7.14328 6.08016 6.08016C7.14328 5.01703 8.39344 4.17539 9.83062 3.55523C11.2678 2.93508 12.8034 2.625 14.4375 2.625C15.7172 2.625 16.928 2.81203 18.0698 3.18609C19.2117 3.56016 20.265 4.08188 21.2297 4.75125L19.5169 6.49359C18.7687 6.02109 17.9714 5.65195 17.1248 5.38617C16.2783 5.12039 15.3825 4.9875 14.4375 4.9875C11.8191 4.9875 9.58945 5.90789 7.74867 7.74867C5.90789 9.58945 4.9875 11.8191 4.9875 14.4375C4.9875 17.0559 5.90789 19.2855 7.74867 21.1263C9.58945 22.9671 11.8191 23.8875 14.4375 23.8875C17.0559 23.8875 19.2855 22.9671 21.1263 21.1263C22.9671 19.2855 23.8875 17.0559 23.8875 14.4375C23.8875 14.0831 23.8678 13.7288 23.8284 13.3744C23.7891 13.02 23.73 12.6755 23.6513 12.3408L25.5708 10.4212C25.7873 11.0512 25.9547 11.7009 26.0728 12.3703C26.1909 13.0397 26.25 13.7287 26.25 14.4375C26.25 16.0716 25.9399 17.6072 25.3198 19.0444C24.6996 20.4816 23.858 21.7317 22.7948 22.7948C21.7317 23.858 20.4816 24.6996 19.0444 25.3198C17.6072 25.9399 16.0716 26.25 14.4375 26.25ZM12.7838 19.8713L7.76344 14.8509L9.41719 13.1972L12.7838 16.5638L24.5963 4.72172L26.25 6.37547L12.7838 19.8713Z"
+                                    fill="#014C07" />
+                            </svg>
+                            <div class="card-info" data-testid="summary_card_completed_info">
+                                <div class="count" data-testid="summary_card_completed_count">{{summaryCompleted}}</div>
+                                <div data-testid="summary_card_completed_title"> {{dashboardText.completed}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="activity-container">
+                    <div class="activity-header">
+                       <b> {{dashboardText.Activity}}</b>
+                        <div class="prompt-library-header">
+                            <lib-tabs [tabs]="tabs" [capsuleTab]="true" (tabChange)="filterActivity($event)">
+                            </lib-tabs>
+                        </div>
+                    </div>
+                    <div class="activity-request">
+                        <div><b>{{activityData}} </b></div>
+                        <div><b>{{dashboardText.Request}}</b></div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+        <div class="dashboard-full-container" data-testid="dashboard_full_container">
+            <lib-table *ngIf="dashboardTableDetail.length != 0 " [tableDAta]="dashboardTableDetail"
+                [globalFilter]="['Application', 'name', 'Engagement']" [tableHeader]="columnData"
+                [tableBodyTemplate]="tablebody" [title]="dashboardText.runs"
+                [titleButton1Text]="dashboardText.clearAllCompleted" [resetFilterButtonText]="dashboardText.resetFilter" [noDataText] = "dashboardText.noRunsFound"
+                (titleButton1Click)="onClearAllCompleted()"
+                (filteredDataChange)="onFilterDataChange($event)"></lib-table>
+        </div>
+    </div>
+</div>
+<lib-loading-spinner [show]="showLoadingSpinner"></lib-loading-spinner>
+
+
+<ng-template #tablebody let-product let-rowIndex="rowIndex">
+    <tr>
+        <td class="product-name" (click)="onProductClick(product)" data-testid="product_run_name">{{ product.name }}</td>
+        <td data-testid="product_agent_name">{{ product.Application }}</td>
+        <td data-testid="product_engagement_name">{{product.Engagement}}</td>
+        <td data-testid="product_stage">
+            {{product.Stage}}
+            <lib-progressive-state-component *ngIf="product.Stage"
+                [state]="getProgressiveState(product.Stage)"></lib-progressive-state-component>
+        </td>
+       
+        <td data-testid="product_created">{{ product.CreatedAt | date:'MM/dd/yy, h:mm a' }}</td>
+        <td data-testid="product_status_name"  id="StatusName" [title]="product.StatusName">
+        <!-- Warning Icon -->
+            <svg data-testid="warning_icon" *ngIf="!isStatusFailed(product.StatusName) && product.StatusName !== 'Completed' && !isVerifiedNotApplicable(product.StatusName)" [title]="product.StatusName" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Warning">
+                    <path id="Vector"
+                        d="M2.27116 17.5C1.95171 17.5 1.7156 17.3611 1.56283 17.0833C1.41005 16.8056 1.41005 16.5278 1.56283 16.25L9.27116 2.91667C9.42394 2.63889 9.66699 2.5 10.0003 2.5C10.3337 2.5 10.5767 2.63889 10.7295 2.91667L18.4378 16.25C18.5906 16.5278 18.5906 16.8056 18.4378 17.0833C18.285 17.3611 18.0489 17.5 17.7295 17.5H2.27116ZM10.0003 8.33333C9.76421 8.33333 9.56644 8.41305 9.40699 8.5725C9.24699 8.7325 9.16699 8.93056 9.16699 9.16667V11.6667C9.16699 11.9028 9.24699 12.1006 9.40699 12.26C9.56644 12.42 9.76421 12.5 10.0003 12.5C10.2364 12.5 10.4345 12.42 10.5945 12.26C10.7539 12.1006 10.8337 11.9028 10.8337 11.6667V9.16667C10.8337 8.93056 10.7539 8.7325 10.5945 8.5725C10.4345 8.41305 10.2364 8.33333 10.0003 8.33333ZM10.0003 15C10.2364 15 10.4345 14.92 10.5945 14.76C10.7539 14.6006 10.8337 14.4028 10.8337 14.1667C10.8337 13.9306 10.7539 13.7328 10.5945 13.5733C10.4345 13.4133 10.2364 13.3333 10.0003 13.3333C9.76421 13.3333 9.56644 13.4133 9.40699 13.5733C9.24699 13.7328 9.16699 13.9306 9.16699 14.1667C9.16699 14.4028 9.24699 14.6006 9.40699 14.76C9.56644 14.92 9.76421 15 10.0003 15ZM3.70866 15.8333H16.292L10.0003 5L3.70866 15.8333Z"
+                        fill="#EBAD0D" />
+                </g>
+            </svg>
+
+            <!-- Completed Icon -->
+            <svg data-testid="completed_icon" *ngIf="product.StatusName === 'Completed'" [title]="product.StatusName" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Task">
+                    <path id="Vector"
+                        d="M10.0003 18.3337C8.84755 18.3337 7.76421 18.1149 6.75033 17.6774C5.73644 17.2399 4.85449 16.6462 4.10449 15.8962C3.35449 15.1462 2.76074 14.2642 2.32324 13.2503C1.88574 12.2364 1.66699 11.1531 1.66699 10.0003C1.66699 8.84755 1.88574 7.76421 2.32324 6.75033C2.76074 5.73644 3.35449 4.85449 4.10449 4.10449C4.85449 3.35449 5.73644 2.76074 6.75033 2.32324C7.76421 1.88574 8.84755 1.66699 10.0003 1.66699C10.9031 1.66699 11.7573 1.79894 12.5628 2.06283C13.3684 2.32671 14.1114 2.69477 14.792 3.16699L13.5837 4.39616C13.0559 4.06283 12.4934 3.80241 11.8962 3.61491C11.2989 3.42741 10.667 3.33366 10.0003 3.33366C8.1531 3.33366 6.58019 3.98296 5.28158 5.28158C3.98296 6.58019 3.33366 8.1531 3.33366 10.0003C3.33366 11.8475 3.98296 13.4205 5.28158 14.7191C6.58019 16.0177 8.1531 16.667 10.0003 16.667C11.8475 16.667 13.4205 16.0177 14.7191 14.7191C16.0177 13.4205 16.667 11.8475 16.667 10.0003C16.667 9.75033 16.6531 9.50033 16.6253 9.25033C16.5975 9.00033 16.5559 8.75727 16.5003 8.52116L17.8545 7.16699C18.0073 7.61144 18.1253 8.06977 18.2087 8.54199C18.292 9.01421 18.3337 9.50033 18.3337 10.0003C18.3337 11.1531 18.1149 12.2364 17.6774 13.2503C17.2399 14.2642 16.6462 15.1462 15.8962 15.8962C15.1462 16.6462 14.2642 17.2399 13.2503 17.6774C12.2364 18.1149 11.1531 18.3337 10.0003 18.3337ZM8.83366 13.8337L5.29199 10.292L6.45866 9.12533L8.83366 11.5003L17.167 3.14616L18.3337 4.31283L8.83366 13.8337Z"
+                        fill="#269924" />
+                </g>
+            </svg>
+
+            <!-- Failed Icon -->
+            <svg data-testid="failed_icon" *ngIf="isStatusFailed(product.StatusName)" [title]="product.StatusName" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Close Circle">
+                    <path id="Vector"
+                        d="M7.00033 14.167L10.0003 11.167L13.0003 14.167L14.167 13.0003L11.167 10.0003L14.167 7.00033L13.0003 5.83366L10.0003 8.83366L7.00033 5.83366L5.83366 7.00033L8.83366 10.0003L5.83366 13.0003L7.00033 14.167ZM10.0003 18.3337C8.84755 18.3337 7.76421 18.1149 6.75033 17.6774C5.73644 17.2399 4.85449 16.6462 4.10449 15.8962C3.35449 15.1462 2.76074 14.2642 2.32324 13.2503C1.88574 12.2364 1.66699 11.1531 1.66699 10.0003C1.66699 8.84755 1.88574 7.76421 2.32324 6.75033C2.76074 5.73644 3.35449 4.85449 4.10449 4.10449C4.85449 3.35449 5.73644 2.76074 6.75033 2.32324C7.76421 1.88574 8.84755 1.66699 10.0003 1.66699C11.1531 1.66699 12.2364 1.88574 13.2503 2.32324C14.2642 2.76074 15.1462 3.35449 15.8962 4.10449C16.6462 4.85449 17.2399 5.73644 17.6774 6.75033C18.1149 7.76421 18.3337 8.84755 18.3337 10.0003C18.3337 11.1531 18.1149 12.2364 17.6774 13.2503C17.2399 14.2642 16.6462 15.1462 15.8962 15.8962C15.1462 16.6462 14.2642 17.2399 13.2503 17.6774C12.2364 18.1149 11.1531 18.3337 10.0003 18.3337ZM10.0003 16.667C11.8614 16.667 13.4378 16.0212 14.7295 14.7295C16.0212 13.4378 16.667 11.8614 16.667 10.0003C16.667 8.13921 16.0212 6.56283 14.7295 5.27116C13.4378 3.97949 11.8614 3.33366 10.0003 3.33366C8.13921 3.33366 6.56283 3.97949 5.27116 5.27116C3.97949 6.56283 3.33366 8.13921 3.33366 10.0003C3.33366 11.8614 3.97949 13.4378 5.27116 14.7295C6.56283 16.0212 8.13921 16.667 10.0003 16.667Z"
+                        fill="#ED2124" />
+                </g>
+            </svg>
+            <div data-testid="product_status_name" *ngIf="isVerifiedNotApplicable(product.StatusName)" [title]="product.StatusName">
+                {{product.StatusName}}
+            </div>
+        </td>
+        <td>
+            <div *ngIf="product.RetryCount==1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5.83333 18.3327L2.5 14.9993L5.83333 11.666L7 12.8743L5.70833 14.166H14.1667V10.8327H15.8333V15.8327H5.70833L7 17.1244L5.83333 18.3327ZM4.16667 9.16602V4.16602H14.2917L13 2.87435L14.1667 1.66602L17.5 4.99935L14.1667 8.33268L13 7.12435L14.2917 5.83268H5.83333V9.16602H4.16667Z" fill="#CE0017"/>
+                    <path d="M11.0156 13H9.80859V9.69531C9.80859 9.60417 9.8099 9.49219 9.8125 9.35938C9.8151 9.22396 9.81901 9.08594 9.82422 8.94531C9.82943 8.80208 9.83464 8.67318 9.83984 8.55859C9.8112 8.59245 9.7526 8.65104 9.66406 8.73438C9.57812 8.8151 9.4974 8.88802 9.42188 8.95312L8.76562 9.48047L8.18359 8.75391L10.0234 7.28906H11.0156V13Z" fill="#CE0017"/>
+                </svg>
+            </div>
+            <div *ngIf="product.RetryCount==2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5.83333 18.3327L2.5 14.9993L5.83333 11.666L7 12.8743L5.70833 14.166H14.1667V10.8327H15.8333V15.8327H5.70833L7 17.1244L5.83333 18.3327ZM4.16667 9.16602V4.16602H14.2917L13 2.87435L14.1667 1.66602L17.5 4.99935L14.1667 8.33268L13 7.12435L14.2917 5.83268H5.83333V9.16602H4.16667Z" fill="#CE0017"/>
+                    <path d="M12.0234 13H8.03125V12.1602L9.46484 10.7109C9.75391 10.4141 9.98568 10.1667 10.1602 9.96875C10.3372 9.76823 10.4648 9.58594 10.543 9.42188C10.6237 9.25781 10.6641 9.08203 10.6641 8.89453C10.6641 8.66797 10.6003 8.4987 10.4727 8.38672C10.3477 8.27214 10.1797 8.21484 9.96875 8.21484C9.7474 8.21484 9.53255 8.26562 9.32422 8.36719C9.11589 8.46875 8.89844 8.61328 8.67188 8.80078L8.01562 8.02344C8.17969 7.88281 8.35286 7.75 8.53516 7.625C8.72005 7.5 8.9336 7.39974 9.17579 7.32422C9.42058 7.24609 9.71354 7.20703 10.0547 7.20703C10.4297 7.20703 10.7513 7.27474 11.0195 7.41016C11.2904 7.54557 11.4987 7.73047 11.6445 7.96484C11.7904 8.19661 11.8633 8.45964 11.8633 8.75391C11.8633 9.06901 11.8008 9.35677 11.6758 9.61719C11.5508 9.8776 11.3685 10.1354 11.1289 10.3906C10.8919 10.6458 10.6055 10.9284 10.2695 11.2383L9.53516 11.9297V11.9844H12.0234V13Z" fill="#CE0017"/>
+                </svg>
+            </div>
+            <div *ngIf="product.RetryCount==3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M5.83333 18.3327L2.5 14.9993L5.83333 11.666L7 12.8743L5.70833 14.166H14.1667V10.8327H15.8333V15.8327H5.70833L7 17.1244L5.83333 18.3327ZM4.16667 9.16602V4.16602H14.2917L13 2.87435L14.1667 1.66602L17.5 4.99935L14.1667 8.33268L13 7.12435L14.2917 5.83268H5.83333V9.16602H4.16667Z" fill="#CE0017"/>
+                    <path d="M11.8008 8.56641C11.8008 8.82943 11.7461 9.05729 11.6367 9.25C11.5273 9.44271 11.3789 9.60026 11.1914 9.72266C11.0065 9.84505 10.7982 9.9349 10.5664 9.99219V10.0156C11.0247 10.0729 11.3724 10.2135 11.6094 10.4375C11.849 10.6615 11.9688 10.9609 11.9688 11.3359C11.9688 11.6693 11.8867 11.9674 11.7227 12.2305C11.5612 12.4935 11.3112 12.7005 10.9727 12.8516C10.6341 13.0026 10.1979 13.0781 9.66406 13.0781C9.34896 13.0781 9.05469 13.0521 8.78125 13C8.51042 12.9505 8.25522 12.8737 8.01562 12.7695V11.7422C8.26043 11.8672 8.51693 11.9622 8.78516 12.0273C9.05339 12.0898 9.30339 12.1211 9.53516 12.1211C9.96745 12.1211 10.2695 12.0469 10.4414 11.8984C10.6159 11.7474 10.7031 11.5365 10.7031 11.2656C10.7031 11.1068 10.6628 10.9727 10.582 10.8633C10.5013 10.7539 10.3607 10.6706 10.1602 10.6133C9.96224 10.556 9.68491 10.5273 9.32812 10.5273H8.89454V9.60156H9.33595C9.68751 9.60156 9.95443 9.56901 10.1367 9.50391C10.3216 9.4362 10.4466 9.34505 10.5117 9.23047C10.5794 9.11328 10.6133 8.98047 10.6133 8.83203C10.6133 8.62891 10.5508 8.47005 10.4258 8.35547C10.3008 8.24089 10.0924 8.18359 9.80079 8.18359C9.6185 8.18359 9.45183 8.20703 9.30079 8.25391C9.15235 8.29818 9.01824 8.35286 8.89845 8.41797C8.77866 8.48047 8.67319 8.54167 8.58204 8.60156L8.02345 7.76953C8.24741 7.60807 8.50911 7.47396 8.80859 7.36719C9.11068 7.26042 9.47005 7.20703 9.88672 7.20703C10.4753 7.20703 10.9414 7.32552 11.2852 7.5625C11.6289 7.79948 11.8008 8.13411 11.8008 8.56641Z" fill="#CE0017"/>
+                </svg>
+            </div>
+        </td>
+        <td data-testid="verified_icon" id="Verified" [title]="product.Verified">
+            <svg data-testid="verified_waring_icon" *ngIf="isVerifiedIncomplete(product.Verified)" [title]="product.Verified" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Warning">
+                    <path id="Vector"
+                        d="M2.27116 17.5C1.95171 17.5 1.7156 17.3611 1.56283 17.0833C1.41005 16.8056 1.41005 16.5278 1.56283 16.25L9.27116 2.91667C9.42394 2.63889 9.66699 2.5 10.0003 2.5C10.3337 2.5 10.5767 2.63889 10.7295 2.91667L18.4378 16.25C18.5906 16.5278 18.5906 16.8056 18.4378 17.0833C18.285 17.3611 18.0489 17.5 17.7295 17.5H2.27116ZM10.0003 8.33333C9.76421 8.33333 9.56644 8.41305 9.40699 8.5725C9.24699 8.7325 9.16699 8.93056 9.16699 9.16667V11.6667C9.16699 11.9028 9.24699 12.1006 9.40699 12.26C9.56644 12.42 9.76421 12.5 10.0003 12.5C10.2364 12.5 10.4345 12.42 10.5945 12.26C10.7539 12.1006 10.8337 11.9028 10.8337 11.6667V9.16667C10.8337 8.93056 10.7539 8.7325 10.5945 8.5725C10.4345 8.41305 10.2364 8.33333 10.0003 8.33333ZM10.0003 15C10.2364 15 10.4345 14.92 10.5945 14.76C10.7539 14.6006 10.8337 14.4028 10.8337 14.1667C10.8337 13.9306 10.7539 13.7328 10.5945 13.5733C10.4345 13.4133 10.2364 13.3333 10.0003 13.3333C9.76421 13.3333 9.56644 13.4133 9.40699 13.5733C9.24699 13.7328 9.16699 13.9306 9.16699 14.1667C9.16699 14.4028 9.24699 14.6006 9.40699 14.76C9.56644 14.92 9.76421 15 10.0003 15ZM3.70866 15.8333H16.292L10.0003 5L3.70866 15.8333Z"
+                        fill="#EBAD0D" />
+                </g>
+            </svg>
+            <svg data-testid="verified_complete_icon" *ngIf="isVerifiedComplete(product.Verified)" [title]="product.Verified" width="24" height="24"
+                viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="Task">
+                    <path id="Vector"
+                        d="M10.0003 18.3337C8.84755 18.3337 7.76421 18.1149 6.75033 17.6774C5.73644 17.2399 4.85449 16.6462 4.10449 15.8962C3.35449 15.1462 2.76074 14.2642 2.32324 13.2503C1.88574 12.2364 1.66699 11.1531 1.66699 10.0003C1.66699 8.84755 1.88574 7.76421 2.32324 6.75033C2.76074 5.73644 3.35449 4.85449 4.10449 4.10449C4.85449 3.35449 5.73644 2.76074 6.75033 2.32324C7.76421 1.88574 8.84755 1.66699 10.0003 1.66699C10.9031 1.66699 11.7573 1.79894 12.5628 2.06283C13.3684 2.32671 14.1114 2.69477 14.792 3.16699L13.5837 4.39616C13.0559 4.06283 12.4934 3.80241 11.8962 3.61491C11.2989 3.42741 10.667 3.33366 10.0003 3.33366C8.1531 3.33366 6.58019 3.98296 5.28158 5.28158C3.98296 6.58019 3.33366 8.1531 3.33366 10.0003C3.33366 11.8475 3.98296 13.4205 5.28158 14.7191C6.58019 16.0177 8.1531 16.667 10.0003 16.667C11.8475 16.667 13.4205 16.0177 14.7191 14.7191C16.0177 13.4205 16.667 11.8475 16.667 10.0003C16.667 9.75033 16.6531 9.50033 16.6253 9.25033C16.5975 9.00033 16.5559 8.75727 16.5003 8.52116L17.8545 7.16699C18.0073 7.61144 18.1253 8.06977 18.2087 8.54199C18.292 9.01421 18.3337 9.50033 18.3337 10.0003C18.3337 11.1531 18.1149 12.2364 17.6774 13.2503C17.2399 14.2642 16.6462 15.1462 15.8962 15.8962C15.1462 16.6462 14.2642 17.2399 13.2503 17.6774C12.2364 18.1149 11.1531 18.3337 10.0003 18.3337ZM8.83366 13.8337L5.29199 10.292L6.45866 9.12533L8.83366 11.5003L17.167 3.14616L18.3337 4.31283L8.83366 13.8337Z"
+                        fill="#269924" />
+                </g>
+            </svg>
+            <div data-testid="product_verified" *ngIf="isVerifiedNotApplicable(product.Verified)" [title]="product.Verified">
+                {{product.Verified}}
+            </div>
+        </td>
+        <td id="Action">
+            <div data-testid="actions" class="actions">
+                <div data-testid="download_action" class="download-action" [ngClass]="{'disabled-element': !isProcessCompleted(product) }">
+                    <div [ngClass]="{'no-click': !isProcessCompleted(product) }">
+                        <svg data-testid="download_icon" xmlns="http://www.w3.org/2000/svg" width="28" height="23" viewBox="0 0 28 28" fill="none"
+                            (click)="downloadActivity(product.id)">
+                            <rect width="28" height="28" fill="none" />
+                            <path
+                                d="M14.0003 18.667L8.16699 12.8337L9.80033 11.142L12.8337 14.1753V4.66699H15.167V14.1753L18.2003 11.142L19.8337 12.8337L14.0003 18.667ZM7.00033 23.3337C6.35866 23.3337 5.80935 23.1052 5.35241 22.6482C4.89546 22.1913 4.66699 21.642 4.66699 21.0003V17.5003H7.00033V21.0003H21.0003V17.5003H23.3337V21.0003C23.3337 21.642 23.1052 22.1913 22.6482 22.6482C22.1913 23.1052 21.642 23.3337 21.0003 23.3337H7.00033Z"
+                               />
+                        </svg>
+                    </div>
+                </div>
+                <div data-testid="delete_action" class="delete-action">
+                    <svg data-testid="delete_icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none"
+                        (click)="onDeleteActivity(product.id)">
+                        <rect width="28" height="28" fill="none" />
+                        <path
+                            d="M5.83301 17.5C5.37467 17.5 4.98231 17.3368 4.65592 17.0104C4.32954 16.684 4.16634 16.2917 4.16634 15.8333V5H3.33301V3.33333H7.49967V2.5H12.4997V3.33333H16.6663V5H15.833V15.8333C15.833 16.2917 15.6698 16.684 15.3434 17.0104C15.017 17.3368 14.6247 17.5 14.1663 17.5H5.83301ZM14.1663 5H5.83301V15.8333H14.1663V5ZM7.49967 14.1667H9.16634V6.66667H7.49967V14.1667ZM10.833 14.1667H12.4997V6.66667H10.833V14.1667Z"
+                             />
+                    </svg>
+                </div>
+            </div>
+        </td>
+    </tr>
+</ng-template>
+
+<lib-modal [visible]="showDeleteModal" [body]="dialogBodyTemplate" (close)="onDeleteModalClose()"
+    [dialogTitle]="dashboardText.deleteRun" [size]="'medium'">
+</lib-modal>
+
+<ng-template #dialogBodyTemplate>
+    <div class="dialog-body">
+        <div data-testid="dialog_delete_confirmation_text" class="dialog-text">
+            {{dashboardText.deleteRunConfirmation}}
+        </div>
+        <div class="dialog-button-container">
+            <button class="dialog-button" (click)="deleteActivity()" data-testid="dialog_button_yes">{{dashboardText.yes}}</button>
+            <button class="dialog-button" (click)="onDeleteModalClose()" data-testid="dialog_button_no">{{dashboardText.no}}</button>
+        </div>
+    </div>
+</ng-template>
+
+
+
+
+
+<!-- <confirmation-dialog [isVisible]="deleteDialog" [heading]="staticTexts.ENTITY.WARNING" (close)="deleteDialog = false">
+    <ng-container body-content>
+        {{staticTexts.DASHBOARD.CLEARALLWARNING}}
+    </ng-container>
+    <ng-container footer-content>
+        <div class="confirmation-footer">
+            <div class="confirmation-yes" (click)="delete(deleteId);">{{staticTexts.CONFIRM}}</div>
+            <div class="confirmation-no" (click)="deleteDialog=false">{{staticTexts.CANCEL}}</div>
+        </div>
+    </ng-container>
+</confirmation-dialog>
+<confirmation-dialog [isVisible]="deleteAllDialog" [heading]="staticTexts.ENTITY.WARNING" (close)="deleteAllDialog = false">
+    <ng-container body-content>
+        {{staticTexts.DASHBOARD.CLEARALLWARNING}}
+    </ng-container>
+    <ng-container footer-content>
+        <div class="confirmation-footer">
+            <div class="confirmation-yes" (click)="clearAllActivities();">{{staticTexts.CONFIRM}}</div>
+            <div class="confirmation-no" (click)="deleteAllDialog=false">{{staticTexts.CANCEL}}</div>
+        </div>
+    </ng-container>
+</confirmation-dialog> -->

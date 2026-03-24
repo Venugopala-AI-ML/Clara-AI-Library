@@ -1,0 +1,5 @@
+[MASTER]
+load-plugins=pylint.extensions.mccabe,pylint_pydantic
+ignore=.venv
+[DESIGN]
+max-complexity=10

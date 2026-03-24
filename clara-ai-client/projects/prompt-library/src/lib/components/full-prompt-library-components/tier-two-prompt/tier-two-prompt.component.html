@@ -1,0 +1,31 @@
+<p>tier-two-prompt works!</p>
+
+<div>
+    <div class="selector-section" *ngIf="data.length">
+        <div class="primary-category-section" *ngIf="primaryCategory.length">
+            <div class="selector-heading" title="staticTexts.PROMPT_LIBRARY.PRIMARY_CATEGORY">
+                {{staticTexts.PRIMARY_CATEGORY}}
+            </div>
+
+            <lib-multi-select-dropdown [options]="primaryCategory" (optionsSelected)="onSelectFilterChange($event)">
+            </lib-multi-select-dropdown>
+        </div>
+        <div class="sub-category-section" *ngIf="subCategory.length!=0">
+            <div class="selector-heading" title="staticTexts.PROMPT_LIBRARY.SUB_CATEGORY">
+                {{staticTexts.SUB_CATEGORY}}
+            </div>
+            <lib-multi-select-dropdown [options]="subCategory" *ngIf="subCategory.length!=0"
+                (optionsSelected)="onSelectFilterSubChange($event, subCategory)">
+            </lib-multi-select-dropdown>
+        </div>
+
+    </div>
+    <div>
+        <div *ngFor="let prompt of data">
+            <div *ngIf="showPrompt(prompt)">
+                <lib-prompt-view [promptDetails]="prompt">
+                </lib-prompt-view>
+            </div>
+        </div>
+    </div>
+</div>

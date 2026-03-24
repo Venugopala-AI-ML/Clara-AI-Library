@@ -1,0 +1,8 @@
+.notification_container {
+  position: absolute;
+  align-self: flex-start;
+  right: 3.1%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.3125rem; /* 5px */
+}

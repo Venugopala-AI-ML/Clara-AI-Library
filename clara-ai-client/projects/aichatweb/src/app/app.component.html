@@ -1,0 +1,20 @@
+<ng-container *ngIf="loggedIn && !isError" >   
+<app-layout></app-layout>   
+</ng-container>
+
+
+<ng-contaner *ngIf="showAuthInput">
+    <app-authentication 
+    (ActionSubmit)="authenticateWithUserId($event)"
+    >
+</app-authentication>
+</ng-contaner>
+<div class="userIdcontainer" *ngIf="isAuthLoading">
+    <div class="">
+        Authenticating...
+    </div>
+</div>
+
+<div *ngIf="isError">
+    <app-error-message [type]="'EMPTYAIINTEGRATIONID'"></app-error-message>
+</div>

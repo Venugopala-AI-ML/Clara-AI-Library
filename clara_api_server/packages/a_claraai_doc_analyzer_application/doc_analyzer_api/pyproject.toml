@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+authors = [{name = "Audit Tech Development Team", email = 'noreply@kpmg.com'}]
+dependencies = [
+    "clara-ai-sdk-api-utils",
+    "clara-ai-sdk-azure",
+    "clara-ai-sdk-datamodels",
+    "clara-ai-sdk-openai",
+    "clara-ai-sdk-security",
+    "aiohttp>=3.11.10",
+    "azure-core>=1.32.0",
+    "azure-identity>=1.19.0",
+    "fastapi>=0.115.6",
+    "openpyxl>=3.1.5",
+    "pydantic>=2.10.3",
+    "python-multipart>=0.0.20",
+    "requests>=2.32.4",
+    "starlette>=0.41.3",
+    "uvicorn>=0.34.0",
+]
+description = "Application to extract Relevant Data Elements(RDEs) from document."
+license = {text = "Proprietary"}
+name = "clara-ai-doc-analyzer-app"
+requires-python = "==3.11.*"
+version = "0.8.34"
+
+[tool.uv.sources]
+clara-ai-sdk-api-utils = { path = "../clara_ai_sdk_api_utils", editable = true }
+clara-ai-sdk-datamodels = { path = "../clara_ai_sdk_datamodels", editable = true }
+clara-ai-sdk-openai = { path = "../clara_ai_sdk_openai", editable = true }
+clara-ai-sdk-azure = { path = "../clara_ai_sdk_azure", editable = true }
+clara-ai-sdk-security = { path = "../clara_ai_sdk_security", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "doc_analyzer_apis"
+]

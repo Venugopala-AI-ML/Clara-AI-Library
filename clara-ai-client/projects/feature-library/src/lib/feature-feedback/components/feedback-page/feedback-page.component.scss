@@ -1,0 +1,216 @@
+.feedback-body {
+    background-color: var(--body-bg-color);
+    padding: 1.5rem;
+    font-family: "Open Sans";
+    color: var(--font-primary);
+}
+
+.feedback-header {
+    border-bottom: 0.1rem solid var(--border-primary);
+    font-size: 1.8rem;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+.feedback-body-container {
+    max-height: 75vh;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.feedback-body-text {
+    font-size: 16px;
+    color: var(--font-primary);
+    margin: 0 0 0.8rem 0;
+}
+
+.feedback-link a {
+    color: var(--font-label-link);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.rating-wrapper .selector-heading,
+.rating-wrapper .rating-heading {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.feedback-tool-selction-dropdown {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    padding: 17px 0;
+}
+
+.tool-section .single-select-dropdown,
+.audit-chat-single-select-dropdown {
+    border-color: #007bff;
+    border-radius: 4px;
+}
+
+.rating-radio-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-bottom: 1rem;
+    width: 60%;
+}
+
+.rating-textarea textarea {
+    border: 1px solid var(--border-primary);
+    border-radius: 4px;
+    resize: none;
+    width: 100%;
+    min-height: 30vh;
+    font-size: 14px;
+    background-color: var(--body-bg-color);
+    color: var(--font-primary);
+    padding: 1rem;
+}
+
+.selector{
+    display: flex;
+    flex-direction: column;
+}
+
+.rating-textarea textarea.highlight-textarea {
+    border: 1px solid var(--error-count); /* Red border for highlighting */
+}
+
+.rating-textarea textarea:focus {
+    border-color: var(--border-primary);
+    // border: 1px solid var(--font-primary);
+    // border-color: var(--font-primary);
+    color: var(--font-primary);
+    outline: none;
+    border-width: 0.2rem;
+}
+
+.text-area-footer {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-1 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.text-area-missing {
+    font-size: 12px;
+    color: #FF0000;
+}
+
+.word-count {
+    font-size: 12px;
+    color: var(--bg-header);
+}
+
+.footer-2 {
+    color: var(--disclaimer-link);
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+}
+
+.feedback-buttons {
+    display: flex;
+    gap: 2rem;
+    justify-content: flex-end;
+    border-top: 0.1rem solid var(--border-primary);
+    padding-top: 1rem;
+}
+
+.cancel-feedback,
+.submit-feedback {
+    border: 0.1rem solid var(--border-primary);
+    padding: 1rem;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.submit-feedback {
+    background-color: var(--bg-btn-primary);
+    color: var(--font-btn-primary);
+}
+
+.submit-disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.feedback-body-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.feedback-body-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.feedback-body-container::-webkit-scrollbar-thumb {
+    background: var(--disclaimer-link);
+    border-radius: 10px;
+}
+
+::ng-deep .feedback-tool-selction-dropdown .selected-option-content {
+    max-width: 33vh;
+}
+
+/* Media Queries */
+@media (max-width: 600px) {
+    .feedback-tool-selction-dropdown {
+        audit-chat-single-select-dropdown {
+            width: 70%;
+        }
+    }
+
+    .feedback-header {
+        font-size: 1.5rem;
+    }
+
+    .feedback-body-text,
+    .selector-heading,
+    .rating-heading {
+        font-size: 14px;
+    }
+
+    .feedback-tool-selction-dropdown {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .feedback-buttons {
+        gap: 1rem;
+        align-items: center;
+    }
+}
+
+@media (max-width: 400px) {
+
+
+    .feedback-header {
+        font-size: 1.2rem;
+    }
+
+    .feedback-body-text,
+    .selector-heading,
+    .rating-heading {
+        font-size: 12px;
+    }
+
+    .feedback-tool-selction-dropdown {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .rating-textarea textarea {
+        min-height: 20vh;
+    }
+}
+
+@media (max-width: 230px) {
+    .rating-radio-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

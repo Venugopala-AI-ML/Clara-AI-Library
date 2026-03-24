@@ -1,0 +1,171 @@
+.label {
+  padding: 0.2rem;
+}
+
+.label[data-hovered] {
+  background-color: var(--mantine-color-CobaltBlue-1);
+}
+
+.label[data-selected] {
+  color: var(--mantine-color-CobaltBlue-5);
+}
+
+.project-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.delete-icon {
+  visibility: hidden;
+  cursor: pointer;
+  color: var(--mantine-color-Red-5);
+  margin-left: auto;
+  padding: 2px 4px;
+  border-radius: 4px;
+  display: inline-block; /* Ensure background is visible */
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Show the icon when hovering over the project row */
+.project-row:hover .delete-icon {
+  visibility: visible;
+}
+
+/* Change background and icon color on icon hover */
+.delete-icon:hover {
+  background-color: var(--mantine-color-Red-1); /* Light red */
+  color: var(--mantine-color-Red-9); /* Darker red icon for contrast */
+}
+
+.notification_container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 24px;
+  padding-block: 16px;
+  z-index: 999;
+  gap: 1.5rem;
+}
+
+.warning_card {
+  border-radius: 4px;
+  color: #eeb82a;
+  display: flex;
+  height: 5.25rem;
+  padding: 1rem 1.5rem;
+  align-items: center;
+  gap: 3rem;
+  align-self: stretch;
+  border-radius: 0.25rem;
+  border: 1px solid var(--Border-Notification-warning, #eeb82a);
+  background: var(--Background-Notification-warning, #fdf5e0);
+}
+
+.card_icon_container {
+  display: flex;
+  padding: 0.625rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  display: flex;
+  padding: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 2.5rem;
+  background: var(--Background-Notification-warning-icon, rgba(238, 184, 42, 0.1));
+}
+
+.card_content_container {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+}
+
+.card_title {
+  color: var(--Text-Notification-primary, #0c233c);
+
+  /* Headings/Headline 6 | H6 */
+  font-family: 'Open Sans';
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 160%;
+  /* 25.6px */
+}
+
+.card_sub_header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #464646;
+}
+
+.card_body {
+  display: flex;
+  flex-direction: column;
+  color: var(--Text-Notification-secondary, #666);
+
+  /* Body Paragraph/Small */
+  font-family: 'Open Sans';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px;
+  /* 142.857% */
+  letter-spacing: 0.2px;
+}
+
+.close_btn:hover {
+  cursor: pointer;
+}
+
+.reclassification_container {
+  display: inline-flex;
+  padding: 1.5rem 1.5rem 1rem 1.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4rem;
+  background: var(--Aliases-Background-bg-primary-lightest, #fff);
+}
+
+.card_top_container {
+  display: flex;
+  width: 48.375rem;
+  padding-bottom: 1rem;
+  justify-content: center;
+  align-items: center;
+  gap: 0.625rem;
+  background: var(--Aliases-Background-bg-primary-lightest, #fff);
+}
+
+.card_bottom_container {
+  display: flex;
+  padding: 1rem;
+  align-items: center;
+  gap: 1rem;
+  align-self: stretch;
+  border-radius: 1rem;
+  background: var(--Aliases-Background-bg-primary-lightest, #fff);
+}
+
+.card_button_container {
+  align-items: flex-end;
+  gap: 4rem;
+  align-self: stretch;
+}
+
+.card_button_section {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+}

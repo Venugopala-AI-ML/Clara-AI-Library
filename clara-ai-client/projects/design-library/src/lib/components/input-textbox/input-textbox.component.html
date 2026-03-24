@@ -1,0 +1,3 @@
+<input id="disabled-input" type="text" [disabled]="disabled" [attr.maxlength]="maxLength"
+    [ngClass]="(outline === 'none' ? 'no-border-input' : '')" [attr.placeholder]="placeholder" [attr.data-testid] = "testLabel +'_'+placeholder" [(ngModel)]="value"
+    (ngModelChange)="onValueChange($event)" />

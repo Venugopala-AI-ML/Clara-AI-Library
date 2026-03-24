@@ -1,0 +1,13 @@
+
+<span>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li *ngFor="let breadcrumb of breadcrumbs; let last = last" class="breadcrumb-item"
+          [ngClass]="{ 'active': last }" [style.background-color]="background" >
+          <img    (click)="navigate(breadcrumb)">
+          <a *ngIf="!last" (click)="navigate(breadcrumb)">{{ breadcrumb.label }} </a>
+          <span *ngIf="last" class="breadcrumb-bold">{{ breadcrumb.label }}</span>
+        </li>
+      </ol>
+    </nav>
+  </span>

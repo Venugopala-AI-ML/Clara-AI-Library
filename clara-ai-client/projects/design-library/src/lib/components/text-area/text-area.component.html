@@ -1,0 +1,5 @@
+<textarea [ngClass]="{'disabled': disabled}" rows="{{rows}}" [(ngModel)]="value" [ngStyle]="{'max-height' : getMaxheight()}"
+    [readonly]="disabled"  (ngModelChange)="onValueChange($event)" cols="{{cols}}" pInputTextarea [attr.placeholder]="placeholder"
+    [attr.data-testid]="testLabel + '_' + placeholder"   [attr.maxlength]="maxLength" [autoResize]="!autoResize" >
+</textarea>
+    <div class="character-count" *ngIf="showCountdown">{{ maxLength - value.length }}</div>

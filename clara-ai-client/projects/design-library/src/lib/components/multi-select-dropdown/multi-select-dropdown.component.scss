@@ -1,0 +1,122 @@
+.dropdown {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+  
+  .dropdown-toggle {
+    background-color: var(--bg-main);
+    color: var(--font-primary);
+    padding: 8px 24px 8px 8px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 16px;
+    /* width: 100%; */
+    text-align: left;
+    /* display: flex; */
+    /* justify-content: space-between; */
+    /* align-items: center; */
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    svg {
+      g {
+        path {
+          fill: var(--font-primary);
+        }
+      }
+    }
+
+  }
+  
+  .dropdown-toggle:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+  
+  .dropdown-menu {
+    display: block;
+    position: absolute;
+    background-color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    width: 100%;
+    border-radius: 4px;
+    margin-top: 5px;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    .dropdown-menu-select-all {
+      padding: 10px 0px 1px 15px;
+      cursor: pointer;
+      border: 0px;
+      background-color: transparent;
+      font-size: 16px;
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      input[type="text"] {
+        width: calc(100% - 30px);
+        // margin: 10px 15px;
+        padding: 5px;
+        border: 1px solid var(--border-primary);
+        border-radius: 4px;
+        font-size: 16px;
+        margin-left: 0px;
+      }
+    }   
+  }
+  
+  .dropdown-item {
+    padding: 10px 15px;
+    cursor: pointer;
+    border: 0px;
+    text-align: left;
+    background-color: transparent;
+    font-size: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+  
+  .dropdown-item:last-child {
+    border-bottom: none;
+  }
+  
+  .dropdown-item:hover {
+    background-color: var(--ctxt-menu-hover);
+  }
+  
+  .dropdown-menu input[type="text"] {
+    width: calc(100% - 30px);
+    margin: 10px 15px;
+    padding: 5px;
+    border: 1px solid var(--border-primary);
+    border-radius: 4px;
+    font-size: 16px;
+  }
+  
+  .dropdown-menu input[type="text"]:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  }
+  svg{
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+    position: absolute;
+    right: 8px;
+    top:4px;
+  }
+
+  .selected-option{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }

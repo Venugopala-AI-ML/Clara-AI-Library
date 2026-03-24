@@ -1,0 +1,21 @@
+.character-count{
+    float: right;
+    font-size: 1.2rem;
+}
+textarea {
+    width: 100%;
+    font-size: 1.4rem;
+    font-family: 'Open Sans';
+    color: var(--ref-neutral-neutral-90, #191919);
+    font-weight: 500;
+    resize: vertical; 
+}
+textarea::placeholder {
+    color: #999999; /* Change the color */
+    opacity: 1; /* Ensure the placeholder is fully opaque */
+    font-size: 14px;
+  }
+.disabled {
+    cursor: not-allowed !important;
+    background-color: RGBA(var(--color-grey-400), 1);
+}

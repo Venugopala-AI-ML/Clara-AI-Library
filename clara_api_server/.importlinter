@@ -1,0 +1,27 @@
+[importlinter]
+root_packages =
+    doc_analyzer_apis
+    rag_app
+    clara_ai.api_utils
+    clara_ai.azure
+    clara_ai.datamodels
+    clara_ai.openai
+    clara_ai.security
+
+[importlinter:contract:forbid-sdk-to-import-apps]
+name = Clara SDK packages must not import from APP packages
+type = forbidden
+
+# These are the source modules that must NOT import from rag_api
+source_modules =
+    clara_ai.api_utils
+    clara_ai.azure
+    clara_ai.datamodels
+    clara_ai.openai
+    clara_ai.security
+
+# This is the module they are forbidden from importing
+forbidden_modules =
+    rag_app
+    doc_analyzer_apis
+

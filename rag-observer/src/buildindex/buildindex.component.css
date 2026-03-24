@@ -1,0 +1,70 @@
+:host {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  margin-left: 10%;
+  margin-right: 10%;
+}
+.input-group {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+.surface {
+  border-radius: 4px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e5e5;
+}
+
+p-button {
+  align-self: flex-end;
+}
+.file_table {
+  margin: 2rem 0;
+}
+
+.select-dataset {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0;
+  label {
+    margin-left: 0rem;
+  }
+}
+label {
+  margin-left: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.radio-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.action {
+  margin: 1rem 0;
+  label:first-child {
+    margin-left: 0;
+  }
+}
+.config {
+  margin: 1rem 0;
+}
+
+.fieldset {
+  margin-bottom: 1rem;
+}

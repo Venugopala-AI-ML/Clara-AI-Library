@@ -1,0 +1,17 @@
+input {
+    width: 100%;
+    font-family: "Open Sans";
+    font-size: inherit;
+    background: transparent;
+    color: var(--font-primary);
+
+    
+}
+::-webkit-input-placeholder {
+    color: var(--font-primary);
+    opacity: 0.6;
+}
+.no-border-input {
+    border: none;
+    outline: none; /* Optionally remove the outline as well */
+}

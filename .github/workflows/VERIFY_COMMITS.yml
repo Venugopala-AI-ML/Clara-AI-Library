@@ -1,0 +1,36 @@
+name: Commit Message Validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  commitizen-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Ensure full history for commit inspection
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Install Commitizen
+        run: uv pip install --system --native-tls commitizen
+      
+      - name: Display Commitizen configs
+        working-directory: ./clara_api_server
+        run: |
+          python -m clara_api_server.workflow_helpers.show_commitizen_config
+
+      - name: Validate commit messages PR commits only
+        run: |
+          echo "🔍 Linting commits from ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          cz check --rev-range ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}

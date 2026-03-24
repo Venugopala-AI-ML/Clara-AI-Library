@@ -1,0 +1,24 @@
+<div class="dialog-overlay" *ngIf="visible">
+    <div class="dialog-content" [style.width]="modalSize">
+      <div data-testid = "dialog_title" *ngIf="dialogTitle" class="main-dialog-header">
+        {{dialogTitle}}
+        <div class="main-dialog-dialog-close" (click)="closeDialogBox()">
+            <i class="pi pi-times" style="font-size: 1rem;" title="Close"></i>
+          <!-- <img class="close-button" src="{{renderIcon('delete')}}" alt="Icon" (click)="closeDialogBox()"> -->
+        </div>
+      </div>
+      <!-- <div class="dialog-header">
+        <div class="dialog-header-group">
+          <h4>{{title}}</h4>
+          
+          <img *ngIf="isCloseable" class="close-button" src="{{renderIcon('delete')}}" alt="Icon" (click)="closeDialogBox()">
+        </div>
+      </div> -->
+      <div class="dialog-body" *ngIf="body!=null">
+        <ng-container *ngTemplateOutlet="body"></ng-container>
+      </div>
+      <div class="dialog-footer" *ngIf="footer!=null">
+        <ng-container *ngTemplateOutlet="footer"></ng-container>
+      </div>
+    </div>
+  </div>

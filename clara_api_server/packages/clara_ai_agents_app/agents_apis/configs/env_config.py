@@ -1,0 +1,27 @@
+import json
+from os import environ as env
+
+ENVIRONMENT = env.get("ENVIRONMENT", "local")
+OPENAI_API_VERSION = env.get(
+    "OPENAI_API_VERSION",
+    {
+        "inference": "2024-12-01-preview",
+        "authoring": "2024-10-01-preview",
+        "control": "2024-06-01-preview",
+    },
+)
+CI_OPENAI_API_VERSION = env.get("OPENAI_API_VERSION", "2024-12-01-preview")
+
+OAUTH_CONFIG = json.loads(env["OAUTH_CONFIG"])
+
+AZURE_TENANT_ID = env.get("AZURE_TENANT_ID", "")
+AZURE_CLIENT_ID = env.get("AZURE_CLIENT_ID", "")
+AZURE_CLIENT_SECRET = env.get("AZURE_CLIENT_SECRET", "")
+APPLICATIONINSIGHTS_CONNECTION_STRING = env.get(
+    "APPLICATIONINSIGHTS_CONNECTION_STRING", ""
+)
+RAG_AGENTS_INTEGRATION_TOPIC = env.get("RAG_AGENTS_INTEGRATION_TOPIC", "")
+RAG_AGENTS_INTEGRATION_SUBSCRIPTION = env.get(
+    "RAG_AGENTS_INTEGRATION_SUBSCRIPTION", ""
+)
+RAG_CONTENT_EXTRACTION_URL = env.get("RAG_CONTENT_EXTRACTION_URL", "")

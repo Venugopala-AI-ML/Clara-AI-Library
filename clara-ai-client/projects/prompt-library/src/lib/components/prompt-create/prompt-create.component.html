@@ -1,0 +1,128 @@
+<div class="prompt-create-container">
+    <div class="prompt-create-tab">
+        <!-- <lib-audit-chat-tab [leftFlag]="false" [tabs]="tabs" (tabSelected)="onTabSelected($event)"></lib-audit-chat-tab> -->
+        <lib-tabs [tabs]="tabs" [testLabel] = "'prompt_create_tab'" (tabChange)="onTabSelected($event)"></lib-tabs>
+    </div>
+    <div *ngIf="activePromptTab.value === promptLibrary.promptTemplate">
+        <div class="prompt-create" *ngIf="!showgeneratePrompt">
+            <div class="prompt-purpose">
+                <div class="prompt-create-label" data-testid="prompt_create_name">
+                    {{'promptLibrary.name' | claraAiTranslate :(translateData$ | async)}}<span style="color:var(--error-count)">*</span>
+                </div>
+                <div class="prompt-create-textbox" data-testid="prompt_create_name_textbox">
+                    <lib-text-area [(value)]="prompt.name" [autoResize]="false" [rows]="3" [testLabel] = "'prompt_create_name_placeholder'" (valueChange)="checkDuplicateFileName($event)"
+                        placeholder="{{'promptLibrary.namePlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreatePromptNameLimit">
+                    </lib-text-area>
+                    <div *ngIf="checkDuplicate" class="prompt-name-duplicate-error"> 
+                        {{'promptLibrary.promptNameError' | claraAiTranslate :(translateData$ | async)}}
+                    </div>
+                </div>
+            <div class="prompt-create-label" data-testid="prompt_create_persona">
+                {{'promptLibrary.persona' | claraAiTranslate :(translateData$ | async)}}
+            </div>
+            <div class="prompt-create-textbox" data-testid="prompt_create_persona_textbox">
+                <lib-text-area [(value)]="prompt.persona" [autoResize]="false" [rows]="3" [testLabel] = "'prompt_create_persona_placeholder'"
+                    placeholder="{{'promptLibrary.personaPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreatePersonaLimit">
+                </lib-text-area>
+                    <!-- <audit-chat-text-area-template [(value)]="prompt.persona" [autoResize]="false" [rows]="3"
+                        placeholder="{{'promptLibrary.PERSONAPLACEHOLDER' | claraAiTranslate :(translateData$ | async)}}">
+                    </audit-chat-text-area-template> -->
+            </div>
+            <div class="prompt-create-label" data-testid="prompt_create_goal">
+                {{'promptLibrary.goal' | claraAiTranslate :(translateData$ | async)}}<span style="color:var(--error-count)">*</span>
+            </div>
+            <div class="prompt-create-textbox" data-testid="prompt_create_goal_textbox">
+                <lib-text-area [(value)]="prompt.goal" [autoResize]="false" [rows]="3" [testLabel] = "'prompt_create_goal_placeholder'"
+                    placeholder="{{'promptLibrary.goalPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreateGoalLimit">
+                </lib-text-area>
+                    <!-- <textarea [(ngModel)]="prompt.goal" [placeholder]="promptLibrary.goalPlaceholder"
+                        (input)="autoResize($event)"></textarea> -->
+            </div>
+            <div class="prompt-create-label" data-testid="prompt_create_instructions">
+                {{'promptLibrary.instructions' | claraAiTranslate :(translateData$ | async)}}<span style="color:var(--error-count)">*</span>
+            </div>
+            <div class="prompt-create-textbox" data-testid="prompt_create_instructions_textbox">
+                    <!-- <textarea [(ngModel)]="prompt.instructions" [placeholder]="promptLibrary.instructionPlaceholder"
+                        (input)="autoResize($event)"></textarea> -->
+                <lib-text-area [(value)]="prompt.instructions" [autoResize]="false" [rows]="3" [testLabel] = "'prompt_create_instructions_placeholder'"
+                    placeholder="{{'promptLibrary.instructionPlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreateInstructionLimit">
+                </lib-text-area>
+
+            </div>
+            <div class="prompt-create-label" data-testid="prompt_create_example">
+                {{'promptLibrary.example' | claraAiTranslate :(translateData$ | async)}}
+            </div>
+            <div class="prompt-create-textbox" data-testid="prompt_create_example_textbox">
+                <lib-text-area [(value)]="prompt.example" [autoResize]="false" [rows]="3" [testLabel] = "'prompt_create_example_placeholder'"
+                    placeholder="{{'promptLibrary.examplePlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreateExampleLimit">
+                </lib-text-area>
+                    <!-- <textarea [(ngModel)]="prompt.example" #exampleHeight
+                        [placeholder]="promptLibrary.examplePlaceholder" (input)="autoResize($event)"></textarea> -->
+                </div>
+            </div>
+        </div>
+        <div class="save-prompt-button" *ngIf="!showgeneratePrompt" data-testid="prompt_template_buttons" >
+            <!-- <audit-chat-button text="Reset" (handleClick)="reset()" bgColor="#FBFBFB" textColor="#1E49E2"
+                borderRadius="4"></audit-chat-button>
+            <audit-chat-button text="Generate" [disable]="enableSubmit()" (handleClick)="submitPrompt()"
+                border-radius="4" bgColor="#1E49E2" textColor="#FBFBFB"></audit-chat-button> -->
+            <lib-audit-button  [text]="'promptLibrary.reset'  | claraAiTranslate :(translateData$ | async)" [testLabel] = "'prompt_template_button'" (handleClick)="reset()" [borderRadius]="4" 
+                bgColor="var(--bg-main)" textColor="var(--history-tab-icon-color-active)" borderColor="var(--history-tab-icon-color-active)"></lib-audit-button>
+            <lib-audit-button [text]="'promptLibrary.generate' | claraAiTranslate :(translateData$ | async)" [disable]="enableSubmit()" (handleClick)="submitPrompt()" [testLabel] = "enableSubmit() ? 'prompt_template_submit_button_disable':'prompt_template_submit_button_enable'" 
+                [borderRadius]="4"></lib-audit-button>
+        </div>
+    </div>
+    <div class="prompt-generate" *ngIf="showgeneratePrompt && activePromptTab.value === promptLibrary.promptTemplate">
+        <div class="prompt-generate-label" data-testid="prompt_generate_label">{{'promptLibrary.generatedPromptText' | claraAiTranslate :(translateData$ | async)}}</div>
+        <lib-text-area [(value)]="generatedprompt" [autoResize]="false" [rows]="20" [testLabel] = "'prompt_generate_textbox_placeholder'"
+            placeholder="{{'promptLibrary.promptPlacehoder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreatePromptLimit">
+        </lib-text-area>
+        <div class="prompt-generate-count">
+            <!-- <span>{{'generatedprompt?.length}}</span> -->
+            <span>{{generatedprompt.length}}/{{promptCreatePromptLimit}}</span>
+        </div>
+        <div class="save-prompt-button" style="width: 200%;margin-left: -50%;" data-testid="prompt_generate_buttons">
+            <lib-audit-button [text]="'promptLibrary.reset'  | claraAiTranslate :(translateData$ | async)" [testLabel] = "'prompt_generate_button'" (handleClick)="resetSavePrompt()" 
+                [borderRadius]="4" bgColor="var(--bg-main)" textColor="var(--history-tab-icon-color-active)" borderColor="var(--history-tab-icon-color-active)"></lib-audit-button>
+            <lib-audit-button [text]="'promptLibrary.save' | claraAiTranslate :(translateData$ | async)" [disable]="enableSave()" [testLabel] = "enableSave() ? 'prompt_generate_save_button_disable' : 'prompt_generate_save_button_enable' " (handleClick)="saveGeneratePrompt()"
+                [disable]="!savePromptData.name || !savePromptData.prompt" [borderRadius]="4"></lib-audit-button>
+        </div>
+    </div>
+
+    <div *ngIf="activePromptTab.value === promptLibrary.savePrompt">
+        <div class="prompt-create">
+            <div class="prompt-purpose">
+                <div class="prompt-create-label" data-testid="save_prompt_name">{{'promptLibrary.name' | claraAiTranslate :(translateData$ | async)}}<span style="color: var(--error-count);"> *</span>
+                </div>
+                <div>
+                    <lib-text-area [(value)]="savePromptData.name" [autoResize]="false" [rows]="3" [testLabel] = "'save_prompt_name_textarea_placeholder'" (valueChange)="checkDuplicateFileName($event)"
+                        placeholder="{{'promptLibrary.promptNamePlaceholder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreatePromptNameLimit">
+                    </lib-text-area>
+                    <div *ngIf="checkDuplicate" class="prompt-name-duplicate-error"> Duplicate names not allowed</div>
+                </div>
+            </div>
+            <div class="prompt-purpose">
+                <div class="prompt-create-label" data-testid="save_prompt_label">{{'promptLibrary.prompt' | claraAiTranslate :(translateData$ | async)}}<span style="color: var(--error-count);"> *</span>
+                </div>
+                <div>
+                    <lib-text-area [(value)]="savePromptData.prompt" [autoResize]="false" [rows]="15" [testLabel] = "'save_prompt_prompt_placeholder'"
+                        placeholder="{{'promptLibrary.promptPlacehoder' | claraAiTranslate :(translateData$ | async)}}" [maxLength]="promptCreatePromptLimit">
+                    </lib-text-area>
+                    <div class="prompt-purpose-count" data-testid="prompt_purpose_count">
+                      <!-- <span>{{'generatedprompt?.length}}</span> -->
+                        <span>{{savePromptData.prompt.length}}/{{promptCreatePromptLimit}}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="save-prompt-button" data-testid="prompt_save_buttons">
+            <lib-audit-button [text]="'promptLibrary.reset'  | claraAiTranslate :(translateData$ | async)" [testLabel] = "'prompt_save_button'"(handleClick)="resetSavePrompt()"
+             bgColor="var(--bg-main)" textColor="var(--history-tab-icon-color-active)" borderColor="var(--history-tab-icon-color-active)"
+                [borderRadius]="4"></lib-audit-button>
+            <lib-audit-button [text]="'promptLibrary.save' | claraAiTranslate :(translateData$ | async)" [disable]="enableSubmit()" [testLabel]="enableSubmit() ? 'prompt_save_button_disable' : 'prompt_save_button_enable'" (handleClick)="saveCustomPrompt()"
+                [disable]="!trimSpaces(savePromptData.name) || !trimSpaces(savePromptData.prompt) || checkDuplicate" [borderRadius]="4" bgColor="var(--bg-btn-primary)"
+                textColor="var(--font-btn-primary)"></lib-audit-button>
+        </div>
+    </div>
+    <lib-loading-spinner [show]="showLoadingSpinner" data-testid="loading_spinner"></lib-loading-spinner>
+</div>

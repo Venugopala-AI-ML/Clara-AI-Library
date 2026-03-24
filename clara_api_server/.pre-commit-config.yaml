@@ -1,0 +1,27 @@
+repos:
+- repo: https://github.com/commitizen-tools/commitizen
+  rev: v4.6.0
+  hooks:
+  - id: commitizen
+    name: Commitizen Commit Message Check
+    stages: [commit-msg]
+
+  - id: commitizen-branch
+    name: Commitizen Branch Name Check
+    stages: [pre-push]
+  
+# - repo: local
+#   hooks:
+#   - id: rebuild-lockfiles
+#     name: Rebuild Lock Files
+#     entry: python -m clara_api_server.workflow_helpers.rebuild_lockfiles --perform-commit
+#     language: system
+#     stages: [pre-push]
+#     pass_filenames: false
+
+#   - id: install-after-checkout
+#     name: Install Deps After Checkout
+#     entry: python -m clara_api_server.workflow_helpers.run_install_all
+#     language: system
+#     stages: [post-checkout]
+#     pass_filenames: false

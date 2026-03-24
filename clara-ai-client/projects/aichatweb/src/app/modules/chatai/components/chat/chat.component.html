@@ -1,0 +1,10 @@
+<ng-container *ngIf="aiintegrationid!='' && IsSDKAuthorized && isContextApplied">
+    <!-- <lib-aichat [ApplicationId]=aiintegrationid  [Context]="context" 
+    [IsStanalone]="IsStanalone"></lib-aichat> -->
+    <lib-aichat-workspace [ApplicationId]="aiintegrationid"  [Context]="context" ></lib-aichat-workspace>
+
+<div class="context_error_message" *ngIf="!isContextApplied">
+{{Translate?.message?.loadingContext?Translate?.message?.loadingContext: 'Loading Context.'}}
+</div>
+    
+

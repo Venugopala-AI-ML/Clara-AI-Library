@@ -1,0 +1,196 @@
+.prompt-create-container {
+    display: block;
+    margin-top: 6rem;
+    overflow-y: auto;
+    height: 67vh;
+    border: 1px solid #C9D3F8;
+    background-color: #F5F6FA;
+     .prompt-create {
+         margin-left: 25%;
+         width:50% ;
+         .prompt-create-label {
+             color: var(--Text-Input-field-title-default, #0C233C);
+             padding: 0px 22px 30px 0px;
+             margin-top: .5rem;
+             font-family: "Open Sans";
+             font-size: 14px;
+             font-style: normal;
+             font-weight: 700;
+             text-align: right;
+ 
+         }
+ 
+         .prompt-create-textbox {
+ 
+             input {
+                 width: 100%;
+                 border-radius: 4px;
+                 display: flex;
+                 padding: 12px 8px;
+                 align-items: center;
+                 font-size: 14px;
+                 align-self: stretch;
+                 border: 1px solid var(--Border-Input-field-default, #C9D3F8);
+                 background: var(--Aliases-Background-bg-primary-lightest, #FFF);
+                 font-family: "Open Sans";
+             }
+             input[type=text]{
+                 height: 8rem;
+                 margin-bottom: 8px;
+                 border: 1px solid #C9D3F8;
+                 outline: none;
+             }
+             input[type=text]:focus {
+                 border: 3px solid #C9D3F8;
+               }
+             /* textarea{
+                 width: 100%;
+                 height: 40px;
+                 border: 1px solid #C9D3F8;
+                 outline: none;
+                 border: 1px solid var(--Border-Input-field-default, #C9D3F8);
+                 background: var(--Aliases-Background-bg-primary-lightest, #FFF);
+                 border-radius: 4px;
+                 font-family: "Open Sans";
+                 font-size: 14px;
+                 padding: 6px 8px 0px 8px;
+                 overflow-y: hidden;
+                 resize: none;
+                 max-height: 8rem;
+             } */
+         }
+ 
+ 
+ 
+ 
+         .prompt-create-button {
+             display: flex ;
+             justify-content: flex-end ;
+         }
+         .prompt-purpose {
+             display: grid;
+             grid-template-columns: 30% 90%;
+             margin-top: 1.25rem;
+ 
+             .prompt-purpose-label {
+                 font-family: "Open Sans";
+                 font-size: 24px;
+                 font-style: normal;
+                 font-weight: 700;
+             }
+             .prompt-purpose-count {
+                 display: flex;
+                 justify-content: flex-end;
+             }
+         } 
+     }
+     .save-prompt-button {
+         display: flex;
+         justify-content: flex-end;
+         padding-top: 3px;
+         border-top: .1px solid #C9D3F8;
+         padding: 2rem;
+         gap: 1rem;
+     }
+     .prompt-generate{
+         margin-left: 25%;
+         width:50% ;
+         .prompt-generate-label {
+             margin: 1.25rem 0rem;
+             font-family: "Open Sans";
+             font-size: 24px;
+             font-style: normal;
+             font-weight: 700;
+ 
+         }
+         .prompt-generate-count{
+             display: flex;
+             justify-content: flex-end;
+         }
+         
+         /* textarea{
+             width: 100%;
+             height: 60vh;
+             border: 1px solid #C9D3F8;
+             outline: none;
+             font-family: 'Open Sans';
+             color: #1E49E2;
+             padding: 15px;
+             resize: none;
+         }
+         textarea:focus {
+             border: 3px solid #C9D3F8;
+           } */
+         .prompt-create-button {
+             display: flex !important;
+             justify-content: flex-end !important;
+             white-space: nowrap;
+             padding: 2rem;
+             gap: 1rem;
+         }
+     }
+ }
+     @media (max-width: 1440px) {
+         .prompt-create-container{
+             /* height: 500px;
+             overflow-y: auto; */
+         }
+ }
+ 
+ .prompt-create-tab
+ {
+    display: flex;
+ 
+    background: #FFF;
+    border: 1px solid #C9D3F8;
+    margin: 3px;
+     .tabs-container
+     {
+         display: flex !important;
+         flex-direction: row;
+         background: #FFF;
+         border: 1px solid #C9D3F8;
+         margin: 3px;
+         .tab{
+             padding: 9px 9px !important;
+             width: 15rem !important;
+             border-top: none !important;
+         }
+         .tab.selected{
+             /* background: #80808026 !important; */
+             border-bottom: 4px solid var(--Border-Cards-accent-primary, #63EBDA) !important;
+         }
+     }
+ }
+ ::ng-deep {
+     .prompt-create-button {
+         audit-chat-button {
+             font-size: 12px;
+             display: flex;
+             padding: 12px 6px;
+             justify-content: center;
+             align-items: center;
+             
+         }
+     }
+     .prompt-create-tab
+     {
+         .tabs
+         {
+             display: flex;
+             flex-direction: row;
+             background: #FFF;
+             border: 1px solid #C9D3F8;
+             margin: 3px;
+             .tab{
+                 padding: 9px 9px !important;
+                 width: 15rem !important;
+                 border-top: none !important;
+             }
+             .tab.active{
+                 /* background: #80808026 !important; */
+                 border-bottom: 4px solid var(--Border-Cards-accent-primary, #63EBDA) !important;
+             }
+         }
+     }
+ }

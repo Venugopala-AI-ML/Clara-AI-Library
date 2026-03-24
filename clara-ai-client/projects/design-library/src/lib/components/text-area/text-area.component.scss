@@ -1,0 +1,23 @@
+.character-count{
+    float: right;
+    font-size: 1.2rem;
+}
+textarea {
+    width: 100%;
+    font-size: 1rem;
+    font-family: 'Open Sans';
+    // color: var(--ref-neutral-neutral-90, #191919);
+    // color: var(--font-btn-outline-secondary);
+    // background-color: ;
+    font-weight: 500;
+    max-height: 78px;
+    color: var(--font-primary);
+    background: var(--bg-main);
+    border: 1px solid var(--header-border);
+}
+.disabled {
+    cursor: not-allowed !important;
+    background-color: var(--menu-text);
+}
+
+/* Add any custom styles if needed */

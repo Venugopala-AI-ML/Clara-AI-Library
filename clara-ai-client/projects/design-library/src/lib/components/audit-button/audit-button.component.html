@@ -1,0 +1,20 @@
+<div class="audit-chat-button-full" [ngStyle]="{'cursor': disable? 'not-allowed' : 'pointer'}">
+    <button class="audit-chat-button" [style.background-color]="bgColor" [style.color]="textColor"
+    [style.border-radius.px]="borderRadius" [style.border-color]="borderColor" (click)="handleClick.emit()" 
+    [ngStyle]="{'pointer-events': disable? 'none' : '','opacity': disable? '.6' : ''}"
+    >
+    <div class="audit-chat-button-content" *ngIf="text">
+        <div *ngIf="icon" class="audit-chat-button-icon">
+            <svg version="1.1" viewBox="0 0 24 24"  [style.fill]="textColor">
+                <path [attr.d]="icon" d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z" />
+            </svg>
+        </div>
+        <div class="audit-chat-button-text" [attr.data-testid] = "testLabel + '_' + text">{{ text }}</div>
+    </div>
+    <div *ngIf="!text">
+        <svg version="1.1" viewBox="0 0 24 24" style="display:inline-block;width:1.5rem" [style.fill]="textColor">
+            <path [attr.d]="icon" d="M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z" />
+        </svg>
+    </div>
+</button>
+</div>

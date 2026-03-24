@@ -1,0 +1,89 @@
+.selector-section {
+    display: flex;
+    gap: 0.5rem;
+    width: 100%;
+    border: 1px solid;
+    border-radius: 4px 4px 0px 0px;
+    background: var(--Aliases-Background-bg-primary-darkest, #0C233C);
+    color: white;
+    padding: 13px;
+
+    .primary-category-section {
+        width: 40%
+    }
+
+    .sub-category-section {
+        width: 40%
+    }
+
+    .selector-heading {
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        text-wrap: nowrap;
+    }
+
+    .selector-heading-wrapper {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 0.6rem;
+    }
+
+    .primary-category-selector {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 0.5rem;
+        border: 0.1rem solid;
+
+
+        .primary-category-item {
+            padding: 10px;
+            text-align: center;
+        }
+    }
+
+    .sub-category-selector {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 0.5rem;
+        border: 0.1rem solid;
+
+
+        .sub-category-item {
+            padding: 10px;
+            text-align: center;
+        }
+    }
+    .tier-options-wrapper {
+        padding: 0px 8px;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 3px;
+        align-self: stretch;
+        margin-top: -9px;
+        .prompt-library-label
+        {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .tier-option {
+            display: flex;
+            width: auto;
+            align-items: inherit;
+            color: #0C233C;
+            font-family: "Open Sans";
+            font-size: 12px;
+            font-style: normal;
+            font-weight: 400;
+            color: white;
+            white-space: nowrap;
+            input[type="radio"] {
+                accent-color: #1E49E2;
+            }
+        }
+    }
+}

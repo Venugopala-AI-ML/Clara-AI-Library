@@ -1,0 +1,12 @@
+<div class="prompt-item-container" [attr.data-testid] ="'prompt_item_' + (isPromptSelected ? '_selected' : '')" [ngClass]="{'prompt-item-selected': isPromptSelected}" (click)="onPromptClick($event)">
+    <div class="prompt-details" [attr.data-testid] = "'prompt_title_' + (promptInfo.Properties.LongPrompt ? promptInfo.Properties.LongPrompt : promptInfo.Properties.Shortprompt)" [title]="promptInfo.Properties.LongPrompt ? promptInfo.Properties.LongPrompt : promptInfo.Properties.Shortprompt">
+        <div class="prompt-id" *ngIf="promptInfo.Properties.PromptType === 'Global'" data-testid = "prompt_identifier_id">{{promptInfo.Properties.PromptIdentifierId}}</div>
+        <div class="prompt-content" data-testid="prompt_info">{{promptInfo.Name}}</div>
+    </div>
+    <div *ngIf="promptIcons.length" class="prompt-icons">
+        <div *ngFor="let icon of promptIcons" class="prompt-icon" data-testid="prompt_copy_icon" [title]="icon.name" (click)="onIconClick(icon, promptInfo, $event)">
+            <div *ngIf="icon.iconClass" [ngClass]="icon.iconClass"></div>
+            <div *ngIf="icon.iconSvgCode" class="prompt-icon-color" [innerHTML]="getSanitizedSvg(icon.iconSvgCode)" [ngClass]="{'non-clickable': icon.disabled}"></div>
+        </div>
+    </div>
+</div>

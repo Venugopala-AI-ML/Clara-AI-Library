@@ -1,0 +1,78 @@
+name: Execute Linting Session
+
+on:
+  pull_request:
+    branches:
+      - main  
+      - dev
+
+jobs:
+  lint-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Ensures full commit history for diffing
+
+      - name: Set Up Python & PDM
+        uses: pdm-project/setup-pdm@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install task dependencies
+        run: |
+            python -m pip install --upgrade pip
+            cd clara_api_server
+            pdm install -G lint,dev
+            cd -
+        shell: bash
+
+      - name: Run Ruff
+        id: ruff
+        run: |
+            trap 'EXIT_CODE=$?; echo "RUFF_EXIT_CODE=$EXIT_CODE" >> $GITHUB_ENV; echo "Capturing Ruff Exit Code: $EXIT_CODE"; cd -' EXIT
+            cd clara_api_server
+            pdm run nox -s ruff
+            EXIT_CODE=$?
+            echo "Capturing Ruff Exit Code: $EXIT_CODE"
+            echo "RUFF_EXIT_CODE=$EXIT_CODE" >> $GITHUB_ENV
+            cd -
+        continue-on-error: true
+        shell: bash
+      
+      - name: Run Black
+        id: black
+        run: |
+            trap 'EXIT_CODE=$?; echo "BLACK_EXIT_CODE=$EXIT_CODE" >> $GITHUB_ENV; echo "Capturing Black Exit Code: $EXIT_CODE"; cd -' EXIT
+            cd clara_api_server
+            pdm run nox -s black
+            EXIT_CODE=$?
+            echo "Capturing Black Exit Code: $EXIT_CODE"
+            echo "BLACK_EXIT_CODE=$EXIT_CODE" >> $GITHUB_ENV
+            cd -
+        continue-on-error: true
+        shell: bash
+
+      - name: Run Pylint
+        id: pylint
+        run: |
+            trap 'EXIT_CODE=$?; echo "PYLINT_EXIT_CODE=$EXIT_CODE" >> $GITHUB_ENV; echo "Capturing Pylint Exit Code: $EXIT_CODE"; cd -' EXIT
+            cd clara_api_server
+            pdm run nox -s pylint
+            EXIT_CODE=$?
+            echo "Capturing Pylint Exit Code: $EXIT_CODE"
+            cd -
+        continue-on-error: true
+        shell: bash
+      
+      - name: Check ExitCodes
+        run: |
+            echo "RUFF_EXIT_CODE=${{ env.RUFF_EXIT_CODE }}"
+            echo "BLACK_EXIT_CODE=${{ env.BLACK_EXIT_CODE }}"
+            echo "PYLINT_EXIT_CODE=${{ env.PYLINT_EXIT_CODE }}"
+            if [ "${{ env.RUFF_EXIT_CODE }}" -ne 0 ] || [ "${{ env.BLACK_EXIT_CODE }}" -ne 0 ] || [ "${{ env.PYLINT_EXIT_CODE }}" -ne 0 ]; then
+                echo "One of the linters indicates code did not pass"
+                exit 1
+            fi
+        shell: bash

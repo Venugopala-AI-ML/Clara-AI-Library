@@ -1,0 +1,35 @@
+<lib-modal [visible]="show" [body]="dialogBodyTemplate" (close)="closeAgentLibraryDialog()"
+  [dialogTitle]="agentLibraryDetails.Name" size="medium">
+</lib-modal>
+
+<ng-template #dialogBodyTemplate>
+  <div class="agent-library-icon-container">
+    <div class="agent-model-layout">
+      <div>
+        <p>{{ agentLibraryDetails.Description }}</p>
+        <div class="header">{{ 'agentLibrary.agentInstructions' | claraAiTranslate :(translateData$ | async)}}</div>
+        <!-- <div class="instructions" *ngFor="let instruction of agentLibraryDetails.Instructions"> -->
+        <div class="instructions">
+          <!-- <div class="instructions-title">agentLibraryDetails.title</div> -->
+          <div class="instructions-description">{{ agentLibraryDetails.Instructions }}</div>
+        </div>
+        <div class="header" *ngIf="agentLibraryDetails.ToolCalls.length > 0">{{ 'agentLibrary.skills' | claraAiTranslate :(translateData$ | async)}}</div>
+        <div class="skills" *ngFor="let toolId of agentLibraryDetails.ToolCalls">
+          <div class="skills-name">{{ getSkillNmae(toolId) }}</div>
+          <div>{{ getSkillDescription(toolId) }}</div>
+        </div>
+      </div>
+      <!-- <ng-container *ngIf="agentLibraryDetails.Knowledge.length > 0"> -->
+        <ng-container *ngIf="!isKnowlegeSourceEmpty(agentLibraryDetails.Knowledge)">
+        <div class="header">{{ 'agentLibrary.knowledgeSource' | claraAiTranslate :(translateData$ | async)}}</div>
+        <div class="knowledge-outer-wrapper">
+          <div class="knowledge-wrapper" *ngIf="agentLibraryDetails.Knowledge.length > 0">
+            <div class="knowledge" *ngFor="let knowledge of agentLibraryDetails.KnowledgeSource">
+              <div class="knowledge-name" [title]="knowledge">{{knowledge}}</div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,13 @@
+<div class="radio-common">
+  <label [style.width]="labelWidth" [title]="label">
+    <input
+      type="radio"
+      [value]="value"
+      [name]="name"
+      [checked]="checked"
+      (change)="handleChange($event)"
+      [attr.data-testid]="testLabel"
+    />
+    {{ label }}
+  </label>
+</div>

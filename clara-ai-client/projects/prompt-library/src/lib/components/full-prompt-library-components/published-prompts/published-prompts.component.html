@@ -1,0 +1,25 @@
+<div class="published-prompt-wrapper">
+    <div class="tier-options-wrapper">
+        <div class="tier-option">
+           <label class="cursor-pointer" *ngFor="let option of tierList">
+            <lib-radio-button [label]="option.name" [value]="option.value" [name]="option.name"
+                [checked]="option.selected ? option.selected : false" (onChange)="onTierChange($event)">
+            </lib-radio-button>
+        </label>
+        </div>
+    </div>
+
+    <lib-tier-one-prompt *ngIf="selectedTier === 'tier1' " >
+
+    </lib-tier-one-prompt>
+    <lib-tier-two-prompt *ngIf="selectedTier === 'tier2' " >
+
+    </lib-tier-two-prompt>
+    <!-- <tier-one-prompt-table *ngIf="selectedTier === 'Tier 1 - Audit Quality'"
+        [tableView]="false"  (close)="onTierOneTableClose($event)">
+    </tier-one-prompt-table>
+
+    <tier-two-prompt-table *ngIf="selectedTier === 'Tier 2 - Audit Efficiency'"
+        [tableView]="false"  (close)="onTierTwoTableClose($event)">
+    </tier-two-prompt-table> -->
+</div>

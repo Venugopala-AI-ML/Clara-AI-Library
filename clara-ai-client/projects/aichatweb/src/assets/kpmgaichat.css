@@ -1,0 +1,144 @@
+/* @import "../assets/bootstrap-icons.css"; */
+@import "../assets/bootstrap.min.css";
+@import '../assets/aichat-icons.css';
+
+.lib-body {
+
+    /* --kpmg-ai-bg-color-secondary: #e9ecef !important;
+    --kpmg-ai-bg-color:#f9f9f9 !important;
+    --kpmg-ai-font-family:Arial, Helvetica, sans-serif;
+    --kpmg-ai-bg-color-third: #e9ecef;
+    --kpmg-ai-bg-color-third-opacity: rgba(170,170,170,.9);
+    --kpmg-ai-bg-color-qn-input: #fcfcfd;
+    --kpmg-ai-bg-color-user-chat: #dee2e6;
+    --kpmg-ai-text-color-user-chat: #ffffff;
+    --kpmg-ai-bg-color-answer: #f8f9fa;
+    --kpmg-ai-bg-color-gradient-start: #ddd;
+    --kpmg-ai-bg-color-gradient-end: #e9ecef;
+    --kpmg-ai-bg-color-hd-ft: #f8f9fa;
+    --kpmg-ai-bg-color-sup: #e9ecef;
+    --kpmg-ai-hd-ft-color: #00338D;
+    --kpmg-ai-text-color: #00338D;
+    --kpmg-ai-border-color: #e9ecef;
+    --kpmg-ai-border-color-box: #aaa; 
+    --text-color-sup: #000; 
+     --kpmg-ai-title-bar-bg-color :#00338D;
+    --kpmg-ai-title-bar-ft-color :#fff;
+    --kpmg-ai-primary-button-bg-color :#00338D;
+    --kpmg-ai-secondary-button-bg-color :#fff;
+    --kpmg-ai-primary-button-ft-color :#fff;
+    --kpmg-ai-secondary-button-ft-color: #00338D;
+    --kpmg-ai-secondary-button-border-color: #00338D;
+    --answer-bubble-icon: url(assets/images/AIchatLogo_AnswerBubble-dark.svg);
+    --aichat-disclaimer-logo: url(assets/images/AIchatLogo_Disclaimer-dark.svg);
+    --aichat-newchat-session-icon: url(assets/images/new_chat_session_dark.svg);
+    --aichat-logo: url(assets/images/AIchatLogo-dark.svg);
+    */
+
+    --kpmg-ai-bg-color-secondary:var(--bg-color-secondary) !important;
+    --kpmg-ai-bg-color:var(--bg-color) !important;
+    --kpmg-ai-font-family:Arial, Helvetica, sans-serif;
+    --kpmg-ai-bg-color-third:var(--bg-color-third);
+    --kpmg-ai-bg-color-third-opacity: var(--bg-color-third-opacity);
+    --kpmg-ai-bg-color-qn-input:var(--bg-color-qn-input);
+    --kpmg-ai-bg-color-user-chat:var(--bg-color-user-chat);
+    --kpmg-ai-text-color-user-chat: var(--text-color-user-chat);
+    --kpmg-ai-bg-color-answer: var(--bg-color-answer);
+    --kpmg-ai-ctxt-menulist-hover: var(--ctxt-menu-hover);
+    --kpmg-ai-bg-color-gradient-start: var(--bg-color-gradient-star);
+    --kpmg-ai-bg-color-gradient-end: var(--bg-color-gradient-end);
+    --kpmg-ai-bg-color-hd-ft: var(--bg-color-hd-ft);
+    /* --kpmg-ai-bg-color-sup: var(--bg-color-sup); */
+    --kpmg-ai-hd-ft-color: var(--hd-ft-color);
+    --kpmg-ai-text-color: var( --text-color);
+    --kpmg-ai-border-color: var(--border-color);
+    --kpmg-ai-ctxt-menu-bg: var(--ctxt-menu-bg);
+    --kpmg-ai-border-color-box: var(--border-color-box);
+    --kpmg-ai-text-color-sup: var(--text-color-sup);
+    background: linear-gradient(to bottom,var(--kpmg-ai-bg-color-gradient-start),var(--kpmg-ai-bg-color-gradient-end));
+    /* --kpmg-ai-title-bar-bg-color :#00338D; */
+    /* --kpmg-ai-title-bar-ft-color :#fff; */
+    /* --kpmg-ai-primary-button-bg-color :#00338D;
+    --kpmg-ai-secondary-button-bg-color :#fff;
+    --kpmg-ai-primary-button-ft-color :#fff;
+    --kpmg-ai-secondary-button-ft-color: #00338D;
+    --kpmg-ai-secondary-button-border-color: #00338D; */
+    /* --active-error: #cdbce8de; */
+    --kpmg-ai-text-color-third: var(--text-color-third);
+    --kpmg-answer-bubble-icon: var(--answer-bubble-icon);
+    --kpmg-aichat-disclaimer-logo: var(--aichat-disclaimer-logo);
+    --kpmg-aichat-aichat-newchat-session-icon: var(--aichat-newchat-session-icon);
+    --kpmg-aichat-aichat-logo: var(--aichat-logo);
+    --kpmg-ai-backdrop-color: #00000030;
+
+}
+
+.form-control{
+    background-color:  var(--kpmg-ai-bg-color-answer);
+}
+.form-control:focus{
+    background-color:  var(--kpmg-ai-bg-color-answer);
+}
+.aichat-button-primary{
+    background-color: var(--kpmg-ai-primary-button-bg);
+    color: var(--kpmg-ai-primary-button-ft-color);
+    border-color: transparent;
+}
+.aichat-button-secondary{
+    background-color: transparent;
+    color: var(--kpmg-ai-title-bar-bg-color);
+    border-color: var(--kpmg-ai-title-bar-bg-color);
+}
+.aichat-button-third{
+    background-color: var(--kpmg-ai-bg-color-secondary);
+    color: var(--kpmg-ai-text-color);
+    border-color: transparent;
+}
+.aichat-button-md{
+    width: fit-content;
+    padding: 10px;
+    border-radius: 20px;
+    height: 40px;
+    font-size: 12px;
+}
+.aichat-button-lg{
+    width: fit-content;
+    padding: 10px;
+    border-radius: 25px;
+    height: 50px;
+    font-size: 13px;
+}
+
+.aichat_answerbuble_logo{
+    display: block;
+    height: 20px;
+    width: 20px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: var(--answer-bubble-icon);
+}
+
+.aichat_disclaimer_logo{
+    display: block;
+    height: 80px;
+    width: 80px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: var(--aichat-disclaimer-logo);
+}
+
+.bi-plus-circle-dotted{
+    background-color: transparent !important;
+    width: 25px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: var(--aichat-newchat-session-icon) !important;
+}
+
+.bi-aichat-logo{
+    width: 106px;
+    height: 106px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-image: var(--aichat-logo) !important;
+}

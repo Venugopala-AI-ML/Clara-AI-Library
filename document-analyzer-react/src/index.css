@@ -1,0 +1,231 @@
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  --dropzone-accept-bg: var(
+    --mantine-color-CobaltBlue-0
+  ); /* Background color when file is accepted */
+  --dropzone-reject-bg: #f8d7da; /* Background color when file is rejected */
+  --dropzone-accept-color: #155724; /* Text color when file is accepted */
+  --dropzone-reject-color: #721c24; /* Text color when file is rejected */
+  --dropzone-radius: 10px; /* Border radius */
+  font-family: 'Open Sans';
+}
+
+* {
+  box-sizing: border-box;
+}
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.mantine-Modal-header {
+  background-color: var(--mantine-color-CobaltBlue-0) !important;
+}
+.mantine-Modal-content {
+  border-radius: 4px !important;
+  border: 1px solid var(--mantine-color-cobaltblue-1) !important;
+  background: var(--mantine-color-CobaltBlue-0) !important;
+}
+.mantine-Tooltip-tooltip {
+  min-width: 88px;
+  max-width: 180px;
+  word-wrap: break-word; /* Ensures words wrap */
+  overflow-wrap: break-word; /* Modern alternative for word wrapping */
+  white-space: normal; /* Allows text wrapping */
+  font-size: 14px; /* Adjust if necessary for character width consistency */
+  line-height: 1.4; /* Ensures good readability */
+}
+
+a {
+  font-weight: 500;
+  color: #1e49e2;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #1e49e2;
+}
+
+body {
+  overflow: hidden;
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+.processing_status {
+  white-space: nowrap;
+  display: flex;
+  flex-direction: row;
+  border-radius: 40px;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  padding: 0.375rem;
+  &.success {
+    background-color: #e6f4e5;
+  }
+  &.failed {
+    background-color: #ffeaed;
+  }
+  &.pending {
+    background-color: #fdf5e0;
+  }
+  &.review {
+    border-radius: 40px;
+    border: 1px solid var(--Icon-Tags-disabled, #b2b2b2);
+    background: var(--Background-Lists-default, #fff);
+  }
+}
+.na {
+  color: var(--Aliases-Text-content-secondary, #666);
+  text-align: center;
+
+  /* Tag Text/Small */
+  font-family: 'Open Sans';
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 20px; /* 142.857% */
+  letter-spacing: -1.5px;
+}
+
+.green {
+  color: #269924;
+}
+.red {
+  color: #ed2124;
+}
+.yellow {
+  color: #ebad0d;
+}
+.grey {
+  color: #b2b2b2;
+}
+.lucide {
+  color: #ffffff;
+}
+.mantine-InputWrapper-required {
+  color: #f69594 !important;
+}
+.mantine-InputWrapper-required.mantine-TextInput-required {
+  color: #f69594;
+}
+
+.mantine-Table-table {
+  background-color: #fff !important;
+}
+
+.mantine-Accordion-chevron {
+  color: #1e49e2;
+}
+.mantine-Accordion-control {
+  background-color: var(--mantine-color-CobaltBlue-0) !important;
+}
+
+.mantine-Accordion-root {
+  height: 100% !important;
+}
+
+.mantine-Button-root:focus {
+  outline: none !important; /* Prevent focus outline */
+  box-shadow: none !important;
+}
+
+.mantine-Button-root:active {
+  outline: none !important; /* Remove outline on click */
+  box-shadow: none !important;
+}
+/* Default button variant */
+.mantine-Button-root {
+  background-color: #1e49e2 !important;
+  color: #fff; /* Ensure text is visible on the dark background */
+}
+.mantine-Button-root[disabled] {
+  background-color: transparent !important;
+  border-radius: 56px !important;
+  border: 1px solid var(--Border-Button-Standard-secondary-disabled, #e5e5e5) !important;
+}
+/* Outline button variant */
+.mantine-Button-root[data-variant='outline'] {
+  background-color: transparent !important; /* Keep background transparent */
+  border-color: #1e49e2 !important; /* Add your border color */
+  color: #1e49e2 !important; /* Text color matches the border */
+}
+.mantine-Modal-close {
+  outline: none !important; /* Remove outline on click */
+  box-shadow: none !important;
+  &:hover {
+    outline: none !important; /* Remove outline on click */
+    box-shadow: none !important;
+  }
+  &:focus {
+    outline: none !important; /* Remove outline on click */
+    box-shadow: none !important;
+  }
+}
+.disabled_icon {
+  color: #b2b2b2;
+  cursor: not-allowed;
+  pointer-events: none;
+  font-size: 1.25rem;
+  user-select: none;
+}
+.icon_regular {
+  color: #1e49e2;
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+.chevron {
+  user-select: none !important;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+.mantine-Table-th {
+  text-align: left !important;
+}
+.mantine-Table-tbody {
+  overflow-y: scroll !important;
+}

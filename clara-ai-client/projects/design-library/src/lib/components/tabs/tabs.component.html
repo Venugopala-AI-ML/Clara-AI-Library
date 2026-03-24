@@ -1,0 +1,11 @@
+<div *ngIf="!capsuleTab" [ngClass]="{'horizontal': horizontalView, 'vertical': !horizontalView}" class="tabs-container">
+  <div *ngFor="let tab of tabs" (click)="selectTab(tab)" [ngClass]="{'selected': tab.selected}" class="tab" id="{{tab.value}}"[attr.data-testid]="testLabel + '_' + tab.name + (tab.selected ? '_active' : '')">
+    {{ tab.name }}
+  </div>
+</div>
+
+<div *ngIf="capsuleTab" class="capsule-tabs-container">
+  <div *ngFor="let tab of tabs" (click)="selectTab(tab)" [ngClass]="{'capsule-selected': tab.selected}" class="capsule-tab" [attr.data-testid]="testLabel + '_' + tab.name + (tab.selected ? '_active' : '')">
+    {{ tab.name }}
+  </div>
+</div>

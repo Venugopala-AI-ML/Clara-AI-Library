@@ -1,0 +1,65 @@
+/* You can add global styles to this file, and also import other style files */
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+:root {
+    /* Default Light Theme */
+    --body-bg-color: #F5F6FA;
+    --bg-header: #0C233c;
+    --header-border: #0C233c;
+    --logo-text: #F5F6FA;
+    --user-text: #ECECF0;
+    --border-primary: #c9d3f8;
+    --bg-left-menu: #fff;
+    --bg-right-menu: #fff;
+    --menu-text: #b2b2b2;
+    --border-main: #c9d3f8;
+    --bg-main: #fff;
+    --font-primary: #0c233c;
+    --start-chat: #0c233c;
+    --chat-title: #0c233c;
+    --bg-card-primary: #fff;
+    --bg-data-container: #E6F4E5;
+    --selected-datasource: #061b31;
+    --bg-question-bubble: #fff;
+    --border-question-bubble: #c9d3f8;
+    --bg-answer-bubble: #f5f6fa;
+    --border-answer-bubble: #c9d3f8;
+    --bg-left-panel: #f5f6fa;
+    --history-input-icon: #b2b2b2;
+    --history-tab-icon-color: #B2B2B2;
+    --history-tab-icon-color-active: #1E49E2;
+    --history-tab-border-left: transparent;
+    --history-tab-border-top: transparent;
+    --context-menu-color: #B2B2B2;
+    --bg-context-menu-hover: #1E49E2;
+    --btn-create-folder: #1E49E2;
+    --btn-create-folder-border: #1E49E2;
+    --bg-popup: #F5F6FA;
+    --bg-btn-primary: #1E49E2;
+    --border-btn-primary: #1E49E2;
+    --font-btn-primary: #FBFBFB;
+    --border-btn-outline-secondary: #c9d3f8;
+    --font-btn-outline-secondary: #1E49E2;
+    --bg-folder-item: #fff;
+    --left-menu-icon: #B2B2b2;
+    --new-chat-icon: #0c233c;
+    --disclaimer-link: #666;
+    --error-count: #dc2626;
+    --border-success: #178718;
+    --border-error: #DB101F;
+    --border-warn: #EEB82A;
+    --border-info: #1E49E2;
+    --bg-error: #FFEAED;
+    --bg-warn: #FDF5E0;
+    --bg-info:#F5F6FA;
+    --bg-success: #E6F4E5;
+    --font-secondary: #666666;
+    --icon-fill-default: gray;
+    --font-label-link: #510DBC;
+    
+  
+    /* Default Dark Theme */
+    /* Add dark theme variables here if needed */
+  }

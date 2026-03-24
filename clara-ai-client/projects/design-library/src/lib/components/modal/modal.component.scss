@@ -1,0 +1,95 @@
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1100;
+  
+  }
+  
+  .dialog-content {
+    background-color: var(--body-bg-color);
+    padding: 3rem;
+    border-radius: 4px;
+    color: var(--bg-header);
+    font-family: "Open Sans";
+  
+    .main-dialog-header {
+      color: var(--font-primary);
+      font-family: "Open Sans";
+      font-size: 24px;
+      font-style: normal;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+  
+  
+  
+      h4 {
+        font-size: 24px;
+        color: var(--bg-header);
+        font-family: 'Open Sans';
+      }
+  
+      .main-dialog-dialog-close {
+        display: flex;
+        cursor: pointer;
+        font-size: 12px;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      }
+    }
+  }
+  
+  .dialog-header {
+    font-family: 'Open Sans';
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    border-bottom: 0.1rem solid var(--border-primary);
+    padding-bottom: 0.8rem;
+  
+    .dialog-header-group {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+  
+      h4 {
+        font-size: 24px;
+        color: var(--bg-header);
+        font-family: 'Open Sans';
+      }
+  
+      .close-button {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+    }
+  
+  }
+  
+  .dialog-body {
+    margin-bottom: 10px;
+    font-family: 'Open Sans';
+    overflow: auto;
+    max-height: calc(100vh - 20rem);
+  }
+  
+  .dialog-footer {
+    padding-top: 1rem;
+    border-top: 0.1rem solid var(--border-primary);
+    font-family: 'Open Sans';
+    justify-content: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .close-button {
+    cursor: pointer;
+  }

@@ -1,0 +1,126 @@
+.p-datatable-header {
+    color: var(--font-primary);
+    background-color: var(--body-bg-color);
+}
+
+.main-activity {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 3.7fr 1.8fr 1.5fr 1.5fr;
+    font-family: "Open Sans";
+    font-style: normal;
+    font-size: 16px;
+    font-weight: 700;
+
+    .table-search {
+        display: flex;
+        height: 2.5rem;
+        border: 1px solid var(--border-primary);
+        background: white;
+        align-items: center;
+        padding: 1rem;
+        background: var(--bg-main);
+        .search {
+            // height: 2rem;
+            border: none;
+            outline: none;
+            width: 100%;
+        }
+    }
+}
+
+.title-button {
+    display: flex;
+    padding: 12px 24px;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border-primary);
+    // color: var(--bg-btn-primary);
+    color: var(--font-primary);
+    text-align: center;
+    font-family: "Open Sans";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    background: transparent;
+    cursor: pointer;
+}
+
+.filter-dialog {
+    display: flex;
+    width: 320px;
+    /* padding: 24px; */
+    flex-direction: column;
+    /* align-items: flex-end; */
+    gap: 1rem;
+
+    .filter-sort {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        align-self: stretch;
+        color: var(--Neutral-neutral-100, #141519);
+        font-family: "Noto Sans";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        line-height: normal;
+        letter-spacing: -0.25px;
+        border-bottom: #000000 2px;
+    }
+
+}
+
+
+
+.table-heading {
+    background: var(--bg-answer-bubble);
+    .table-header {
+         color: var(--font-primary);
+         background: var(--bg-answer-bubble);
+        // color: #0c233c;
+    }
+
+}
+
+.p-column-filter-overlay-menu .p-column-filter-buttonbar {
+    display: none !important;
+}
+.no-data {
+    margin: 1rem 0rem 0rem 1rem;
+}
+th{
+    background: var(--bg-answer-bubble)!important;
+}
+
+::ng-deep {
+    th {
+        // background-color: var(--bg-main);
+        color: var(--Aliases-Text-content-primary, var(--bg-header));
+        font-family: "Open Sans";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 700;
+        background: var(--bg-answer-bubble) !important;
+
+    }
+
+    .p-column-filter-overlay-menu {
+        display: none !important;
+    }
+    .p-datatable .p-datatable-tbody{
+        // background: var(--bg-main);
+        color: var(--font-primary);
+    }
+    .p-datatable .p-datatable-thead {
+        background: var(--bg-answer-bubble)!important;
+    }
+    .p-datatable-wrapper {
+       min-height: 150px !important;
+        max-height: auto !important;
+    }
+
+}

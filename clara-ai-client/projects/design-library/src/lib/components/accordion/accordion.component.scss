@@ -1,0 +1,50 @@
+.accordion {
+    border: 1px solid var(--border-primary);
+    margin-bottom: 10px;
+
+    .accordion-header {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        cursor: pointer;
+        background-color: var(--bg-main);
+        justify-content: space-between;
+
+
+        .accordion-icon {
+            display: flex;
+            margin-right: 1rem;
+            transition: transform 0.3s;
+            svg{
+                g{
+                  path{
+                    fill: var(--font-primary);
+                  }
+                }
+          
+              }
+        }
+
+        .accordion-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 1rem;
+
+            .accordion-title-icon {
+                display: flex;
+
+            }
+
+            .accordion-title {
+                flex-grow: 1;
+                font-weight: bold;
+            }
+        }
+    }
+
+    .accordion-content {
+        padding: 10px;
+        background-color: var(--bg-main);
+    }
+}

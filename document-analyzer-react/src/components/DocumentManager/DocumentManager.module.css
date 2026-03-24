@@ -1,0 +1,65 @@
+.action {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  & > span {
+    cursor: pointer;
+  }
+}
+.row_hover {
+  cursor: pointer;
+  &:hover {
+    outline: 1px solid #c9d3f8;
+    background-color: #f5f6fa;
+  }
+}
+.row_disabled {
+  color: gray;
+  &:hover {
+    outline: none;
+    background-color: transparent;
+  }
+  .action > span {
+    color: #1e49e2 !important;
+  }
+}
+
+.item_disabled {
+  color: gray;
+  opacity: 0.5;
+}
+
+.blue {
+  color: #1e49e2;
+}
+
+.selected {
+  background-color: #f5f6fa !important;
+}
+.grey {
+  color: #b2b2b2;
+}
+
+.sortContainer {
+  float: right;
+  margin-left: 8px;
+}
+
+.sortIcon {
+  margin-left: 8px;
+  transition: transform 0.2s;
+}
+
+.flip {
+  transform: rotate(180deg);
+}
+
+.firstRow {
+  text-align: left;
+}
+
+.readOnly {
+  pointer-events: none;
+  opacity: 0.5;
+}

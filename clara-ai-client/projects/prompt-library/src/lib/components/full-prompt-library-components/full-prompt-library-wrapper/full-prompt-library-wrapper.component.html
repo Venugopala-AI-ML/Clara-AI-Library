@@ -1,0 +1,50 @@
+<div class="prompt-library-outer">
+    <div class="header-container">
+        <div class="left-container">
+            <!-- <div class="selected-field-name">
+                {{activePromptTab.name}}
+            </div> -->
+
+            <div class="left-pane">
+                <div class="prompt-library-header">
+                    <lib-audit-chat-tab [leftFlag]="true" [tabs]="tabs"
+                        (tabSelected)="onTabSelected($event)" [testLabel]="'prompt_library_tab'"></lib-audit-chat-tab>
+                </div>
+            </div>
+        </div>
+        <div class="right-pane">
+            <div class="prompt-library-container">
+                <div *ngIf="activePromptTab.value === 'publishedPrompts'">
+                    <!-- <lib-published-prompts></lib-published-prompts> -->
+                     <lib-published-full-prompt [promptSettings] = "promptLibrarySettingsData" (promptClick)="promptreturn($event)"></lib-published-full-prompt>
+                    <!-- <published-prompts (close)="onPublishPromptClose($event)"></published-prompts> -->
+                </div>
+                <div *ngIf="activePromptTab.value === 'myPrompts'">
+                    <lib-my-prompt [promptSettings] = "promptLibrarySettingsData" (promptClick)="promptreturn($event)"></lib-my-prompt>                   
+                    <!-- <published-prompts (close)="onPublishPromptClose($event)"></published-prompts> -->
+                </div>
+                <div *ngIf="activePromptTab.value === 'createYourOwnPrompt'">
+                    <lib-prompt-create [promptSettings] = "promptLibrarySettingsData" (toMyPrompt)="closeCustom()"></lib-prompt-create>
+                    <!-- <published-prompts (close)="onPublishPromptClose($event)"></published-prompts> -->
+                </div>
+                <div *ngIf="activePromptTab.value === 'promptIdeas'">
+                    <lib-prompt-idea [promptSettings] = "promptLibrarySettingsData" [applicationSettings]="applicationSetting"></lib-prompt-idea>
+                    <!-- <published-prompts (close)="onPublishPromptClose($event)"></published-prompts> -->
+               </div>
+
+                <!-- <lib-prompt-create></lib-prompt-create>
+                <lib-prompt-view></lib-prompt-view>
+                <lib-prompt-view></lib-prompt-view> -->
+                <!-- <div *ngIf="activePromptTab.value === staticTexts.PROMPT_LIBRARY_WRAPPER.MY_PROMPTS">
+                    <prompt-custom (close)="onPublishPromptClose($event)"></prompt-custom>
+                </div>
+                <div *ngIf="activePromptTab.value === staticTexts.PROMPT_LIBRARY_WRAPPER.CREATE_YOUR_PROMPT">
+                    <prompt-create (closeCustomPrompt)="closeCustom()" (close)="onPublishPromptClose($event)"></prompt-create>
+                </div>
+                <div *ngIf="activePromptTab.value === staticTexts.PROMPT_LIBRARY_WRAPPER.PROMPT_IDEAS">
+                    <prompt-ideas></prompt-ideas> 
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>

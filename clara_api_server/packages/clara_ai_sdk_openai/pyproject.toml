@@ -1,0 +1,26 @@
+[project]
+authors = [{name = "Audit Tech Development Team", email = 'noreply@kpmg.com'}]
+dependencies = [
+    "clara-ai-sdk-api-utils @ file:///${PROJECT_ROOT}/../clara_ai_sdk_api_utils",
+    "openai>=1.66.3",
+    "azure-identity>=1.21.0",
+    "httpx>=0.28.1",
+    "python-dateutil>=2.9.0.post0"
+]
+description = ""
+license = {text = "Proprietary"}
+name = "clara-ai-sdk-openai"
+requires-python = ">=3.11"
+version = "0.4.1"
+
+[build-system]
+build-backend = "pdm.backend"
+requires = ["pdm-backend"]
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+includes = [
+  "clara_ai"
+]

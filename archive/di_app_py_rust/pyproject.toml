@@ -1,0 +1,17 @@
+[project]
+authors = [{name = "Audit Tech Development Team", email = 'noreply@kpmg.com'}]
+dependencies = [
+    "beartype>=0.19.0",
+    "fastapi>=0.115.6",
+    "openpyxl>=3.1.5",
+    "pydantic>=2.10.3",
+    "python-multipart>=0.0.20",
+    "aiohttp>=3.11.10",
+    "starlette>=0.41.3",
+    "uvicorn>=0.34.0",
+]
+description = "Application to fetch relevant DI result"
+license = {text = "Proprietary"}
+name = "di-app"
+requires-python = "==3.11.*"
+version = "0.0.1"

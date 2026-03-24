@@ -1,0 +1,157 @@
+<main class="container">
+  <section class="title">
+    <h1>Build Index (Ingestion Job)</h1>
+    <p>Configure and create an ingestion job to build or update an index from your datasets.</p>
+  </section>
+  <section class="section surface">
+    <h2>Ingestion Job Configuration</h2>
+    <div class="select-dataset">
+      <label>Choose Dataset</label>
+      <p-select optionLabel="name" placeholder="Select a Dataset" />
+    </div>
+    <!-- <div class="action">
+      <label>Action</label>
+      <div class="radio-buttons">
+        <div>
+          <p-radiobutton
+            name="pizza"
+            value="Cheese"
+            [(ngModel)]="ingredient"
+            inputId="ingredient1" />
+          <label for="ingredient1">Create New Index</label>
+        </div>
+
+        <div>
+          <p-radiobutton
+            name="pizza"
+            value="Mushroom"
+            [(ngModel)]="ingredient"
+            inputId="ingredient2" />
+          <label for="ingredient2">Update Existing Index</label>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="config">
+      <span>RAG Pipeline Configuration</span>
+
+      <div class="input-group">
+        <p-inputgroup>
+          <p-inputgroup-addon>
+            <span class="material-symbols-outlined">graph_3</span>
+          </p-inputgroup-addon>
+          <p-floatlabel variant="on">
+            <p-select inputId="embedding-model" optionLabel="name" />
+            <label for="embedding-model">Embedding Model</label>
+          </p-floatlabel>
+        </p-inputgroup>
+
+        <p-inputgroup>
+          <p-inputgroup-addon>
+            <span class="material-symbols-outlined">database</span>
+          </p-inputgroup-addon>
+          <p-floatlabel variant="on">
+            <p-select inputId="vector-store" optionLabel="name" />
+            <label for="vector-store">Vector-Store</label>
+          </p-floatlabel>
+        </p-inputgroup>
+      </div>
+    </div>
+
+    <span class="fieldset">
+      <p-fieldset legend="Advanced Options" [toggleable]="true" [collapsed]="true">
+        <div class="input-group">
+          <p-inputgroup>
+            <p-inputgroup-addon>
+              <span class="material-symbols-outlined">cookie</span>
+            </p-inputgroup-addon>
+            <p-floatlabel variant="on">
+              <p-inputnumber [showButtons]="true" inputId="chunk-size" maxFractionDigits="0" />
+              <label for="chunk-size">Chunk Size</label>
+            </p-floatlabel>
+          </p-inputgroup>
+
+          <p-inputgroup>
+            <p-inputgroup-addon>
+              <span class="material-symbols-outlined">layers</span>
+            </p-inputgroup-addon>
+            <p-floatlabel variant="on">
+              <p-inputnumber [showButtons]="true" inputId="chunk-overlap" maxFractionDigits="0" />
+              <label for="chunk-overlap">Chunk Overlap</label>
+            </p-floatlabel>
+          </p-inputgroup>
+        </div>
+      </p-fieldset>
+    </span>
+
+    <p-button label="Build Index" />
+  </section>
+  <section class="file_table">
+    <h4>Ingestion Jobs</h4>
+    <p-table [value]="jobs" showGridlines [tableStyle]="{ 'min-width': '50rem' }">
+      <ng-template #header>
+        <tr>
+          <th>Job ID</th>
+          <th>Technical Specifications</th>
+          <th>Index Name</th>
+          <th>Started</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-job>
+        <tr>
+          <td>{{ job.id }}</td>
+          <td>{{ job.dataset }}</td>
+          <td>{{ job.name }}</td>
+          <td>{{ job.startDate }}</td>
+          <td>
+            @if(job.status === 100){
+            <p-tag severity="success" value="Success" />
+            }@if (isNumber(job.status) && job.status < 100) {
+            <p-progressBar [value]="job.status" styleClass="w-full"></p-progressBar>
+            } @else if (job.status === 'error') {
+            <p-tag severity="danger" value="Error"></p-tag>
+            }
+          </td>
+          <td><span class="material-symbols-outlined">delete</span></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+  <section class="file_table">
+    <h4>Index Sets</h4>
+    <p-table [value]="indexSets" showGridlines [tableStyle]="{ 'min-width': '50rem' }">
+      <ng-template #header>
+        <tr>
+          <th>Index Name</th>
+          <th>Documents</th>
+          <th>Vector Store</th>
+          <th>Created</th>
+          <th>Last Updated</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-indexSet>
+        <tr>
+          <td>{{ indexSet.name }}</td>
+          <td>{{ indexSet.documentCount }}</td>
+          <td>{{ indexSet.vectorStore }}</td>
+          <td>{{ indexSet.createdDate }}</td>
+          <td>{{ indexSet.lastUpdated }}</td>
+          <td>
+            @if(indexSet.status === 100){
+            <p-tag severity="success" value="Success" />
+            }@if (isNumber(indexSet.status) && indexSet.status < 100) {
+            <p-progressBar [value]="indexSet.status" styleClass="w-full"></p-progressBar>
+            } @else if (indexSet.status === 'error') {
+            <p-tag severity="danger" value="Error"></p-tag>
+            }
+          </td>
+          <td><span class="material-symbols-outlined">delete</span></td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </section>
+</main>

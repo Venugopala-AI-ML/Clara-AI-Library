@@ -1,0 +1,26 @@
+.published-prompt-wrapper {
+    .tier-options-wrapper {
+        margin-top:1.3rem;
+        display: flex;
+        padding: 0px 8px;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 3px;
+        align-self: stretch;
+
+        .tier-option {
+            display: flex;
+            width: auto;
+            align-items: inherit;
+            color: #0C233C;
+            font-family: "Open Sans";
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+
+            input[type="radio"] {
+                accent-color: #1E49E2;
+            }
+        }
+    }
+}

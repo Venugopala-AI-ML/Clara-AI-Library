@@ -1,0 +1,15 @@
+.drawer_header_container{
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    align-self: stretch;
+}
+.header_text{
+    color: var(--Aliases-Text-content-primary, #0C233C);
+    font-family: "Open Sans";
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 2rem; /* 160% */
+    letter-spacing: -0.0125rem;
+}

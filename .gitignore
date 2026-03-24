@@ -1,0 +1,59 @@
+.pdm-python
+.pdm-build
+.python-version
+wheels/
+sdists/
+*.egg-info/
+myenv/
+__pycache__/
+notebooks/
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+env_files/
+build/
+dist/
+ray_logs/
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vs
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+
+# System files
+.DS_Store
+Thumbs.db
+/.vscode/
+
+#Special cases : temporary files
+clara-ai-client/projects/clara-ai-web/src/temp-workspace/

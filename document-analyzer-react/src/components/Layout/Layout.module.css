@@ -1,0 +1,359 @@
+.page_container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 7%;
+  width: 100%;
+  background-color: #0c233c;
+  padding: 1rem;
+  color: white;
+}
+.wrapper {
+  margin: 0px !important;
+  width: 100%;
+}
+.wrapper_input {
+  padding: 2rem;
+}
+
+.kpmg {
+  object-fit: contain;
+  width: 50px;
+  height: 50px;
+}
+.menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.5rem;
+}
+.header_settings {
+  display: flex;
+  flex-direction: row;
+  padding-right: 1rem;
+}
+.title {
+  place-self: center;
+  color: var(--Primary-Cobalt-Blue-10, #f5f6fa);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 1.25rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 2rem;
+  letter-spacing: -0.0125rem;
+}
+.theme_button {
+  display: flex;
+  place-items: center;
+}
+.divider {
+  border-left: 1px solid white;
+  height: 1.5rem;
+  margin: 0 1rem;
+  place-self: center;
+}
+.horizontal_divider {
+  border-top: 1px solid lightgray;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+.content_container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  background-color: #f0f0f0;
+  overflow: hidden;
+}
+.left_bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  width: 3%;
+  background-color: #ffffff;
+  padding: 1rem;
+  border-right: solid 1px #c9d3f8;
+}
+
+.bar_icons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.circle_button {
+  border-radius: 5rem !important;
+}
+.main_center {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  flex-grow: 1;
+  width: 80%;
+  background-color: #f0f0f0;
+}
+.main_toolbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 5%;
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: solid 1px #c9d3f8;
+  padding: 1rem 1.5rem;
+}
+
+.breadcrumb_anchor {
+  cursor: pointer;
+  color: var(--Text-Breadcrumb-primary, #0c233c);
+  font-family: 'Open Sans';
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.25rem; /* 142.857% */
+  letter-spacing: 0.0125rem;
+}
+
+.main_content {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  width: 100%;
+  height: 100%;
+  background-color: #f5f6fa;
+  overflow: hidden;
+}
+
+.extractor {
+  display: flex;
+  place-items: center;
+  border: 2px solid #02204a;
+  width: 300px;
+  height: 300px;
+}
+
+.chatbar {
+  display: flex;
+  width: 60%;
+  height: 4rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.dropzone_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 60%;
+}
+
+.send_button {
+  display: flex;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.chevron {
+  display: flex;
+}
+.pressed_button {
+  color: #1e49e2 !important;
+}
+
+.nav_description {
+  margin: 0;
+  font-family: 'Open Sans';
+  font-style: normal;
+  color: #666;
+}
+
+.nav_disclaimer {
+  cursor: pointer;
+}
+
+.modal_content_div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  align-self: stretch;
+  margin-top: 1.5rem;
+}
+
+.modal_para {
+  color: #000;
+
+  font-family: 'Open Sans';
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5rem;
+  margin: 0rem;
+}
+
+.modal_button_div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  align-self: stretch;
+  margin-top: 1.5rem;
+}
+
+.modal_button:hover {
+  background: #0c233c !important;
+  border: 0.0625rem solid #0c233c !important;
+  color: #fbfbfb !important;
+}
+
+.modal_button {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: var(--spacing-sm, 0.5rem) !important;
+  background: #1e49e2 !important;
+  padding-inline: 1.5rem !important;
+}
+
+.modal_title {
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.modalTitle {
+  font-weight: 700;
+  font-size: 1.5rem;
+  font-family: 'Open Sans';
+  font-style: normal;
+  line-height: 2rem;
+  letter-spacing: -0.0125rem;
+  color: #0c233c;
+}
+
+.modalHeader {
+  padding: 1rem 1rem 1rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: stretch;
+  border-bottom: 0.0625rem solid #c9d3f8;
+}
+
+.loading_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.pulse {
+  animation: pulse-animation 2s ease-in-out infinite;
+}
+
+@keyframes pulse-animation {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.loading_logo {
+  width: 150px;
+  height: auto;
+}
+
+.selectedChevron {
+  color: #1e49e2;
+  font-size: 2rem;
+  animation: close-drawer 0.5s ease-in-out forwards;
+  cursor: pointer;
+  user-select: none;
+}
+
+.unselectedChevron {
+  color: #b2b2b2;
+  font-size: 2rem;
+  animation: open-drawer 0.5s ease-in-out forwards;
+  cursor: pointer;
+  user-select: none;
+}
+
+.modalLink a {
+  color: var(--Background-Button-Standard-primary-default, #1e49e2);
+  font-family: 'Open Sans';
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.0125rem;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+}
+
+@keyframes close-drawer {
+  0% {
+    transform: rotate(0deg);
+    color: #b2b2b2;
+  }
+  25% {
+    color: #a3b9e6;
+  }
+  50% {
+    color: #6478d3;
+  }
+  75% {
+    color: #3a5fb2;
+  }
+  100% {
+    transform: rotate(180deg);
+    color: #1e49e2;
+  }
+}
+
+@keyframes open-drawer {
+  0% {
+    transform: rotate(180deg);
+    color: #1e49e2;
+  }
+  25% {
+    color: #3a5fb2;
+  }
+  50% {
+    color: #6478d3;
+  }
+  75% {
+    color: #a3b9e6;
+  }
+  100% {
+    transform: rotate(0deg);
+    color: #b2b2b2;
+  }
+}

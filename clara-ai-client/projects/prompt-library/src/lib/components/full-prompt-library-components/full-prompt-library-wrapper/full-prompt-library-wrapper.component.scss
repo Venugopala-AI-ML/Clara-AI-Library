@@ -1,0 +1,180 @@
+.prompt-library-outer {
+    background-color:var(--bg-main)!important;
+    // margin: 1rem;
+    margin: 0rem 1rem 1rem 1rem;
+    color: var(--logo-text);
+    // min-height: -webkit-fill-available;
+    
+    .header-container {
+    display: flex;
+    flex-direction: row;
+    //border: 1px solid --border-btn-outline-secondary;
+    flex-wrap: nowrap;
+    // height: 455px;
+    // min-height: -webkit-fill-available;
+    width: 100%;/* Optional: Add rounded corners to the header container */
+    }
+
+    .left-container {
+        display: flex;
+        flex-direction: column;
+        white-space: nowrap;
+    }
+    
+    .selected-field-name {
+        margin-top: 3.3rem; 
+        color: var(--logo-text);
+        font-family: "Open Sans";
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 700;
+
+        padding-left: 2rem;
+    }
+
+    .left-pane {
+        display: flex;
+        flex-direction: column;
+        // border: 1px solid var(--border-btn-outline-secondary); /* Add border to left pane */
+        border-collapse: collapse; /* Collapse borders */
+        width: 290px;
+        margin-top: 6.6rem;
+        // min-height: 45vh;
+    }
+    .selected-field-container {
+        padding: 1rem;
+        background-color: var(--bg-popup); /* Same background color as the outer container */
+        font-weight: bold;
+        text-align: center;
+        border-bottom: 1px solid var(--border-btn-outline-secondary); /* Add a bottom border to separate from the rest */
+        margin-bottom: 1rem; /* Add some spacing below the selected field name */
+    }
+
+    .right-pane {
+        width: 80%;
+        padding: 1rem 1rem 0rem 1rem;
+        overflow-x: auto;
+    }
+
+    .top-button-wrapper {
+        display: flex;
+        flex-direction: column;
+        
+    }
+
+    .top-button {
+        cursor: pointer;
+        display: flex;
+        height: 40px;
+        padding-left: 38px;
+        align-items: center;
+        gap: 1.5rem;
+        flex-shrink: 0;
+        color:#6c757d;
+        text-align: center;
+        font-family: "Open Sans";
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 600;
+        width: 100%;
+        box-sizing: border-box;
+        border-top: 1px solid var(--border-primary); /* Add top border */
+        border-left: none; /* Remove left border */
+        border-right: none; /* Remove right border */
+        border-bottom: none; /* Remove bottom border */
+        .left-flag
+        {
+            height: 24px;
+            width: 4px;
+            background: var(--Border-Cards-accent-primary, #63EBDA);
+        }
+    }
+    .selected-text {
+        color: var(--font-primary); /* Highlight selected text */
+    }
+    .prompt-library-header {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        flex-shrink: 0;
+        border: 1px solid var(--border-btn-outline-secondary); 
+    }
+    .prompt-library-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .prompt-library-outer {
+
+    }
+
+    
+
+}
+
+@media (min-width: 576px) and (max-width: 1390px) {
+    .prompt-library-outer {
+
+    }
+    .left-pane{
+        min-height: 45vh;
+    }
+    .right-pane{
+         min-height: 45vh;
+         .prompt-library-container{
+            height: 100%;
+         }
+    }
+}
+
+
+@media (min-width: 1400px) {
+    .prompt-library-outer {
+        
+    }
+    .left-pane{
+        min-height: 45vh;
+    }
+    .right-pane{
+         min-height: 45vh;
+         .prompt-library-container{
+            height: 100%;
+         }
+    }
+}
+
+
+
+@media (max-width: 575.98px) {
+
+}
+@media (min-width: 576px) and (max-width: 1290px) {
+
+}
+@media (min-width: 1300px) {
+
+}
+::ng-deep {
+    .dropdown-toggle {
+        background-color: var(--font-primary) !important;
+        color: var(--bg-main) !important;
+        border: 1px solid var(--bg-main) !important;
+        svg {
+            g {
+                path {
+                    fill: var(--bg-main) !important;
+                }
+            }
+        }
+
+    }
+    .dropdown-menu {
+       background-color: var(--bg-main) !important; 
+    }
+    .dropdown-item {
+        color:var(--font-primary) !important;
+      }
+}

@@ -1,0 +1,50 @@
+<div class="agent-library-outer" [ngStyle]="{'display': showCreateAgent ? 'none' : 'flex'}">
+    <div class="agent-library-header">
+        <div style="visibility: hidden">{{'agentLibrary.agentLibraryTitle' | claraAiTranslate :(translateData$ |
+            async)}}</div>
+        <div class="create-agent" *ngIf="showCreateAgentButton" (click)="onCreateAgent()"  [attr.data-testid]="'create_agent'" >{{ 'agentLibrary.createAgent'
+            | claraAiTranslate :(translateData$ | async)}}</div>
+    </div>
+    <div class="top-search-wrapper" *ngIf="agentList.length > 0">
+        <div class="top-search">
+            <div [innerHTML]="getSanitizedSvg(lenseIcon)"></div>
+            <lib-input-textbox [value]="searchText"
+                [placeholder]=" 'agentLibrary.agentLibrarySearchPlaceholder' | claraAiTranslate :(translateData$ | async)"
+                (valueChange)="filterAgents($event)" [outline]="'none'">
+            </lib-input-textbox>
+        </div>
+        <div class="agent-filter" (click)="toggleFilterBox($event)" [attr.data-testid]="'agent_filter'"  #filterIconRef>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 18H14V16H10V18ZM3 6V8H21V6H3ZM6 13H18V11H6V13Z" fill="#B2B2B2" />
+            </svg>
+        </div>
+        <div *ngIf="showFilterBox" class="filter-box-container" [ngStyle]="filterBoxPosition" #filterBoxRef>
+            <lib-filter-box [multiSelect]="true"
+                [selectAllTextLabel]=" 'agentLibrary.selectAll' | claraAiTranslate :(translateData$ | async)"
+                [filterItems]="agentAvailabilityList"
+                [filterTitle]=" 'agentLibrary.filter' | claraAiTranslate :(translateData$ | async)"
+                [isAllSelected]="isAllSelected" (filterChange)="onAgentFilterChange($event)"></lib-filter-box>
+        </div>
+    </div>
+    <div *ngIf="activeAgentList.length>0" class="agent-library-container">
+        <div class="agent-library-item" *ngFor="let agent of activeAgentList">
+            <agent-tile [agentInfo]="agent" [availabilityList]="agentAvailabilityList"
+                (useClick)="onAgentUseClick($event)" (learnMore)="onAgentLearnMore()"
+                (close)="closeDeleteAgentConfirmation($event)" (viewSkills)="onAgentViewSkills()"
+                (editAgent)="onEditAgentClick($event)" (shareAgent)="onShareAgentClick($event)"
+                (flipAgent)="onFlipAgentClick($event)"></agent-tile>
+        </div>
+    </div>
+    <div class="pagination">
+        <!-- <p-paginator (onPageChange)="onPageChange($event)" [first]="first" [rows]="rows" [totalRecords]="120" [rowsPerPageOptions]="[10, 20, 30]" /> -->
+    </div>
+    <!-- <div *ngIf="activeAgentList.length===0">
+        {{agentLibrary.noAgentsFound}}
+    </div> -->
+    <lib-loading-spinner [show]="showLoadingSpinner"></lib-loading-spinner>
+</div>
+<ng-container>
+    <lib-create-new-agent [agentList]="agentList" (publishAgent)="onPublishAgent($event)"
+        (testAgent)="onTestAgent($event)" [agentId]="agentInfoId" (close)="closeCreateAgent($event)"
+        *ngIf="showCreateAgent"></lib-create-new-agent>
+</ng-container>

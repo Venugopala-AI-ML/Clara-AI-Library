@@ -1,0 +1,26 @@
+[project]
+authors = [{name = "Audit Tech Development Team", email = 'noreply@kpmg.com'}]
+dependencies = [
+    "plum-dispatch>=2.5.7",
+    "pydantic>=2.10.6",
+    "beartype>=0.20.0",
+    "fastapi>=0.115.11",
+    "azure-search-documents>=11.5.2"
+]
+description = ""
+license = {text = "Proprietary"}
+name = "clara-ai-sdk-datamodels"
+requires-python = ">=3.11"
+version = "0.11.0"
+
+[build-system]
+build-backend = "pdm.backend"
+requires = ["pdm-backend"]
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+includes = [
+  "clara_ai"
+]

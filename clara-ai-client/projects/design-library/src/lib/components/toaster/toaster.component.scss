@@ -1,0 +1,193 @@
+::ng-deep {
+   .full-page {
+      .p-toast {
+         width: 90% !important;
+         opacity: 1;
+      }
+
+      .p-toast .p-toast-message .p-toast-message-content .p-toast-message-text {
+         margin: 0 0 0 .5rem;
+      }
+
+      timescircleicon {
+         visibility: hidden;
+      }
+
+      .p-toast-message-icon {
+         // visibility: hidden;
+         width: 2.3rem;
+         height: 2.3rem;
+         // background-image: url("../../assets/infoCircle.svg");
+         // background-size: contain;
+         // background-repeat: no-repeat;
+         // display: inline-block;
+         // margin-right: 0.5rem;
+      }
+
+
+
+      .success-icon {
+         // width: 2rem;
+         // height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+         background-image: url("../../assets/successCircle.svg");
+      }
+
+      .error-icon {
+         background-image: url("../../assets/closeCircle.svg");
+         width: 2rem;
+         height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+      }
+
+      .info-icon {
+         width: 2rem;
+         height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+         background-image: url("../../assets/infoCircle.svg");
+      }
+
+      .warn-icon {
+         width: 2rem;
+         height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+         background-image: url("../../assets/warningCircle.svg");
+      }
+
+      .p-toast .p-toast-summary {
+         color: var(--font-primary);
+      }
+
+      .p-toast .p-toast-detail {
+         color: var(--font-secondary, #666666);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-error {
+         background-color: var(--bg-error, #FFEAED);
+         border: 1px solid var(--border-error, #DB101F);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-success {
+         background-color: var(--bg-success, #E6F4E5);
+         border: 1px solid var(--border-success, #178718);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-warn {
+         background-color: var(--bg-warn, #FDF5E0);
+         border: 1px solid var(--border-warn, #EEB82A);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-info {
+         background-color: var(--bg-info, #F5F6FA);
+         border: 1px solid var(--border-info, #1E49E2);
+      }
+   }
+
+   .display-toast {
+      .p-toast {
+         width: 400px !important;
+         opacity: 1;
+      }
+
+      .p-toast .p-toast-message .p-toast-message-content .p-toast-message-text {
+         margin: 0 0 0 .5rem;
+      }
+
+      // timescircleicon {
+      //    visibility: hidden;
+      // }
+
+      .p-toast-message-icon {
+         // visibility: hidden;
+         width: 2.3rem;
+         height: 2.3rem;
+         // background-image: url("../../assets/infoCircle.svg");
+         // background-size: contain;
+         // background-repeat: no-repeat;
+         // display: inline-block;
+         // margin-right: 0.5rem;
+      }
+
+
+
+      .success-icon {
+         // width: 2rem;
+         // height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+         background-image: url("../../assets/successCircle.svg");
+      }
+
+      .error-icon {
+         background-image: url("../../assets/closeCircle.svg");
+         width: 2rem;
+         height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+      }
+
+      .info-icon {
+         width: 2rem;
+         height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+         background-image: url("../../assets/infoCircle.svg");
+      }
+
+      .warn-icon {
+         width: 2rem;
+         height: 2rem;
+         background-size: contain;
+         background-repeat: no-repeat;
+         display: inline-block;
+         margin-right: 0.5rem;
+         background-image: url("../../assets/warningCircle.svg");
+      }
+
+      .p-toast .p-toast-summary {
+         color: var(--font-primary);
+      }
+
+      .p-toast .p-toast-detail {
+         color: var(--font-secondary, #666666);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-error {
+         background-color: var(--bg-error, #FFEAED);
+         border: 1px solid var(--border-error, #DB101F);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-success {
+         background-color: var(--bg-success, #E6F4E5);
+         border: 1px solid var(--border-success, #178718);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-warn {
+         background-color: var(--bg-warn, #FDF5E0);
+         border: 1px solid var(--border-warn, #EEB82A);
+      }
+
+      .p-toast .p-toast-message.p-toast-message-info {
+         background-color: var(--bg-info, #F5F6FA);
+         border: 1px solid var(--border-info, #1E49E2);
+      }
+   }
+}

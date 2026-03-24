@@ -1,0 +1,15 @@
+<div class="domainNotAllowed">
+    <div class="aichatLogo">
+        <i class="aichat_disclaimer_logo"></i>
+    </div>
+    <ng-container *ngIf="message!=''">
+        <div>
+            {{message}}
+        </div>
+    </ng-container>
+    <ng-container *ngIf="message==''">
+        <div *ngIf="type=='EMPTYAIINTEGRATIONID'">
+            We’re sorry, You are not permitted to access AI Chat without an integration Id. Please provide a valid integration Id.
+        </div> 
+    </ng-container>       
+</div>

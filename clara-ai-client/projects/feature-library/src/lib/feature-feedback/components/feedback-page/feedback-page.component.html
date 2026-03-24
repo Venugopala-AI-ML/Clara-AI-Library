@@ -1,0 +1,92 @@
+<div class="feedback-body" *ngIf="showFeedbackPage" (close)="closeFeedbackModal()" data-testid="feedback_body">
+    <div class="feedback-header" data-testid="feedback_header">
+        {{'applicationFeedBack.header' | claraAiTranslate :(translateData$ | async)}}
+    </div>
+    <div class="feedback-body-container" data-testid="feedback_body_container">
+
+        <p class="feedback-body-text" data-testid="feedback_description_1">{{'applicationFeedBack.descriptionLine1' |
+            claraAiTranslate :(translateData$ | async)}}</p>
+        <p class="feedback-body-text" data-testid="feedback_description_2">
+            <span>{{'applicationFeedBack.descriptionLine2_1' | claraAiTranslate :(translateData$ | async)}} </span>
+            <span class="feedback-link">
+                <a href="{{feedbackLangData.applicationFeedBack.reviewLink}}" target="_blank"
+                    data-testid="feedback_review_link">{{'applicationFeedBack.descriptionLine2_2' | claraAiTranslate
+                    :(translateData$ | async)}} </a>
+            </span>
+            <span> {{'applicationFeedBack.descriptionLine2_3' | claraAiTranslate :(translateData$ | async)}}</span>
+        </p>
+
+        <div class="rating-wrapper" data-testid="rating_wrapper">
+            <div class="tool-section" data-testid="tool_section">
+                <div class="feedback-tool-selction-dropdown" data-testid="tool_selection_dropdown">
+                    <div class="selector-heading" data-testid="category_label">{{'applicationFeedBack.categoryLabel' |
+                        claraAiTranslate :(translateData$ | async)}}</div>
+                    <div class='selector'><audit-chat-single-select-dropdown class="primary-dropdown" [options]="tools"
+                            [initialSelectedOption]="intialSelection" [allowCustomOption]="true"
+                            [testLabel]="'feedback_dropdown'"
+                            customOptionPlaceholder="{{'applicationFeedBack.customFeedbackPlaceholder' | claraAiTranslate :(translateData$ | async)}}"
+                            (selectionChange)="onToolSelectorClick($event)">
+                        </audit-chat-single-select-dropdown>
+                        <p class="text-area-missing"
+                            [ngStyle]="{'visibility' : selectedTool.trim() === '' ? 'visible' : 'hidden'}"
+                            data-testid="rating_validation_message">
+                            {{'applicationFeedBack.categoryError' | claraAiTranslate :(translateData$ | async)}}
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <p class="rating-heading" data-testid="rating_label">{{'applicationFeedBack.ratingLabel' | claraAiTranslate
+                :(translateData$ | async)}}</p>
+            <div class="rating-radio-buttons" data-testid="rating_radio_buttons">
+                <label class="cursor-pointer" *ngFor="let option of ratingsList">
+                    <lib-radio-button [label]="option.name" [value]="option.value" [name]="option.name"
+                        [testLabel]="'feedback_rating_'+option.name"
+                        [checked]="option.selected ? option.selected : false" (onChange)="onRatingChange($event)">
+                    </lib-radio-button>
+                </label>
+            </div>
+            <div class="rating-textarea" data-testid="rating_textarea">
+                <textarea name="feedback" [(ngModel)]="feedbackText" (input)="onTextAreaInput()"
+                    [ngClass]="{'highlight-textarea': isTextareaHighlighted}" maxlength="{{maxCharCount}}"
+                    data-testid="feedback_textarea"></textarea>
+                <div class="text-area-footer" data-testid="text_area_footer">
+                    <div class="footer-1" data-testid="footer_1">
+                        <p class="text-area-missing"
+                            [ngStyle]="{'visibility' : isTextareaHighlighted ? 'visible' : 'hidden'}"
+                            data-testid="rating_validation_message">
+                            {{'applicationFeedBack.ratingValidationMessage' | claraAiTranslate :(translateData$ |
+                            async)}}
+                        </p>
+                        <p class="word-count" data-testid="word_count">{{ remainingCharCount }}</p>
+                    </div>
+                    <div class="footer-2" data-testid="footer_2">
+                        <p>
+                            <span>{{'applicationFeedBack.footnoteLabel0' | claraAiTranslate :(translateData$ | async)}}
+                            </span>
+                            <span class="feedback-link">
+                                <a href="{{'applicationFeedBack.feedbackDisclaimerLink' | claraAiTranslate :(translateData$ | async)}}"
+                                    data-testid="feedback_disclaimer_link" target="_blank"
+                                    data-testid="feedback_disclaimer_link">{{'applicationFeedBack.footnoteLabel1' |
+                                    claraAiTranslate :(translateData$ | async)}}</a>
+                            </span>
+                            <span> {{'applicationFeedBack.footnoteLabel2' | claraAiTranslate :(translateData$ |
+                                async)}}</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="feedback-buttons" data-testid="feedback_buttons">
+            <div class="cancel-feedback" (click)="closeFeedbackModal()" data-testid="feedback_cancel">
+                {{'applicationFeedBack.cancel' | claraAiTranslate :(translateData$ | async)}}</div>
+            <div [ngClass]="{'cursor-disabled': isSubmitDisabled()}">
+                <div class="submit-feedback" (click)="onSubmitFeedback()"
+                    [ngClass]="{'submit-disabled': isSubmitDisabled()}"
+                    [attr.data-testid]="isSubmitDisabled()?'feedback_submit_disable':'feedback_submit'">
+                    {{'applicationFeedBack.submit' | claraAiTranslate :(translateData$ | async)}}</div>
+            </div>
+        </div>
+    </div>
+</div>
+<lib-loading-spinner [show]="showLoadingSpinner" data-testid="loadingSpinner"></lib-loading-spinner>

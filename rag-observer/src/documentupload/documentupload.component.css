@@ -1,0 +1,66 @@
+:host {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  margin-left: 10%;
+  margin-right: 10%;
+}
+.content {
+  .title {
+    margin-bottom: 2rem;
+  }
+  .index_input {
+    display: flex;
+    flex-direction: column;
+    margin: 1rem 0;
+    gap: 0.5rem;
+  }
+  .dropzone_header {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+  }
+  .dropzone {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+  .file_table {
+    margin: 2rem 0;
+  }
+  .message {
+    margin: 1rem 0;
+    div {
+      display: flex;
+      flex-direction: column;
+    }
+    span {
+      margin-right: 1rem;
+    }
+    div > span:first-child {
+      font-weight: 600;
+      margin: 0.25rem 0;
+    }
+  }
+  .button_group {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    justify-content: space-between;
+    margin: 2rem 0;
+    .button_pair {
+      display: flex;
+      gap: 8px;
+    }
+  }
+}

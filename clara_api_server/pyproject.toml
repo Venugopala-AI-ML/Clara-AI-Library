@@ -1,0 +1,142 @@
+[project]
+authors = [
+    {name = "Clara AI Team", email = "noreply@kpmg.com"},
+]
+dependencies = [
+    "psutil>=6.1.1",
+    "ray[default,serve]>=2.43.0",
+    "click>=8.1.8",
+    "tqdm>=4.67.1",
+    "beartype>=0.20.0",
+    "clara-ai-sdk-api-utils @ file:///${PROJECT_ROOT}/packages/clara_ai_sdk_api_utils",
+
+]
+description = "Default template for PDM package"
+license = {text = "Proprietary"}
+name = "clara-api-server"
+requires-python = "==3.11.*"
+version = "0.7.4"
+readme = "Readme.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+
+
+
+[tool.pdm]
+distribution = true
+
+[tool.pdm.build]
+includes = ["src/kpmg_app_cli"]
+
+[tool.pdm.dev-dependencies]
+dev = [
+    "-e file:///${PROJECT_ROOT}/packages/clara_ai_rag_app#egg=clara-ai-rag-app",
+    "-e file:///${PROJECT_ROOT}/packages/clara_ai_sdk_azure#egg=clara-ai-sdk-azure",
+    "-e file:///${PROJECT_ROOT}/packages/clara_ai_sdk_datamodels#egg=clara-ai-sdk-datamodels",
+    "-e file:///${PROJECT_ROOT}/packages/clara_ai_sdk_openai#egg=clara-ai-sdk-openai",
+    "-e file:///${PROJECT_ROOT}/packages/clara_ai_sdk_security#egg=clara-ai-sdk-security",
+    "-e file:///${PROJECT_ROOT}/packages/clara_ai_sdk_api_utils#egg=clara-ai-sdk-api-utils",
+]
+lint = [
+  "pylint>=3.3.4",
+  "ruff>=0.9.6",
+  "nox>=2025.2.9",
+  "pylint-pydantic>=0.3.5",
+  "pylint-plugin-utils>=0.8.2",
+  "black>=25.1.0"
+]
+
+[tool.pdm.scripts]
+build-docker = "pdm dockerize build --file packages/clara_ai_rag_app/Dockerfile"
+bump-version-helper = "python -m workflow_helpers.bump_version_helper"
+build-packages = "python -m workflow_helpers.build_packages --mode wheel --project-path . --move-artifacts-to ../build"
+precache-tiktoken = "python -m workflow_helpers.precache_tiktoken"
+rebuild-lockfiles = "python -m workflow_helpers.rebuild_lockfiles"
+
+[project.scripts]
+kpmg-app-server = "kpmg_app_cli.main:main"
+
+[tool.black]
+line-length = 79
+exclude = '\.venv'
+
+[tool.pylint]
+max-line-length = 79 # Maximum number of characters per line (matching Black's default setting)
+# max-ast-nodes = 10 # Maximum allowed complexity for functions/methods (cyclomatic complexity)
+disable = [
+  "all",
+  "logging-format-interpolation" # Ignore the rule enforcing % formatting in loggers
+]
+# Enable or disable specific Pylint checks
+enable = [
+  "C", # Conventions
+  "R", # Refactor
+  "E", # Error
+  "W", # Warning
+  "F", # Fatal
+]
+
+[tool.ruff]
+preview=true
+line-length = 79
+exclude = [
+  ".venv"
+]
+
+[tool.ruff.lint]
+select = [
+  "ANN",  # All annotations-related rules (e.g. ANN001: missing type annotation)
+  "C",    # All complexity-related rules (e.g. C901: function too complex)
+  "E",    # All pycodestyle rules (e.g. E501: line too long, E203: whitespace issues)
+  "F",    # All pyflakes rules (e.g. F401: unused import)
+  "I",    # All import order rules (ensuring proper grouping/ordering)
+  "D",    # All docstring rules (from pydocstyle, e.g. D100, D101, etc.)
+  "N",    # All naming rules (pep8-naming, e.g. N801, N802, N803)
+  "B",    # All bugbear rules (common pitfalls, e.g. B001: bare except)
+  "UP"    # All pyupgrade rules (for modernizing syntax, e.g. UP006)
+]
+ignore = [
+  "UP045",  # Ignore pyupgrade rule UP045: prefer `X | None` over `Optional[X]`
+  "UP035",  # Ignore pyupgrade rule UP035: Prefer imports from abc instead of typing
+  "UP006",  # Ignore pyupgrade rule UP006: Use list instead of List
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kpmg_app_cli", "clara_ai", "rag_app", "clara_api_deployments"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[dependency-groups]
+dev = [
+    "pdm-dockerize>=0.6.0",
+    "pdm-bump>=0.9.10",
+    "debugpy>=1.8.12",
+    "pipreqs>=0.5.0",
+]
+research_dev = [
+    "jupyter>=1.1.1",
+    "jupyterlab>=4.3.5",
+    "ipykernel>=6.29.5",
+    "ipywidgets>=8.1.5",
+    "jupyterlab-widgets>=3.0.13",
+    "scikit-learn>=1.6.1",
+    "scikit-image>=0.25.1",
+    "scipy>=1.15.1",
+    "statsmodels>=0.14.4",
+    "seaborn>=0.13.2",
+    "matplotlib>=3.10.0",
+    "azure-mgmt-resource>=23.2.0",
+    "azure-mgmt-apimanagement>=4.0.1",
+    "azure-mgmt-cognitiveservices>=13.6.0",
+    "humanize>=4.12.0",
+    "word2number>=1.1",
+    "nest-asyncio>=1.6.0",
+    "networkx>=3.4.2",
+    "toml>=0.10.2",
+]
+test = [
+    "pytest>=8.3.4",
+    "nox>=2025.2.9",
+    "pytest-asyncio>=0.26.0",
+]
